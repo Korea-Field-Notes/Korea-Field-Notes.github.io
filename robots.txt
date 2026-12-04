@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sskim599.github.io/gyeongbokgung-notes/sitemap.xml
+Sitemap: https://korea-field-notes.github.io/sitemap.xml
