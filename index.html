@@ -81,11 +81,12 @@ footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;fon
 footer p{margin:0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 </style>
+<script src="assets/nav.js" data-root=""></script>
 </head>
 <body>
 <header class="hero gut">
   <div class="wrap topbar" style="width:100%">
-    <span class="brand">Korea Field Notes</span>
+    <span style="display:flex;align-items:center;gap:8px"><span data-kfn-slot></span><span class="brand">Korea Field Notes</span></span>
     <div class="langs" id="langs" role="group" aria-label="Language">
       <button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ja">日本語</button><button data-l="ar" lang="ar">العربية</button><button data-l="fa" lang="fa">فارسی</button><button data-l="tr" lang="tr">Türkçe</button>
     </div>
@@ -127,9 +128,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 (function(){
 "use strict";
 // Paste the Google Form link here. The "Suggest a place" button appears once it is set.
-const FORM_URL="";
+const FORM_URL=(window.KFN&&window.KFN.FORM_URL)||"";
 // Places people asked for that are not checked yet: {ko:"이름", en:"Name"}
-const REQUESTS=[];
+const REQUESTS=(window.KFN&&window.KFN.REQUESTS)||[];
 const X={
  ko:{sub:"여행하면서 궁금했던 곳을 알려 주세요. 직접 가서 확인하고, 여기에 함께 기록해 나가요.",how:"이렇게 함께 기록해요",steps:["궁금한 곳이나 궁금한 점을 알려 주세요","직접 가서 걷고 확인해요","확인한 내용을 여기에 기록해요"],places:"지금까지 기록한 곳",req:"다음에 가 볼 곳 (요청받은 곳)",reqEmpty:"아직 요청된 곳이 없어요. 첫 번째로 알려 주세요!",badge:"확인 예정",ask:"궁금한 곳 알려 주기",askNote:"로그인 없이 보낼 수 있어요. 개인정보는 받지 않아요."},
  en:{sub:"Tell me about places in Korea you're curious about. I'll go there, check things on foot, and we'll build these notes together.",how:"How we build these notes",steps:["Tell me a place or a question","I go there and check it on foot","The notes go up here"],places:"Places so far",req:"Next to visit (your requests)",reqEmpty:"No requests yet. Be the first to suggest a place!",badge:"To be checked",ask:"Suggest a place",askNote:"No sign-in needed. No personal information collected."},

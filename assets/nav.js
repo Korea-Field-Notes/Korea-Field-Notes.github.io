@@ -1,0 +1,119 @@
+/* Korea Field Notes — shared site data + side list of record pages.
+   Edit the three settings below to update every page at once. */
+(function(){
+"use strict";
+
+// ===== Site settings (edit here) =====
+// Google Form link for "Suggest a place". Leave "" to hide the buttons.
+var FORM_URL = "";
+// Pages already recorded. url is relative to the site root.
+var PLACES = [
+  {id:"gyeongbokgung", url:"gyeongbokgung/",
+   name:{ko:"경복궁",en:"Gyeongbokgung Palace",zh:"景福宫",ja:"景福宮",ar:"قصر غيونغبوكغونغ",fa:"کاخ گیونگبوک‌گونگ",tr:"Gyeongbokgung Sarayı"},
+   city:{ko:"서울 · 종로구",en:"Seoul · Jongno",zh:"首尔 · 钟路区",ja:"ソウル・鍾路区",ar:"سيول · جونغنو",fa:"سئول · جونگنو",tr:"Seul · Jongno"}}
+];
+// Places visitors asked for that are not checked yet, e.g. {ko:"창덕궁 후원", en:"Changdeokgung Secret Garden"}
+var REQUESTS = [];
+// =====================================
+
+window.KFN = {FORM_URL:FORM_URL, PLACES:PLACES, REQUESTS:REQUESTS};
+
+var L = {
+  ko:{site:"한국 여행 현장 메모",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
+  en:{site:"Korea Field Notes",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
+  zh:{site:"韩国旅行现场笔记",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
+  ja:{site:"韓国旅行・現地メモ",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
+  ar:{site:"ملاحظات ميدانية عن كوريا",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
+  fa:{site:"یادداشت‌های میدانی کره",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
+  tr:{site:"Kore Saha Notları",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
+};
+
+var me = document.currentScript;
+var ROOT = (me && me.getAttribute("data-root")) || "";
+var BASEPAD = (me && me.getAttribute("data-base-pad")) || "0px";
+
+var css = ""
++ ":root{--kfn-w:248px;--kfn-bg:#ffffff;--kfn-ink:#14213d;--kfn-muted:#5b6478;--kfn-line:#e2e7f0;--kfn-accent:#2251a8;--kfn-soft:#eef3fc;--kfn-red:#e0482f;--kfn-yellow:#f5b82e}"
++ "@media (prefers-color-scheme: dark){:root{--kfn-bg:#121a2a;--kfn-ink:#eef2fa;--kfn-muted:#a3adc2;--kfn-line:#2a3550;--kfn-accent:#7aa2f0;--kfn-soft:#1c2740;--kfn-red:#ff7a5c;--kfn-yellow:#f7c650}}"
++ ".kfn-side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:var(--kfn-w);max-width:86vw;background:var(--kfn-bg);color:var(--kfn-ink);border-inline-end:1px solid var(--kfn-line);"
++ "padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));padding-inline-start:max(16px,env(safe-area-inset-left,0px));"
++ "display:flex;flex-direction:column;gap:18px;overflow-y:auto;z-index:50;font-family:\"Noto Sans KR\",\"Noto Sans Arabic\",system-ui,sans-serif;font-size:14.5px;line-height:1.5}"
++ ".kfn-side a{color:inherit;text-decoration:none}"
++ ".kfn-top{display:flex;justify-content:space-between;align-items:center;gap:8px}"
++ ".kfn-site{font-weight:900;font-size:16px;line-height:1.3}"
++ ".kfn-close{font:inherit;font-size:13px;border:1px solid var(--kfn-line);background:transparent;color:var(--kfn-ink);border-radius:999px;padding:4px 10px;cursor:pointer}"
++ ".kfn-h{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--kfn-muted);margin:0 0 6px}"
++ ".kfn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}"
++ ".kfn-list a{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px}"
++ ".kfn-list a:hover{background:var(--kfn-soft)}"
++ ".kfn-list a[aria-current=page]{background:var(--kfn-soft);color:var(--kfn-accent);font-weight:700;box-shadow:inset 3px 0 0 var(--kfn-accent)}"
++ "[dir=rtl] .kfn-list a[aria-current=page]{box-shadow:inset -3px 0 0 var(--kfn-accent)}"
++ ".kfn-list small{font-size:12px;color:var(--kfn-muted);font-weight:400}"
++ ".kfn-req{padding:6px 10px;border:1px dashed var(--kfn-line);border-radius:10px;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}"
++ ".kfn-req i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--kfn-yellow);align-self:center;flex:none}"
++ ".kfn-none{color:var(--kfn-muted);font-size:13.5px;padding:0 10px}"
++ ".kfn-ask{display:block;text-align:center;font-weight:700;color:#fff!important;background:var(--kfn-red);border-radius:999px;padding:10px 14px}"
++ ".kfn-menu{font:inherit;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;background:#14213d;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}"
++ ".kfn-menu span{display:inline-block;width:14px;height:2px;background:currentColor;box-shadow:0 -4px 0 currentColor,0 4px 0 currentColor}"
++ ".kfn-shade{position:fixed;inset:0;background:rgba(10,20,45,.45);z-index:49}"
++ ".kfn-side a:focus-visible,.kfn-side button:focus-visible,.kfn-menu:focus-visible{outline:3px solid var(--kfn-yellow);outline-offset:2px}"
++ "@media (max-width:999px){.kfn-side{transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.25)}"
++ "[dir=rtl] .kfn-side{transform:translateX(105%)}"
++ "body.kfn-open .kfn-side{transform:none}"
++ "body:not(.kfn-open) .kfn-shade{display:none}}"
++ "@media (prefers-reduced-motion:reduce){.kfn-side{transition:none}}"
++ "@media (min-width:1000px){body.kfn-on{padding-inline-start:calc(var(--kfn-w) + " + BASEPAD + ")!important}"
++ ".kfn-menu,.kfn-close,.kfn-shade{display:none!important}}";
+
+function langNow(){
+  var l = (document.documentElement.lang || "en").toLowerCase().slice(0,2);
+  return L[l] ? l : "en";
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function here(url){
+  var p = location.pathname.replace(/index\.html$/,"");
+  return p.slice(-url.length) === url;
+}
+
+function build(){
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  var side = document.createElement("nav"); side.className = "kfn-side"; side.id = "kfnSide";
+  var shade = document.createElement("div"); shade.className = "kfn-shade";
+  document.body.appendChild(shade); document.body.appendChild(side);
+  document.body.classList.add("kfn-on");
+
+  var btn = document.createElement("button"); btn.className = "kfn-menu"; btn.type = "button";
+  btn.setAttribute("aria-controls","kfnSide"); btn.setAttribute("aria-expanded","false");
+  var slot = document.querySelector("[data-kfn-slot]");
+  if (slot) slot.appendChild(btn);
+  else { btn.style.position="fixed"; btn.style.top="calc(12px + env(safe-area-inset-top,0px))"; btn.style.insetInlineStart="max(12px,env(safe-area-inset-left,0px))"; btn.style.zIndex="48"; document.body.appendChild(btn); }
+
+  function open(){document.body.classList.add("kfn-open");btn.setAttribute("aria-expanded","true");var c=side.querySelector(".kfn-close");if(c)c.focus()}
+  function close(){document.body.classList.remove("kfn-open");btn.setAttribute("aria-expanded","false");btn.focus()}
+  btn.addEventListener("click",open);
+  shade.addEventListener("click",close);
+  side.addEventListener("click",function(e){ if(e.target.closest(".kfn-close")) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&document.body.classList.contains("kfn-open")) close(); });
+
+  function render(){
+    var lg = langNow(), t = L[lg];
+    btn.innerHTML = "<span aria-hidden=\"true\"></span>" + esc(t.menu);
+    var html = "<div class=\"kfn-top\"><a class=\"kfn-site\" href=\"" + ROOT + "\">" + esc(t.site) + "</a><button type=\"button\" class=\"kfn-close\">" + esc(t.close) + "</button></div>";
+    html += "<div><ul class=\"kfn-list\"><li><a href=\"" + ROOT + "\"" + (here("/")&&!PLACES.some(function(p){return here(p.url)})?" aria-current=\"page\"":"") + ">" + esc(t.home) + "</a></li></ul></div>";
+    html += "<div><p class=\"kfn-h\">" + esc(t.done) + "</p><ul class=\"kfn-list\">";
+    PLACES.forEach(function(p){
+      html += "<li><a href=\"" + ROOT + p.url + "\"" + (here(p.url)?" aria-current=\"page\"":"") + ">" + esc(p.name[lg]||p.name.en) + "<small>" + esc(p.city[lg]||p.city.en) + "</small></a></li>";
+    });
+    html += "</ul></div><div><p class=\"kfn-h\">" + esc(t.next) + "</p>";
+    if (!REQUESTS.length) html += "<p class=\"kfn-none\">" + esc(t.none) + "</p>";
+    else { html += "<ul class=\"kfn-list\">"; REQUESTS.forEach(function(r){ html += "<li class=\"kfn-req\">" + esc(r[lg]||r.en||r.ko) + "<i aria-hidden=\"true\"></i></li>"; }); html += "</ul>"; }
+    html += "</div>";
+    if (FORM_URL) html += "<a class=\"kfn-ask\" href=\"" + esc(FORM_URL) + "\" target=\"_blank\" rel=\"noopener\">" + esc(t.ask) + "</a>";
+    side.innerHTML = html;
+    side.setAttribute("aria-label", t.menu);
+  }
+  render();
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
