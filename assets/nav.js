@@ -5,7 +5,7 @@
 
 // ===== Site settings (edit here) =====
 // Google Form link for "Suggest a place". Leave "" to hide the buttons.
-var FORM_URL = "";
+var FORM_URL = "https://forms.gle/c4ezvCtmE1T5Ec9X9";
 // Pages already recorded. url is relative to the site root.
 var PLACES = [
   {id:"gyeongbokgung", url:"gyeongbokgung/",
