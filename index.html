@@ -94,7 +94,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
   <div class="wrap" style="width:100%">
     <h1 id="title">Korea Field Notes</h1>
     <p class="lead" id="sub"></p>
-    <div class="ask" id="askBox" hidden><a class="askbtn" id="askBtn" href="#" target="_blank" rel="noopener"></a><span class="asknote" id="askNote"></span></div>
+    <div class="ask" id="askBox" hidden><a class="askbtn" id="askBtn" href="suggest/"></a><span class="asknote" id="askNote"></span></div>
   </div>
 </header>
 
@@ -128,7 +128,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 (function(){
 "use strict";
 // Paste the Google Form link here. The "Suggest a place" button appears once it is set.
-const FORM_URL=(window.KFN&&window.KFN.FORM_URL)||"";
+const FORM_URL=(window.KFN&&window.KFN.SUGGEST)||"";
 // Places people asked for that are not checked yet: {ko:"이름", en:"Name"}
 const REQUESTS=(window.KFN&&window.KFN.REQUESTS)||[];
 const X={
