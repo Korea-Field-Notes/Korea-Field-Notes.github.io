@@ -144,8 +144,8 @@ a.btn{text-decoration:none;display:inline-block}
 textarea.inp{resize:vertical}
 
 /* Korea Field Notes bright theme — matches the home page (obangsaek blue/red/yellow on white) */
-:root{color-scheme:light;--bg:#ffffff;--surface:#f4f6fb;--ink:#14213d;--muted:#5b6478;--line:#e2e7f0;--accent:#2251a8;--accent-ink:#ffffff;--red:#e0482f;--yellow:#f5b82e;
-  --me:#0e8fe8;--water:#d3e8f7;--ground:#fbfaf6;--roof:#34405a;--court:#f1ead8;
+:root{color-scheme:light;--bg:#ffffff;--surface:#edf1f8;--ink:#0a1226;--muted:#333d52;--line:#aab4c6;--accent:#153f96;--accent-ink:#ffffff;--red:#c9361d;--yellow:#f5b82e;
+  --me:#0a7fd6;--water:#c4dff3;--ground:#fbfaf6;--roof:#1f2940;--court:#ebe2c9;
   --font-display:"Noto Sans KR","Noto Sans Arabic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--accent:#7aa2f0;--accent-ink:#0f1420;--red:#ff7a5c;--yellow:#f7c650;--me:#5cc0ff;--water:#1d3550;--ground:#141b2b;--roof:#b4c0d8;--court:#232c42}}
 :root[data-theme="dark"]{--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--accent:#7aa2f0;--accent-ink:#0f1420;--red:#ff7a5c;--yellow:#f7c650;--me:#5cc0ff;--water:#1d3550;--ground:#141b2b;--roof:#b4c0d8;--court:#232c42}
@@ -155,7 +155,7 @@ h2::before{content:"";flex:none;width:6px;height:18px;border-radius:3px;backgrou
 .answer .big,.next .t{font-weight:900}
 header.hero{position:relative;overflow:hidden;border-radius:20px;min-height:220px;padding:18px;align-items:flex-end;color:#fff;
   background:#2251a8 url("../assets/gyeongbokgung.jpg") center 40%/cover no-repeat}
-header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.04) 0%,rgba(10,20,45,.15) 40%,rgba(10,20,45,.74) 100%);pointer-events:none}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.04) 0%,rgba(10,20,45,.15) 40%,rgba(10,20,45,.82) 100%);pointer-events:none}
 header.hero>*{position:relative;z-index:1}
 header.hero h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 header.hero .sub{color:rgba(255,255,255,.94);font-size:14px}
@@ -165,14 +165,15 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn{border-radius:999px;font-weight:700}
 .answer,.card,.mapbox{border-radius:18px}
-.answer{background:var(--surface);border-color:transparent}
-.card{background:var(--surface);border-color:transparent}
+.answer{background:var(--surface);border-color:var(--line)}
+.card{background:var(--surface);border-color:var(--line)}
+.chip{border-color:var(--line)}
 .today{border-color:var(--yellow);border-width:2px;border-style:solid}
 .pill.soft{background:var(--court);color:var(--ink)}
 .maphint{background:var(--surface)}
 .backhome{font-weight:700}
 </style>
-<script src="../assets/nav.js?v=53bb3954" data-root="../" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
+<script src="../assets/nav.js?v=c03a54c8" data-root="../" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
 <style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
 <body>

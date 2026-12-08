@@ -19,8 +19,8 @@
 /* Layout: bright photo hero with the title, three colour-coded steps, photo place cards, request chips, quiet footer.
    Colours borrow the five traditional Korean obangsaek hues: blue, red, yellow on clean white. */
 :root{
-  --bg:#ffffff; --surface:#f4f6fb; --ink:#14213d; --muted:#5b6478; --line:#e2e7f0;
-  --blue:#2251a8; --red:#e0482f; --yellow:#f5b82e; --on-color:#ffffff;
+  --bg:#ffffff; --surface:#edf1f8; --ink:#0a1226; --muted:#333d52; --line:#aab4c6;
+  --blue:#153f96; --red:#c9361d; --yellow:#f5b82e; --on-color:#ffffff;
   --font:"Noto Sans KR","Noto Sans Arabic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -40,7 +40,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15.
 /* hero */
 .hero{position:relative;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;
   background:#2251a8 url("assets/hero.jpg") center 35%/cover no-repeat;color:#fff;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:26px}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.10) 0%,rgba(10,20,45,.05) 35%,rgba(10,20,45,.72) 100%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.10) 0%,rgba(10,20,45,.05) 35%,rgba(10,20,45,.82) 100%);pointer-events:none}
 .hero>*{position:relative;z-index:1}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#14213d;padding:5px 10px;border-radius:999px}
@@ -85,7 +85,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;fon
 footer p{margin:0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 </style>
-<script src="assets/nav.js?v=53bb3954" data-root=""></script>
+<script src="assets/nav.js?v=c03a54c8" data-root=""></script>
 </head>
 <body>
 <header class="hero gut">
