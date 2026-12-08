@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
 :root{--bg:#fff;--surface:#f4f6fb;--ink:#14213d;--muted:#5b6478;--line:#e2e7f0;--blue:#2251a8;--font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme: dark){:root{--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--blue:#7aa2f0;color-scheme:dark}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--blue:#7aa2f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--blue:#7aa2f0;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.7;

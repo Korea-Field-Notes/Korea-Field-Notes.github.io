@@ -20,9 +20,12 @@
   --font:"Noto Sans KR","Noto Sans Arabic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root{
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;
   --blue:#7aa2f0;--red:#ff7a5c;--yellow:#f7c650;--green:#5cc8a8;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;
+  --blue:#7aa2f0;--red:#ff7a5c;--yellow:#f7c650;--green:#5cc8a8;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}

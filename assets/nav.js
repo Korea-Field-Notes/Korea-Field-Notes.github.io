@@ -3,6 +3,14 @@
 (function(){
 "use strict";
 
+// Light / dark choice, applied before the page paints. No saved choice = follow the device.
+function themeNow(){ try { var v = localStorage.getItem("kfn-theme"); return (v==="light"||v==="dark") ? v : "auto"; } catch(_) { return "auto"; } }
+function applyTheme(v){
+  if (v==="light"||v==="dark") document.documentElement.setAttribute("data-theme", v);
+  else document.documentElement.removeAttribute("data-theme");
+}
+applyTheme(themeNow());
+
 // ===== Site settings (edit here) =====
 // Google Form link for "Suggest a place". Leave "" to hide the buttons.
 var FORM_URL = "https://forms.gle/c4ezvCtmE1T5Ec9X9";
@@ -19,13 +27,13 @@ var REQUESTS = [];
 
 
 var L = {
-  ko:{privacy:"개인정보 처리방침",site:"한국 여행 현장 메모",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
-  en:{privacy:"Privacy policy",site:"Korea Field Notes",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
-  zh:{privacy:"隐私政策",site:"韩国旅行现场笔记",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
-  ja:{privacy:"プライバシーポリシー",site:"韓国旅行・現地メモ",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
-  ar:{privacy:"سياسة الخصوصية",site:"ملاحظات ميدانية عن كوريا",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
-  fa:{privacy:"سیاست حفظ حریم خصوصی",site:"یادداشت‌های میدانی کره",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
-  tr:{privacy:"Gizlilik politikası",site:"Kore Saha Notları",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
+  ko:{theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"한국 여행 현장 메모",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
+  en:{theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Korea Field Notes",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
+  zh:{theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"韩国旅行现场笔记",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
+  ja:{theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"韓国旅行・現地メモ",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
+  ar:{theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"ملاحظات ميدانية عن كوريا",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
+  fa:{theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"یادداشت‌های میدانی کره",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
+  tr:{theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Kore Saha Notları",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
 };
 
 var me = document.currentScript;
@@ -71,7 +79,13 @@ loadNext();
 
 var css = ""
 + ":root{--kfn-w:248px;--kfn-bg:#ffffff;--kfn-ink:#14213d;--kfn-muted:#5b6478;--kfn-line:#e2e7f0;--kfn-accent:#2251a8;--kfn-soft:#eef3fc;--kfn-red:#e0482f;--kfn-yellow:#f5b82e}"
-+ "@media (prefers-color-scheme: dark){:root{--kfn-bg:#121a2a;--kfn-ink:#eef2fa;--kfn-muted:#a3adc2;--kfn-line:#2a3550;--kfn-accent:#7aa2f0;--kfn-soft:#1c2740;--kfn-red:#ff7a5c;--kfn-yellow:#f7c650}}"
++ "@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]){--kfn-bg:#121a2a;--kfn-ink:#eef2fa;--kfn-muted:#a3adc2;--kfn-line:#2a3550;--kfn-accent:#7aa2f0;--kfn-soft:#1c2740;--kfn-red:#ff7a5c;--kfn-yellow:#f7c650}}"
++ ":root[data-theme=\"dark\"]{--kfn-bg:#121a2a;--kfn-ink:#eef2fa;--kfn-muted:#a3adc2;--kfn-line:#2a3550;--kfn-accent:#7aa2f0;--kfn-soft:#1c2740;--kfn-red:#ff7a5c;--kfn-yellow:#f7c650}"
++ ".kfn-theme{margin-top:auto;display:flex;flex-direction:column;gap:6px}"
++ ".kfn-theme .kfn-h{margin:0}"
++ ".kfn-seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--kfn-soft)}"
++ ".kfn-seg button{flex:1;font:inherit;font-size:12.5px;font-weight:700;border:0;border-radius:999px;padding:6px 4px;background:transparent;color:var(--kfn-muted);cursor:pointer}"
++ ".kfn-seg button[aria-pressed=\"true\"]{background:var(--kfn-bg);color:var(--kfn-ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}"
 + ".kfn-side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:var(--kfn-w);max-width:86vw;background:var(--kfn-bg);color:var(--kfn-ink);border-inline-end:1px solid var(--kfn-line);"
 + "padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));padding-inline-start:max(16px,env(safe-area-inset-left,0px));"
 + "display:flex;flex-direction:column;gap:18px;overflow-y:auto;z-index:50;font-family:\"Noto Sans KR\",\"Noto Sans Arabic\",system-ui,sans-serif;font-size:14.5px;line-height:1.5}"
@@ -88,7 +102,7 @@ var css = ""
 + ".kfn-list small{font-size:12px;color:var(--kfn-muted);font-weight:400}"
 + ".kfn-req{padding:6px 10px;border:1px dashed var(--kfn-line);border-radius:10px;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}"
 + ".kfn-req i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--kfn-yellow);align-self:center;flex:none}"
-+ ".kfn-priv{font-size:12.5px;color:var(--kfn-muted)!important;text-decoration:underline!important;margin-top:auto}"
++ ".kfn-priv{font-size:12.5px;color:var(--kfn-muted)!important;text-decoration:underline!important}"
 + ".kfn-none{color:var(--kfn-muted);font-size:13.5px;padding:0 10px}"
 + ".kfn-ask{display:block;text-align:center;font-weight:700;color:#fff!important;background:var(--kfn-red);border-radius:999px;padding:10px 14px}"
 + ".kfn-menu{font:inherit;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;background:#14213d;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}"
@@ -131,6 +145,12 @@ function build(){
   btn.addEventListener("click",open);
   shade.addEventListener("click",close);
   side.addEventListener("click",function(e){ if(e.target.closest(".kfn-close")) close(); });
+  side.addEventListener("click",function(e){
+    var b = e.target.closest("[data-kfn-theme]"); if (!b) return;
+    var v = b.getAttribute("data-kfn-theme");
+    try { if (v==="auto") localStorage.removeItem("kfn-theme"); else localStorage.setItem("kfn-theme", v); } catch(_) {}
+    applyTheme(v); render();
+  });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&document.body.classList.contains("kfn-open")) close(); });
 
   function render(){
@@ -147,6 +167,10 @@ function build(){
     else { html += "<ul class=\"kfn-list\">"; REQUESTS.forEach(function(r){ html += "<li class=\"kfn-req\">" + esc(r[lg]||r.en||r.ko||r.text) + "<i aria-hidden=\"true\"></i></li>"; }); html += "</ul>"; }
     html += "</div>";
     html += "<a class=\"kfn-ask\" href=\"" + ROOT + "suggest/\"" + (here("suggest/")?" aria-current=\"page\"":"") + ">" + esc(t.ask) + "</a>";
+    var th = themeNow();
+    html += "<div class=\"kfn-theme\"><p class=\"kfn-h\">" + esc(t.theme) + "</p><div class=\"kfn-seg\" role=\"group\" aria-label=\"" + esc(t.theme) + "\">"
+      + ["auto","light","dark"].map(function(v){ return "<button type=\"button\" data-kfn-theme=\"" + v + "\" aria-pressed=\"" + (th===v) + "\">" + esc(t[v]) + "</button>"; }).join("")
+      + "</div></div>";
     html += "<a class=\"kfn-priv\" href=\"" + ROOT + "privacy/\">" + esc(t.privacy) + "</a>";
     side.innerHTML = html;
     side.setAttribute("aria-label", t.menu);
