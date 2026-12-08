@@ -35,7 +35,7 @@ var BASEPAD = (me && me.getAttribute("data-base-pad")) || "0px";
 window.KFN = {FORM_URL:FORM_URL, SUGGEST:ROOT + "suggest/", PLACES:PLACES, REQUESTS:REQUESTS};
 
 // "Next to visit": posts the site owner marked on the board (status approved + next true).
-// Read-only public query through the Firestore REST API, cached for 10 minutes per tab.
+// Read-only public query through the Firestore REST API, cached for 3 minutes per tab.
 var FS_URL = "https://firestore.googleapis.com/v1/projects/korea-field-notes/databases/(default)/documents:runQuery?key=AIzaSyAAhJEtT8MwevKzLNc00lpMY24AR7OVZ4E";
 function addRequests(list){
   var seen = {};
@@ -49,7 +49,7 @@ function addRequests(list){
 function loadNext(){
   try {
     var c = JSON.parse(sessionStorage.getItem("kfn-next") || "null");
-    if (c && Date.now() - c.t < 600000) { addRequests(c.v); return; }
+    if (c && Date.now() - c.t < 180000) { addRequests(c.v); return; }
   } catch(_) {}
   if (!window.fetch) return;
   var f = function(path, v){ return {fieldFilter:{field:{fieldPath:path}, op:"EQUAL", value:v}}; };

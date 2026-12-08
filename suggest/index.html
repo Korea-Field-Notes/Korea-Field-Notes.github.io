@@ -273,6 +273,8 @@ function renderAuth(){
 function renderAll(){staticText();renderAuth();renderMine();renderPub();renderAdmin()}
 
 async function refresh(){
+  // Any change on the board (post, edit, delete, publish) makes the "Next to visit" list reload on the next page.
+  try{sessionStorage.removeItem("kfn-next")}catch(_){}
   if(!fb)return;
   try{const s=await fb.getDocs(fb.query(fb.collection(fb.db,"requests"),fb.where("status","==","approved"),fb.limit(100)));pub=s.docs.map(d=>({id:d.id,...d.data()}))}
   catch(e){console.error(e);pub=null}
