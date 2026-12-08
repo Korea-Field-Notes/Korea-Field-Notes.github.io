@@ -13,6 +13,7 @@ var PLACES = [
    city:{ko:"서울 · 종로구",en:"Seoul · Jongno",zh:"首尔 · 钟路区",ja:"ソウル・鍾路区",ar:"سيول · جونغنو",fa:"سئول · جونگنو",tr:"Seul · Jongno"}}
 ];
 // Places visitors asked for that are not checked yet, e.g. {ko:"창덕궁 후원", en:"Changdeokgung Secret Garden"}
+// Posts marked "Next to visit" on the board are added to this list automatically.
 var REQUESTS = [];
 // =====================================
 
@@ -32,6 +33,41 @@ var ROOT = (me && me.getAttribute("data-root")) || "";
 var BASEPAD = (me && me.getAttribute("data-base-pad")) || "0px";
 // SUGGEST: the on-site board page. FORM_URL stays as the no-sign-in fallback.
 window.KFN = {FORM_URL:FORM_URL, SUGGEST:ROOT + "suggest/", PLACES:PLACES, REQUESTS:REQUESTS};
+
+// "Next to visit": posts the site owner marked on the board (status approved + next true).
+// Read-only public query through the Firestore REST API, cached for 10 minutes per tab.
+var FS_URL = "https://firestore.googleapis.com/v1/projects/korea-field-notes/databases/(default)/documents:runQuery?key=AIzaSyAAhJEtT8MwevKzLNc00lpMY24AR7OVZ4E";
+function addRequests(list){
+  var seen = {};
+  REQUESTS.forEach(function(r){ seen[String(r.text||r.ko||r.en||"").trim().toLowerCase()] = 1; });
+  list.forEach(function(name){
+    var k = String(name||"").trim(); if (!k || seen[k.toLowerCase()]) return;
+    seen[k.toLowerCase()] = 1; REQUESTS.push({text:k});
+  });
+  try { document.dispatchEvent(new CustomEvent("kfn:requests")); } catch(_) {}
+}
+function loadNext(){
+  try {
+    var c = JSON.parse(sessionStorage.getItem("kfn-next") || "null");
+    if (c && Date.now() - c.t < 600000) { addRequests(c.v); return; }
+  } catch(_) {}
+  if (!window.fetch) return;
+  var f = function(path, v){ return {fieldFilter:{field:{fieldPath:path}, op:"EQUAL", value:v}}; };
+  fetch(FS_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({structuredQuery:{
+    from:[{collectionId:"requests"}],
+    where:{compositeFilter:{op:"AND", filters:[f("status",{stringValue:"approved"}), f("next",{booleanValue:true})]}},
+    select:{fields:[{fieldPath:"place"},{fieldPath:"createdAt"}]}, limit:30}})})
+  .then(function(r){ return r.ok ? r.json() : []; })
+  .then(function(rows){
+    var docs = (rows||[]).filter(function(x){ return x.document; }).map(function(x){ return x.document.fields || {}; });
+    docs.sort(function(a,b){ return String((b.createdAt||{}).timestampValue||"").localeCompare(String((a.createdAt||{}).timestampValue||"")); });
+    var v = docs.map(function(d){ return (d.place||{}).stringValue || ""; }).filter(Boolean);
+    try { sessionStorage.setItem("kfn-next", JSON.stringify({t:Date.now(), v:v})); } catch(_) {}
+    addRequests(v);
+  })
+  .catch(function(){});
+}
+loadNext();
 
 var css = ""
 + ":root{--kfn-w:248px;--kfn-bg:#ffffff;--kfn-ink:#14213d;--kfn-muted:#5b6478;--kfn-line:#e2e7f0;--kfn-accent:#2251a8;--kfn-soft:#eef3fc;--kfn-red:#e0482f;--kfn-yellow:#f5b82e}"
@@ -108,7 +144,7 @@ function build(){
     });
     html += "</ul></div><div><p class=\"kfn-h\">" + esc(t.next) + "</p>";
     if (!REQUESTS.length) html += "<p class=\"kfn-none\">" + esc(t.none) + "</p>";
-    else { html += "<ul class=\"kfn-list\">"; REQUESTS.forEach(function(r){ html += "<li class=\"kfn-req\">" + esc(r[lg]||r.en||r.ko) + "<i aria-hidden=\"true\"></i></li>"; }); html += "</ul>"; }
+    else { html += "<ul class=\"kfn-list\">"; REQUESTS.forEach(function(r){ html += "<li class=\"kfn-req\">" + esc(r[lg]||r.en||r.ko||r.text) + "<i aria-hidden=\"true\"></i></li>"; }); html += "</ul>"; }
     html += "</div>";
     html += "<a class=\"kfn-ask\" href=\"" + ROOT + "suggest/\"" + (here("suggest/")?" aria-current=\"page\"":"") + ">" + esc(t.ask) + "</a>";
     html += "<a class=\"kfn-priv\" href=\"" + ROOT + "privacy/\">" + esc(t.privacy) + "</a>";
@@ -116,6 +152,7 @@ function build(){
     side.setAttribute("aria-label", t.menu);
   }
   render();
+  document.addEventListener("kfn:requests", render);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
