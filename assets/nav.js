@@ -27,13 +27,13 @@ var REQUESTS = [];
 
 
 var L = {
-  ko:{theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"한국 여행 현장 메모",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
-  en:{theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Korea Field Notes",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
-  zh:{theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"韩国旅行现场笔记",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
-  ja:{theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"韓国旅行・現地メモ",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
-  ar:{theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"ملاحظات ميدانية عن كوريا",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
-  fa:{theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"یادداشت‌های میدانی کره",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
-  tr:{theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Kore Saha Notları",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
+  ko:{copy:"글과 사진은 허락 없이 가져다 쓸 수 없어요.",theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"한국 여행 현장 메모",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
+  en:{copy:"Text and photos may not be reused without permission.",theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Korea Field Notes",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
+  zh:{copy:"未经许可，请勿转载本站文字和照片。",theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"韩国旅行现场笔记",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
+  ja:{copy:"文章と写真の無断転載はご遠慮ください。",theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"韓国旅行・現地メモ",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
+  ar:{copy:"لا يجوز إعادة استخدام النصوص والصور دون إذن.",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"ملاحظات ميدانية عن كوريا",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
+  fa:{copy:"استفاده از متن‌ها و عکس‌ها بدون اجازه مجاز نیست.",theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"یادداشت‌های میدانی کره",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
+  tr:{copy:"Metinler ve fotoğraflar izinsiz kullanılamaz.",theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Kore Saha Notları",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
 };
 
 var me = document.currentScript;
@@ -102,6 +102,7 @@ var css = ""
 + ".kfn-list small{font-size:12px;color:var(--kfn-muted);font-weight:400}"
 + ".kfn-req{padding:6px 10px;border:1px dashed var(--kfn-line);border-radius:10px;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}"
 + ".kfn-req i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--kfn-yellow);align-self:center;flex:none}"
++ ".kfn-copy{max-width:680px;margin:20px auto 0;padding:0 8px 10px;text-align:center;font-size:12px;line-height:1.5;color:var(--kfn-muted)}"
 + ".kfn-priv{font-size:12.5px;color:var(--kfn-muted)!important;text-decoration:underline!important}"
 + ".kfn-none{color:var(--kfn-muted);font-size:13.5px;padding:0 10px}"
 + ".kfn-ask{display:block;text-align:center;font-weight:700;color:#fff!important;background:var(--kfn-red);border-radius:999px;padding:10px 14px}"
@@ -132,6 +133,9 @@ function build(){
   var side = document.createElement("nav"); side.className = "kfn-side"; side.id = "kfnSide";
   var shade = document.createElement("div"); shade.className = "kfn-shade";
   document.body.appendChild(shade); document.body.appendChild(side);
+  // Copyright line at the end of every page (wording follows the page language).
+  var copy = document.createElement("p"); copy.className = "kfn-copy";
+  document.body.insertBefore(copy, shade);
   document.body.classList.add("kfn-on");
 
   var btn = document.createElement("button"); btn.className = "kfn-menu"; btn.type = "button";
@@ -173,6 +177,8 @@ function build(){
       + "</div></div>";
     html += "<a class=\"kfn-priv\" href=\"" + ROOT + "privacy/\">" + esc(t.privacy) + "</a>";
     side.innerHTML = html;
+    var y = new Date().getFullYear();
+    copy.textContent = "\u00a9 " + (y > 2026 ? "2026\u2013" + y : "2026") + " Korea Field Notes. " + t.copy;
     side.setAttribute("aria-label", t.menu);
   }
   render();
