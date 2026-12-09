@@ -687,7 +687,6 @@ const PF={"ko": {"sub": "경복궁에서 자주 받는 질문들을 모아 둔 �
 // Paste your Google Form link here to show the question buttons and form link. Leave empty to hide them.
 const FEEDBACK_URL=(window.KFN&&window.KFN.SUGGEST)||"";
 const BK={"ko": "한국 여행 현장 메모", "en": "Korea Field Notes", "zh": "韩国旅行现场笔记", "ja": "韓国旅行・現地メモ", "ar": "ملاحظات ميدانية عن كوريا", "fa": "یادداشت‌های میدانی کره", "tr": "Kore Saha Notları"};
-var lastWc=null;
 const PH={"gwanghwamun": [{"f": "gwanghwamun.jpg", "w": 1400, "h": 1050, "c": {"ko": "궁 안쪽에서 본 광화문", "en": "Gwanghwamun Gate, seen from inside the palace", "zh": "从宫内看光化门", "ja": "宮の内側から見た光化門", "ar": "بوابة غوانغهوامون من داخل القصر", "fa": "دروازه گوانگ‌هوامون از داخل کاخ", "tr": "Saray içinden Gwanghwamun Kapısı"}}, {"f": "gwanghwamun-guards.jpg", "w": 1400, "h": 1050, "c": {"ko": "광화문 앞에 서 있는 수문장들 (교대식이 없는 평소 모습)", "en": "Gate guards standing in front of Gwanghwamun (a normal moment, not the ceremony)", "zh": "站在光化门前的守门将（平时的样子，不是交接仪式）", "ja": "光化門の前に立つ守門将たち（交代式ではない普段の様子）", "ar": "حراس البوابة أمام غوانغهوامون (في وقت عادي، وليس أثناء المراسم)", "fa": "نگهبانان جلوی دروازه گوانگ‌هوامون (حالت عادی، نه هنگام مراسم)", "tr": "Gwanghwamun önünde duran kapı muhafızları (tören dışında, olağan bir an)"}}], "geunjeongjeon": [{"f": "geunjeongjeon-courtyard.jpg", "w": 1400, "h": 1050, "c": {"ko": "비 그친 뒤의 근정전과 돌이 깔린 앞마당", "en": "Geunjeongjeon and its stone-paved courtyard after rain", "zh": "雨后的勤政殿与石板铺成的前庭", "ja": "雨上がりの勤政殿と石敷きの前庭", "ar": "قاعة غونجونغجون وساحتها المرصوفة بالحجارة بعد المطر", "fa": "تالار گئونجونگ‌جون و حیاط سنگ‌فرش آن پس از باران", "tr": "Yağmurdan sonra Geunjeongjeon ve taş döşeli avlusu"}}, {"f": "geunjeongjeon.jpg", "w": 1400, "h": 1050, "c": {"ko": "관람객이 많은 낮의 근정전 앞", "en": "Geunjeongjeon on a busy afternoon", "zh": "游客众多的白天的勤政殿前", "ja": "観光客で賑わう昼の勤政殿前", "ar": "أمام قاعة غونجونغجون في وقت الظهيرة المزدحم", "fa": "جلوی تالار گئونجونگ‌جون در یک بعدازظهر شلوغ", "tr": "Kalabalık bir öğleden sonra Geunjeongjeon önü"}}, {"f": "geunjeongjeon-inside-1.jpg", "w": 1400, "h": 1050, "c": {"ko": "근정전 안: 왕이 앉던 자리(어좌)와 뒤의 일월오봉도", "en": "Inside Geunjeongjeon: the royal throne and the Sun, Moon and Five Peaks screen", "zh": "勤政殿内部：御座与后面的日月五峰图", "ja": "勤政殿の内部：玉座と後ろの日月五峰図", "ar": "داخل قاعة غونجونغجون: العرش الملكي ولوحة الشمس والقمر والقمم الخمس خلفه", "fa": "داخل تالار گئونجونگ‌جون: تخت پادشاه و پرده خورشید، ماه و پنج قله پشت آن", "tr": "Geunjeongjeon'un içi: kraliyet tahtı ve arkasındaki Güneş, Ay ve Beş Tepe paravanı"}}, {"f": "geunjeongjeon-inside-2.jpg", "w": 1400, "h": 1050, "c": {"ko": "옆에서 본 근정전 안과 천장의 용 장식", "en": "Inside Geunjeongjeon from the side, with the dragon carving on the ceiling", "zh": "从侧面看勤政殿内部和天花板上的龙饰", "ja": "横から見た勤政殿の内部と天井の龍の装飾", "ar": "داخل قاعة غونجونغجون من الجانب، مع زخرفة التنين في السقف", "fa": "نمای کناری داخل تالار گئونجونگ‌جون و تزئین اژدها در سقف", "tr": "Yandan Geunjeongjeon'un içi ve tavandaki ejderha süslemesi"}}], "gyeonghoeru": [{"f": "gyeonghoeru-2-front.jpg", "w": 1400, "h": 1050, "c": {"ko": "정면에서 본 경회루와 연못에 비친 모습", "en": "Gyeonghoeru from the front, reflected in the pond", "zh": "从正面看庆会楼及其池中倒影", "ja": "正面から見た慶会楼と池に映る姿", "ar": "جناح غيونغهويرو من الأمام وانعكاسه في البركة", "fa": "کوشک گیونگهوئه‌رو از روبه‌رو و بازتابش در برکه", "tr": "Önden Gyeonghoeru ve göldeki yansıması"}}, {"f": "gyeonghoeru-3-side.jpg", "w": 1400, "h": 1050, "c": {"ko": "연못가에서 비스듬히 본 경회루와 뒤쪽 산", "en": "Gyeonghoeru from the pond's edge, with the mountains behind", "zh": "从池边斜看庆会楼和后面的山", "ja": "池のほとりから斜めに見た慶会楼と背後の山", "ar": "غيونغهويرو من حافة البركة، والجبال خلفه", "fa": "گیونگهوئه‌رو از لبه برکه، با کوه‌های پشت آن", "tr": "Gölün kenarından Gyeonghoeru ve arkadaki dağlar"}}, {"f": "gyeonghoeru-1-branches.jpg", "w": 1400, "h": 1050, "c": {"ko": "나뭇가지 사이로 보이는 경회루", "en": "Gyeonghoeru through the bare branches", "zh": "透过树枝看到的庆会楼", "ja": "木の枝越しに見える慶会楼", "ar": "غيونغهويرو من بين أغصان الأشجار", "fa": "گیونگهوئه‌رو از میان شاخه‌های درختان", "tr": "Ağaç dalları arasından Gyeonghoeru"}}, {"f": "gyeonghoeru-4-gate.jpg", "w": 1050, "h": 1400, "c": {"ko": "경회루로 건너가는 돌다리. 입구가 막혀 있어 밖에서만 볼 수 있어요", "en": "The stone bridge to Gyeonghoeru. The entrance is closed, so you can only look from outside", "zh": "通往庆会楼的石桥。入口封闭，只能在外面看", "ja": "慶会楼へ渡る石橋。入口は閉じられていて外から見るだけです", "ar": "الجسر الحجري المؤدي إلى غيونغهويرو. المدخل مغلق، فلا يمكن المشاهدة إلا من الخارج", "fa": "پل سنگی به سوی گیونگهوئه‌رو. ورودی بسته است و فقط از بیرون می‌شود دید", "tr": "Gyeonghoeru'ya giden taş köprü. Giriş kapalı, yalnızca dışarıdan bakılabiliyor"}}], "hyangwonjeong": [{"f": "hyangwonjeong-2-front.jpg", "w": 1400, "h": 1050, "c": {"ko": "연못 가운데 섬 위의 향원정과 북쪽으로 건너가는 나무다리(취향교)", "en": "Hyangwonjeong on its island, with the wooden bridge (Chwihyanggyo) to the north", "zh": "池中小岛上的香远亭和通往北边的木桥（醉香桥）", "ja": "池の中の島に建つ香遠亭と北へ渡る木の橋（酔香橋）", "ar": "جناح هيانغوونجونغ على جزيرته، والجسر الخشبي (تشويهيانغغيو) نحو الشمال", "fa": "کوشک هیانگوونجونگ روی جزیره، با پل چوبی (چوی‌هیانگ‌گیو) به سمت شمال", "tr": "Adasındaki Hyangwonjeong ve kuzeye uzanan ahşap köprü (Chwihyanggyo)"}}, {"f": "hyangwonjeong-1-branches.jpg", "w": 1400, "h": 1050, "c": {"ko": "나뭇가지 아래로 보이는 향원정과 연못", "en": "Hyangwonjeong and the pond under the branches", "zh": "树枝下看到的香远亭和池塘", "ja": "木の枝の下に見える香遠亭と池", "ar": "هيانغوونجونغ والبركة من تحت أغصان الأشجار", "fa": "هیانگوونجونگ و برکه از زیر شاخه‌ها", "tr": "Dalların altından Hyangwonjeong ve gölet"}}, {"f": "hyangwonjeong-3-gate.jpg", "w": 1050, "h": 1400, "c": {"ko": "향원정 다리 앞 문. 잠겨 있어 섬 안으로는 들어갈 수 없어요", "en": "The gate before the bridge to Hyangwonjeong. It is locked, so you cannot go onto the island", "zh": "香远亭桥前的门。门是锁着的，不能进入岛内", "ja": "香遠亭の橋の前の門。鍵がかかっていて島には入れません", "ar": "البوابة أمام جسر هيانغوونجونغ. إنها مقفلة، فلا يمكن دخول الجزيرة", "fa": "دروازه جلوی پل هیانگوونجونگ. قفل است و نمی‌شود وارد جزیره شد", "tr": "Hyangwonjeong köprüsünün önündeki kapı. Kilitli olduğu için adaya geçilemiyor"}}], "folkmuseum": [{"f": "folkmuseum-front.jpg", "w": 1050, "h": 1400, "c": {"ko": "국립민속박물관 정면", "en": "The front of the National Folk Museum of Korea", "zh": "国立民俗博物馆正面", "ja": "国立民俗博物館の正面", "ar": "واجهة المتحف الوطني للتراث الشعبي الكوري", "fa": "نمای روبه‌روی موزه ملی فرهنگ عامه کره", "tr": "Kore Ulusal Halk Müzesi'nin önü"}}], "wc3": [{"f": "wc3-mansimun.jpg", "w": 1400, "h": 1050, "c": {"ko": "만시문 바로 옆 화장실 (흥복전 남쪽)", "en": "The restroom right next to Mansimun Gate (south of Heungbokjeon)", "zh": "万始门旁边的洗手间（兴福殿南侧）", "ja": "萬始門のすぐ横のトイレ（興福殿の南）", "ar": "دورة المياه بجوار بوابة مانسيمون مباشرة (جنوب هونغبوكجون)", "fa": "سرویس بهداشتی درست کنار دروازه مان‌سی‌مون (جنوب هونگ‌بوک‌جون)", "tr": "Mansimun Kapısı'nın hemen yanındaki tuvalet (Heungbokjeon'un güneyi)"}}], "wc4": [{"f": "wc4-path.jpg", "w": 1050, "h": 1400, "c": {"ko": "향원정 동쪽 화장실로 가는 길. 화장실 표지판을 따라가요", "en": "The path to the restroom east of Hyangwonjeong. Follow the restroom sign", "zh": "通往香远亭东侧洗手间的路，跟着洗手间指示牌走", "ja": "香遠亭の東側のトイレへ行く道。トイレの案内板に沿って進みます", "ar": "الطريق إلى دورة المياه شرق هيانغوونجونغ. اتبع لافتة دورة المياه", "fa": "مسیر سرویس بهداشتی شرق هیانگوونجونگ. تابلوی سرویس را دنبال کنید", "tr": "Hyangwonjeong'un doğusundaki tuvalete giden yol. Tuvalet tabelasını izleyin"}}], "wc5": [{"f": "wc5-office.jpg", "w": 1400, "h": 1050, "c": {"ko": "경복궁관리소 옆 화장실 (건춘문 북쪽)", "en": "The restroom next to the palace management office (north of Geonchunmun)", "zh": "景福宫管理所旁边的洗手间（建春门北侧）", "ja": "景福宮管理所の横のトイレ（建春門の北）", "ar": "دورة المياه بجوار مكتب إدارة القصر (شمال غونتشونمون)", "fa": "سرویس بهداشتی کنار دفتر مدیریت کاخ (شمال گونچون‌مون)", "tr": "Saray yönetim ofisinin yanındaki tuvalet (Geonchunmun'un kuzeyi)"}}], "wc6": [{"f": "wc6-culture.jpg", "w": 1400, "h": 1050, "c": {"ko": "전통문화배움터 옆 화장실 (국립민속박물관 건물 밖)", "en": "The restroom next to the Traditional Culture Center (outside the National Folk Museum building)", "zh": "传统文化学习馆旁边的洗手间（国立民俗博物馆建筑外）", "ja": "伝統文化学び舎の横のトイレ（国立民俗博物館の建物の外）", "ar": "دورة المياه بجوار مركز الثقافة التقليدية (خارج مبنى المتحف الوطني للتراث الشعبي)", "fa": "سرویس بهداشتی کنار مرکز فرهنگ سنتی (بیرون ساختمان موزه ملی فرهنگ عامه)", "tr": "Geleneksel Kültür Merkezi'nin yanındaki tuvalet (Ulusal Halk Müzesi binasının dışında)"}}], "palacemuseum": [{"f": "palacemuseum-hours.jpg", "w": 1050, "h": 1400, "c": {"ko": "국립고궁박물관 입구의 관람 안내판", "en": "Visiting hours sign at the National Palace Museum entrance", "zh": "国立古宫博物馆入口的参观指南", "ja": "国立古宮博物館入口の観覧案内板", "ar": "لافتة مواعيد الزيارة عند مدخل المتحف الوطني للقصر", "fa": "تابلوی ساعات بازدید در ورودی موزه ملی کاخ", "tr": "Ulusal Saray Müzesi girişindeki ziyaret saatleri tabelası"}}], "bukchon": [{"f": "bukchon-1-wall.jpg", "w": 1050, "h": 1400, "c": {"ko": "① 경복궁 동쪽 돌담길을 따라 걸어요", "en": "① Walk along the palace's east stone wall", "zh": "① 沿着景福宫东侧石墙走", "ja": "① 景福宮の東側の石垣沿いに歩きます", "ar": "① امشِ بمحاذاة السور الحجري الشرقي للقصر", "fa": "① کنار دیوار سنگی شرقی کاخ راه بروید", "tr": "① Sarayın doğu taş duvarı boyunca yürüyün"}}, {"f": "bukchon-2-cross.jpg", "w": 1400, "h": 1050, "c": {"ko": "② 횡단보도로 큰길을 건너요", "en": "② Cross the main road at the crosswalk", "zh": "② 走人行横道过大马路", "ja": "② 横断歩道で大通りを渡ります", "ar": "② اعبر الشارع الرئيسي من ممر المشاة", "fa": "② از خط عابر پیاده از خیابان اصلی رد شوید", "tr": "② Ana caddeyi yaya geçidinden geçin"}}, {"f": "bukchon-3-alley.jpg", "w": 1050, "h": 1400, "c": {"ko": "③ 동쪽 골목으로 올라가요", "en": "③ Head up the alleys to the east", "zh": "③ 往东边的小巷走上去", "ja": "③ 東側の路地を上っていきます", "ar": "③ اصعد عبر الأزقة شرقاً", "fa": "③ از کوچه‌های سمت شرق بالا بروید", "tr": "③ Doğudaki ara sokaklardan yukarı çıkın"}}, {"f": "bukchon-4-redzone.jpg", "w": 1050, "h": 1400, "c": {"ko": "레드존 안내판: 17:00~다음 날 10:00 관광객 방문 제한, 과태료 10만 원", "en": "Red Zone sign: no tourist visits 17:00–10:00, fine KRW 100,000", "zh": "红色区域告示：17:00至次日10:00限制游客进入，罚款10万韩元", "ja": "レッドゾーン案内板：17:00〜翌10:00は観光客の訪問制限、過料10万ウォン", "ar": "لافتة المنطقة الحمراء: يُمنع دخول السياح من 17:00 حتى 10:00، والغرامة 100,000 وون", "fa": "تابلوی منطقه قرمز: ورود گردشگران از ۱۷:۰۰ تا ۱۰:۰۰ ممنوع، جریمه ۱۰۰٬۰۰۰ وون", "tr": "Kırmızı Bölge tabelası: 17:00–10:00 arası turist ziyareti yasak, ceza 100.000 KRW"}}, {"f": "bukchon-5-hanok.jpg", "w": 1050, "h": 1400, "c": {"ko": "북촌 한옥 골목", "en": "A hanok alley in Bukchon", "zh": "北村韩屋小巷", "ja": "北村の韓屋の路地", "ar": "زقاق بيوت الهانوك في بوكتشون", "fa": "کوچه‌ای با خانه‌های هانوک در بوکچون", "tr": "Bukchon'da bir hanok sokağı"}}, {"f": "bukchon-6-hanok.jpg", "w": 1050, "h": 1400, "c": {"ko": "주민이 사는 골목이에요. 조용히 다녀 주세요", "en": "People live here. Please keep your voice down", "zh": "这里有居民居住，请保持安静", "ja": "住民が暮らす路地です。お静かに", "ar": "يسكن الناس هنا، يُرجى خفض الصوت", "fa": "اینجا مردم زندگی می‌کنند؛ لطفاً آرام باشید", "tr": "Burada insanlar yaşıyor, lütfen sessiz olun"}}]};
 const PHN={"ko": "직접 찍은 사진이에요. 사진을 누르면 크게 볼 수 있어요.", "en": "Photos taken on site. Tap a photo to see it larger.", "zh": "现场亲自拍摄的照片，点击可查看大图。", "ja": "現地で撮影した写真です。タップすると大きく表示されます。", "ar": "صور التُقطت في الموقع. اضغط على الصورة لتكبيرها.", "fa": "عکس‌ها در محل گرفته شده‌اند. برای دیدن بزرگ‌تر روی عکس بزنید.", "tr": "Fotoğraflar yerinde çekildi. Büyük görmek için fotoğrafa dokunun."};
 function phHtml(id){const l=PH[id];if(!l)return "";const c=p=>p.c[lang]||p.c.en,n=l.length;const figs=l.map((p,i)=>`<figure><button type="button" class="phz" aria-label="${esc(c(p))}"><img src="../assets/gyeongbokgung/${p.f}" alt="${esc(c(p))}" loading="lazy" width="${p.w}" height="${p.h}"></button><figcaption>${n>1?`<b>${i+1}/${n}</b> `:""}${esc(c(p))}</figcaption></figure>`).join("");if(n===1)return `<div class="phs"><div class="ph">${figs}</div></div><p class="phn">${esc(PHN[lang]||PHN.en)}</p>`;return `<div class="phs" data-n="${n}"><div class="ph" tabindex="0">${figs}</div><button type="button" class="phb prev" data-d="-1" aria-label="Previous photo" disabled>&#8249;</button><button type="button" class="phb next" data-d="1" aria-label="Next photo">&#8250;</button><div class="phd" aria-hidden="true">${l.map((_,i)=>`<i${i?"":" class=\"on\""}></i>`).join("")}</div></div><p class="phn">${esc(PHN[lang]||PHN.en)}</p>`}
@@ -706,6 +705,7 @@ let lang="ko";
 try{const s=localStorage.getItem("gbg-lang");if(s&&T[s])lang=s;else{const nl=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);lang=T[nl]?nl:"en"}}catch(e){const nl=(navigator.language||"en").toLowerCase().slice(0,2);lang=T[nl]?nl:"en"}
 if(window.KFN_LANG&&T[window.KFN_LANG])lang=window.KFN_LANG;
 let me=null, target="wc", toilets=[], dbOK=null, isOwner=false, tool="none", selWc=null, asks={};
+let pickWc=null, zoomOff=false; // restroom tapped on the map; map zoom turned off by the visitor
 let db=null, halal=[], drafts={}, spots=[], today=null, fbDocs=[], userCap=null;
 
 const $=id=>document.getElementById(id);
@@ -768,13 +768,22 @@ function drawMap(){
   }
   // target ring + route
   let tp=null;
-  if(target==="wc"&&nearest)tp=nearest.w;
+  if(target==="wc"){const sw=shownWc();if(sw)tp=sw.w}
   else if(target==="exit"&&me)tp=nearestExit();
   else if(tgt)tp=tgt; else if(target==="ceremony")tp=c;
   const tx=tp?(target==="wc"&&tp._x!==undefined?tp._x:X(tp.lon)):0;
   if(tp){el("circle",{class:"ring",cx:tx,cy:Y(tp.lat),r:30})}
   if(me&&tp){el("line",{class:"route",x1:X(me.lon),y1:Y(me.lat),x2:tx,y2:Y(tp.lat)})}
   if(me){const mg=el("g",{class:"me"});el("circle",{class:"r",cx:X(me.lon),cy:Y(me.lat),r:26},mg);el("circle",{class:"c",cx:X(me.lon),cy:Y(me.lat),r:11},mg)}
+  // restroom chosen: zoom the map to you and that restroom so the buildings in between are easy to read (same shape, so the page does not jump)
+  let vb=[0,0,W,H];
+  if(target==="wc"&&tp&&!zoomOff){
+    const xs=[tx],ys=[Y(tp.lat)];if(me){xs.push(X(me.lon));ys.push(Y(me.lat))}
+    const asp=W/H,pad=90,cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+    let w=Math.max(380,Math.max(...xs)-Math.min(...xs)+pad*2,(Math.max(...ys)-Math.min(...ys)+pad*2)*asp);w=Math.min(w,W);const h=w/asp;
+    vb=[Math.min(Math.max(cx-w/2,0),W-w),Math.min(Math.max(cy-h/2,0),H-h),w,h];
+  }
+  svg.setAttribute("viewBox",vb.map(v=>v.toFixed(0)).join(" "));
 }
 
 function svgPoint(ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return toLL(p.x,p.y)}
@@ -784,7 +793,7 @@ svg.addEventListener("click",ev=>{
   if(isOwner&&tool==="move"&&selWc){moveWc(selWc,ll);return}
   me=ll; render();
 });
-function onWcClick(id){lastWc=id;
+function onWcClick(id){pickWc=id;zoomOff=false;
   if(isOwner&&$("admin").hidden===false&&(tool!=="none"||true)){selWc=selWc===id?null:id; if(!selWc&&tool==="move")setTool("none");}
   target="wc"; render();
 }
@@ -794,6 +803,12 @@ function nearestWc(){
   if(!toilets.length)return null;
   if(!me){return null}
   let best=null,bd=1e9;for(const w of toilets){const d=dist(me,w);if(d<bd){bd=d;best=w}}return {w:best,d:bd};
+}
+function shownWc(){
+  if(!toilets.length)return null;
+  const p=pickWc&&toilets.find(w=>w.id===pickWc);
+  if(p)return {w:p,d:me?dist(me,p):null,picked:true};
+  return me?nearestWc():null;
 }
 function nearestExit(){let best=null,bd=1e9;for(const p of P.filter(p=>p.exit)){const d=dist(me,p);if(d<bd){bd=d;best=p}}return best}
 
@@ -816,6 +831,10 @@ function exitGuide(p,btns){
   const g=EXG[p.id];if(!g)return "";
   return `<div class="meta"><b>${esc(pickL(g.dir))}</b> · ${esc(pickL(g.out))}</div>`+(btns?mapBtns(g.q[0],g.q[1]):"");
 }
+const WCP={ko:"고른 화장실",en:"Selected restroom",zh:"选中的洗手间",ja:"選んだトイレ",ar:"دورة المياه المختارة",fa:"سرویس بهداشتی انتخاب‌شده",tr:"Seçilen tuvalet"};
+const ZM={on:{},off:{}};
+Object.assign(ZM.on,{ko:"화장실 쪽 크게 보기",en:"Zoom in on the restroom",zh:"放大洗手间附近",ja:"トイレ周辺を拡大",ar:"تكبير منطقة دورة المياه",fa:"بزرگ‌نمایی اطراف سرویس",tr:"Tuvalete yakınlaştır"});
+Object.assign(ZM.off,{ko:"전체 지도 보기",en:"Show the whole map",zh:"查看整张地图",ja:"地図全体を表示",ar:"عرض الخريطة كاملة",fa:"نمایش کل نقشه",tr:"Haritanın tamamını göster"});
 const WCN={ko:n=>`화장실 ${n}곳`,en:n=>`${n} restrooms`,zh:n=>`${n}处洗手间`,ja:n=>`トイレ ${n}か所`,ar:n=>`${n} دورات مياه`,fa:n=>`${n} سرویس بهداشتی`,tr:n=>`${n} tuvalet`};
 function renderAnswer(){
   if(target==="halal"){renderHalal();return}
@@ -826,8 +845,9 @@ function renderAnswer(){
     k=L.wc;
     if(dbOK===false&&!toilets.length){big="—";meta=L.noWc}
     else if(!toilets.length){big="—";meta=L.noWc}
-    else if(!me){big=WCN[lang](toilets.length);meta=L.needMe}
-    else{const n=nearestWc();const m=Math.round(n.d/10)*10||10;big=wcLabel(n.w)+(n.w.verified?"":` <span class="pill soft">${L.unver}</span>`);meta=L.line(dirOf(me,n.w),m,walkMin(n.d));{const nt=lang==="ko"?n.w.note:(n.w.noteEn||n.w.note);if(nt)meta+=`<br>${esc(nt)}`}}
+    else if(!shownWc()){big=WCN[lang](toilets.length);meta=L.needMe}
+    else{const n=shownWc();if(n.picked)k=WCP[lang];const m=Math.round((n.d||0)/10)*10||10;big=wcLabel(n.w)+(n.w.verified?"":` <span class="pill soft">${L.unver}</span>`);meta=n.d!=null?L.line(dirOf(me,n.w),m,walkMin(n.d)):L.needMe;
+      xg=`<div class="row">${routeBtn("경복궁 화장실 ("+nearestLandmark(n.w).ko+" 근처)",n.w.lat,n.w.lon)}<button type="button" class="btn" id="zoomBtn">${esc(zoomOff?ZM.on[lang]:ZM.off[lang])}</button></div>`;{const nt=lang==="ko"?n.w.note:(n.w.noteEn||n.w.note);if(nt)meta+=`<br>${esc(nt)}`}}
   }else if(target==="exit"){
     k=L.exit;
     if(!me){big=P.filter(p=>p.exit).map(short).join(" · ");meta=L.needMe;xg=P.filter(p=>p.exit).map(p=>exitGuide(p,false).replace('<b>',`<b>${esc(short(p))}</b> · <b>`)).join("")}
@@ -840,9 +860,9 @@ function renderAnswer(){
     else{const d=dist(me,p);meta=(where?where+"<br>":"")+L.line(dirOf(me,p),Math.round(d/10)*10||10,walkMin(d))}
     if(p.exit)xg=exitGuide(p,true);
   }
-  const gp=target==="wc"?(me&&toilets.length?nearestWc().w:null):target==="exit"?(me?nearestExit():null):byId[target];
+  const gp=target==="wc"?((shownWc()||{}).w||null):target==="exit"?(me?nearestExit():null):byId[target];
   const gl=(gp&&gp.id!=="gwanghwamun")?`<div class="meta">${HL[lang].fromG(r10(dist(G,gp)),walkMin(dist(G,gp)),false)}</div>`:"";
-  a.innerHTML=(k?`<div class="k">${esc(k)}</div>`:"")+`<div class="big">${big}</div><div class="meta">${meta}</div>${xg}${gl}<div class="meta" style="font-size:12.5px">${esc(L.axis)}</div>`+phHtml(target==="wc"?(gp?gp.id:lastWc):target);
+  a.innerHTML=(k?`<div class="k">${esc(k)}</div>`:"")+`<div class="big">${big}</div><div class="meta">${meta}</div>${xg}${gl}<div class="meta" style="font-size:12.5px">${esc(L.axis)}</div>`+phHtml(target==="wc"?(gp?gp.id:""):target);
 }
 
 function renderChips(){
@@ -853,7 +873,8 @@ function renderChips(){
   const sel=$("allsel");
   sel.innerHTML=`<option value="">${esc(L.all)}</option>`+P.map(p=>`<option value="${p.id}"${target===p.id?" selected":""}>${esc(name(p))}</option>`).join("");
 }
-$("chips").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;render()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;if(target==="wc"){pickWc=null;zoomOff=false}render()});
+$("answer").addEventListener("click",e=>{if(e.target.closest("#zoomBtn")){zoomOff=!zoomOff;render()}});
 $("moreInfo").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;render();try{$("answer").scrollIntoView({block:"start"})}catch(_){}});
 $("allsel").addEventListener("change",e=>{if(e.target.value){target=e.target.value;render()}});
 
