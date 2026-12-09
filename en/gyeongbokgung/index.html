@@ -785,11 +785,30 @@ function nearestWc(){
 }
 function nearestExit(){let best=null,bd=1e9;for(const p of P.filter(p=>p.exit)){const d=dist(me,p);if(d<bd){bd=d;best=p}}return best}
 
+// What is outside each exit (checked on foot). dir = side of the palace, out = what you reach.
+const EXG={
+ gwanghwamun:{q:["광화문","Gwanghwamun Gate"],
+  dir:{ko:"남쪽 정문",en:"South (main) gate",zh:"南侧正门",ja:"南側の正門",ar:"البوابة الجنوبية (الرئيسية)",fa:"دروازه جنوبی (اصلی)",tr:"Güney (ana) kapı"},
+  out:{ko:"광화문광장과 세종대로가 나와요. 광화문역(5호선)과 경복궁역(3호선)이 가까워요.",en:"You come out to Gwanghwamun Square and Sejong-daero. Gwanghwamun Station (Line 5) and Gyeongbokgung Station (Line 3) are close.",zh:"出去就是光化门广场和世宗大路。光化门站（5号线）和景福宫站（3号线）都很近。",ja:"光化門広場と世宗大路に出ます。光化門駅（5号線）と景福宮駅（3号線）が近いです。",ar:"تخرج إلى ساحة غوانغهوامون وشارع سيجونغ-ديرو. محطة غوانغهوامون (الخط 5) ومحطة غيونغبوكغونغ (الخط 3) قريبتان.",fa:"به میدان گوانگ‌هوامون و خیابان سجونگ‌ده‌رو می‌رسید. ایستگاه گوانگ‌هوامون (خط ۵) و ایستگاه گیونگ‌بوک‌گونگ (خط ۳) نزدیک هستند.",tr:"Gwanghwamun Meydanı'na ve Sejong-daero'ya çıkarsınız. Gwanghwamun İstasyonu (Hat 5) ve Gyeongbokgung İstasyonu (Hat 3) yakındır."}},
+ yeongchumun:{q:["경복궁 영추문","Yeongchumun Gate Gyeongbokgung"],
+  dir:{ko:"서쪽 문",en:"West gate",zh:"西门",ja:"西門",ar:"البوابة الغربية",fa:"دروازه غربی",tr:"Batı kapısı"},
+  out:{ko:"효자로가 나오고, 길 건너편이 서촌이에요. 통인시장 쪽으로 가기 좋아요.",en:"You come out to Hyoja-ro. Across the road is Seochon, a good way to Tongin Market.",zh:"出去是孝子路，马路对面就是西村，去通仁市场很方便。",ja:"孝子路に出ます。道の向かいが西村で、通仁市場へ行くのに便利です。",ar:"تخرج إلى شارع هيوجا-رو، وعلى الجهة المقابلة حي سوتشون، وهو طريق جيد إلى سوق تونغين.",fa:"به خیابان هیوجا‌رو می‌رسید. آن طرف خیابان محله سوچون است و راه خوبی برای رفتن به بازار تونگین است.",tr:"Hyoja-ro'ya çıkarsınız. Yolun karşısı Seochon'dur; Tongin Pazarı'na gitmek için iyi bir yoldur."}},
+ sinmumun:{q:["경복궁 신무문","Sinmumun Gate Gyeongbokgung"],
+  dir:{ko:"북쪽 문",en:"North gate",zh:"北门",ja:"北門",ar:"البوابة الشمالية",fa:"دروازه شمالی",tr:"Kuzey kapısı"},
+  out:{ko:"청와대 앞길이 나와요. 청와대와 삼청동 쪽으로 가기 좋아요.",en:"You come out on the road in front of Cheong Wa Dae, a good way to Cheong Wa Dae and Samcheong-dong.",zh:"出去是青瓦台前的路，去青瓦台和三清洞很方便。",ja:"青瓦台の前の道に出ます。青瓦台や三清洞へ行くのに便利です。",ar:"تخرج إلى الطريق أمام تشونغ وا داي، وهو طريق جيد إلى تشونغ وا داي وسامتشونغ-دونغ.",fa:"به جاده جلوی چئونگ‌واده می‌رسید؛ راه خوبی برای رفتن به چئونگ‌واده و سامچئونگ‌دونگ است.",tr:"Cheong Wa Dae'nin önündeki yola çıkarsınız; Cheong Wa Dae'ye ve Samcheong-dong'a gitmek için iyi bir yoldur."}},
+ folkmuseum:{q:["국립민속박물관","National Folk Museum of Korea"],
+  dir:{ko:"동쪽 (국립민속박물관 쪽)",en:"East (by the National Folk Museum)",zh:"东侧（国立民俗博物馆一侧）",ja:"東側（国立民俗博物館の側）",ar:"الشرق (بجانب المتحف الوطني للتراث الشعبي)",fa:"شرق (کنار موزه ملی فرهنگ عامه)",tr:"Doğu (Ulusal Halk Müzesi tarafı)"},
+  out:{ko:"삼청로가 나와요. 북촌 한옥마을, 삼청동, 안국역(3호선) 쪽으로 가기 좋아요.",en:"You come out to Samcheong-ro, a good way to Bukchon Hanok Village, Samcheong-dong and Anguk Station (Line 3).",zh:"出去是三清路，去北村韩屋村、三清洞和安国站（3号线）很方便。",ja:"三清路に出ます。北村韓屋村、三清洞、安国駅（3号線）へ行くのに便利です。",ar:"تخرج إلى شارع سامتشونغ-رو، وهو طريق جيد إلى قرية بوكتشون هانوك وسامتشونغ-دونغ ومحطة آنغوك (الخط 3).",fa:"به خیابان سامچئونگ‌رو می‌رسید؛ راه خوبی برای رفتن به دهکده هانوک بوکچون، سامچئونگ‌دونگ و ایستگاه آنگوک (خط ۳) است.",tr:"Samcheong-ro'ya çıkarsınız; Bukchon Hanok Köyü, Samcheong-dong ve Anguk İstasyonu'na (Hat 3) gitmek için iyi bir yoldur."}}
+};
+function exitGuide(p,btns){
+  const g=EXG[p.id];if(!g)return "";
+  return `<div class="meta"><b>${esc(pickL(g.dir))}</b> · ${esc(pickL(g.out))}</div>`+(btns?mapBtns(g.q[0],g.q[1]):"");
+}
 function renderAnswer(){
   if(target==="halal"){renderHalal();return}
   if(target==="next"){renderNext();return}
   const L=T[lang], a=$("answer");
-  let k="",big="",meta="";
+  let k="",big="",meta="",xg="";
   if(target==="wc"){
     k=L.wc;
     if(dbOK===false&&!toilets.length){big="—";meta=L.noWc}
@@ -798,18 +817,19 @@ function renderAnswer(){
     else{const n=nearestWc();const m=Math.round(n.d/10)*10||10;big=wcLabel(n.w)+(n.w.verified?"":` <span class="pill soft">${L.unver}</span>`);meta=L.line(dirOf(me,n.w),m,walkMin(n.d));{const nt=lang==="ko"?n.w.note:(n.w.noteEn||n.w.note);if(nt)meta+=`<br>${esc(nt)}`}}
   }else if(target==="exit"){
     k=L.exit;
-    if(!me){big=P.filter(p=>p.exit).map(short).join(" · ");meta=L.needMe}
-    else{const e=nearestExit(),d=dist(me,e);big=name(e);meta=L.line(dirOf(me,e),Math.round(d/10)*10||10,walkMin(d))}
+    if(!me){big=P.filter(p=>p.exit).map(short).join(" · ");meta=L.needMe;xg=P.filter(p=>p.exit).map(p=>exitGuide(p,false).replace('<b>',`<b>${esc(short(p))}</b> · <b>`)).join("")}
+    else{const e=nearestExit(),d=dist(me,e);big=name(e);meta=L.line(dirOf(me,e),Math.round(d/10)*10||10,walkMin(d));xg=exitGuide(e,true)}
   }else{
     const p=byId[target]; k=p.t==="event"?L.cerTitle:"";
     big=name(p);
     const where=p.where?esc(p.where[lang]):"";
     if(!me)meta=(where?where+"<br>":"")+L.needMe;
     else{const d=dist(me,p);meta=(where?where+"<br>":"")+L.line(dirOf(me,p),Math.round(d/10)*10||10,walkMin(d))}
+    if(p.exit)xg=exitGuide(p,true);
   }
   const gp=target==="wc"?(me&&toilets.length?nearestWc().w:null):target==="exit"?(me?nearestExit():null):byId[target];
   const gl=(gp&&gp.id!=="gwanghwamun")?`<div class="meta">${HL[lang].fromG(r10(dist(G,gp)),walkMin(dist(G,gp)),false)}</div>`:"";
-  a.innerHTML=(k?`<div class="k">${esc(k)}</div>`:"")+`<div class="big">${big}</div><div class="meta">${meta}</div>${gl}<div class="meta" style="font-size:12.5px">${esc(L.axis)}</div>`+phHtml(target==="wc"?(gp?gp.id:lastWc):target);
+  a.innerHTML=(k?`<div class="k">${esc(k)}</div>`:"")+`<div class="big">${big}</div><div class="meta">${meta}</div>${xg}${gl}<div class="meta" style="font-size:12.5px">${esc(L.axis)}</div>`+phHtml(target==="wc"?(gp?gp.id:lastWc):target);
 }
 
 function renderChips(){
