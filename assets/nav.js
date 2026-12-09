@@ -39,6 +39,9 @@ var L = {
 var me = document.currentScript;
 var ROOT = (me && me.getAttribute("data-root")) || "";
 var BASEPAD = (me && me.getAttribute("data-base-pad")) || "0px";
+// Language address (/ja/, /ja/gyeongbokgung/ …): home and place links keep that language.
+var PLANG = (me && me.getAttribute("data-lang")) || "";
+var LROOT = ROOT + (PLANG ? PLANG + "/" : "");
 // SUGGEST: the on-site board page. FORM_URL stays as the no-sign-in fallback.
 window.KFN = {FORM_URL:FORM_URL, SUGGEST:ROOT + "suggest/", PLACES:PLACES, REQUESTS:REQUESTS};
 
@@ -160,11 +163,11 @@ function build(){
   function render(){
     var lg = langNow(), t = L[lg];
     btn.innerHTML = "<span aria-hidden=\"true\"></span>" + esc(t.menu);
-    var html = "<div class=\"kfn-top\"><a class=\"kfn-site\" href=\"" + ROOT + "\">" + esc(t.site) + "</a><button type=\"button\" class=\"kfn-close\">" + esc(t.close) + "</button></div>";
-    html += "<div><ul class=\"kfn-list\"><li><a href=\"" + ROOT + "\"" + (here("/")&&!PLACES.some(function(p){return here(p.url)})&&!here("suggest/")&&!here("privacy/")?" aria-current=\"page\"":"") + ">" + esc(t.home) + "</a></li></ul></div>";
+    var html = "<div class=\"kfn-top\"><a class=\"kfn-site\" href=\"" + LROOT + "\">" + esc(t.site) + "</a><button type=\"button\" class=\"kfn-close\">" + esc(t.close) + "</button></div>";
+    html += "<div><ul class=\"kfn-list\"><li><a href=\"" + LROOT + "\"" + (here("/")&&!PLACES.some(function(p){return here(p.url)})&&!here("suggest/")&&!here("privacy/")?" aria-current=\"page\"":"") + ">" + esc(t.home) + "</a></li></ul></div>";
     html += "<div><p class=\"kfn-h\">" + esc(t.done) + "</p><ul class=\"kfn-list\">";
     PLACES.forEach(function(p){
-      html += "<li><a href=\"" + ROOT + p.url + "\"" + (here(p.url)?" aria-current=\"page\"":"") + ">" + esc(p.name[lg]||p.name.en) + "<small>" + esc(p.city[lg]||p.city.en) + "</small></a></li>";
+      html += "<li><a href=\"" + LROOT + p.url + "\"" + (here(p.url)?" aria-current=\"page\"":"") + ">" + esc(p.name[lg]||p.name.en) + "<small>" + esc(p.city[lg]||p.city.en) + "</small></a></li>";
     });
     html += "</ul></div><div><p class=\"kfn-h\">" + esc(t.next) + "</p>";
     if (!REQUESTS.length) html += "<p class=\"kfn-none\">" + esc(t.none) + "</p>";

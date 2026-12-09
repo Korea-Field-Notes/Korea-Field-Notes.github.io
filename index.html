@@ -7,6 +7,14 @@
 <title>Korea Field Notes · 한국 여행 현장 메모</title>
 <meta name="description" content="Personal, unofficial notes on places in Korea, checked on foot: restrooms, ceremony times, exits and practical tips. Suggest a place you are curious about. 직접 걸어 보고 확인한 한국 여행지 개인 메모.">
 <link rel="canonical" href="https://korea-field-notes.github.io/">
+<link rel="alternate" hreflang="ko" href="https://korea-field-notes.github.io/ko/">
+<link rel="alternate" hreflang="en" href="https://korea-field-notes.github.io/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://korea-field-notes.github.io/zh/">
+<link rel="alternate" hreflang="ja" href="https://korea-field-notes.github.io/ja/">
+<link rel="alternate" hreflang="ar" href="https://korea-field-notes.github.io/ar/">
+<link rel="alternate" hreflang="fa" href="https://korea-field-notes.github.io/fa/">
+<link rel="alternate" hreflang="tr" href="https://korea-field-notes.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://korea-field-notes.github.io/">
 <meta property="og:url" content="https://korea-field-notes.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Korea Field Notes · 한국 여행 현장 메모">
@@ -85,7 +93,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;fon
 footer p{margin:0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 </style>
-<script src="assets/nav.js?v=39e63285" data-root=""></script>
+<script src="assets/nav.js?v=6f435e9c" data-root=""></script>
 </head>
 <body>
 <header class="hero gut">
@@ -156,6 +164,7 @@ const S={
 let lang;
 try{const s=localStorage.getItem("gbg-lang");if(s&&S[s])lang=s}catch(_){}
 if(!lang){const nl=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);lang=S[nl]?nl:"en"}
+if(window.KFN_LANG&&S[window.KFN_LANG])lang=window.KFN_LANG;
 const $=id=>document.getElementById(id);
 function render(){
   const t=S[lang];

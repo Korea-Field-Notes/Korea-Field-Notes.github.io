@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Unofficial personal notes for Gyeongbokgung Palace visitors: restrooms, guard ceremony times, exits, and walking to Bukchon. 경복궁 화장실, 수문장 교대식, 출구, 북촌 가는 길 개인 메모.">
 <link rel="canonical" href="https://korea-field-notes.github.io/gyeongbokgung/">
+<link rel="alternate" hreflang="ko" href="https://korea-field-notes.github.io/ko/gyeongbokgung/">
+<link rel="alternate" hreflang="en" href="https://korea-field-notes.github.io/en/gyeongbokgung/">
+<link rel="alternate" hreflang="zh-Hans" href="https://korea-field-notes.github.io/zh/gyeongbokgung/">
+<link rel="alternate" hreflang="ja" href="https://korea-field-notes.github.io/ja/gyeongbokgung/">
+<link rel="alternate" hreflang="ar" href="https://korea-field-notes.github.io/ar/gyeongbokgung/">
+<link rel="alternate" hreflang="fa" href="https://korea-field-notes.github.io/fa/gyeongbokgung/">
+<link rel="alternate" hreflang="tr" href="https://korea-field-notes.github.io/tr/gyeongbokgung/">
+<link rel="alternate" hreflang="x-default" href="https://korea-field-notes.github.io/gyeongbokgung/">
 <meta property="og:url" content="https://korea-field-notes.github.io/gyeongbokgung/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="경복궁 Gyeongbokgung · Korea Field Notes">
@@ -190,7 +198,7 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
 .phd i.on{background:var(--accent);width:18px;border-radius:4px}
 .phn{font-size:12px;color:var(--muted);margin:4px 0 0}
 </style>
-<script src="../assets/nav.js?v=39e63285" data-root="../" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
+<script src="../assets/nav.js?v=6f435e9c" data-root="../" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
 <style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
 <body>
@@ -688,6 +696,7 @@ const CER=[ // KST
 // ---------- state ----------
 let lang="ko";
 try{const s=localStorage.getItem("gbg-lang");if(s&&T[s])lang=s;else{const nl=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);lang=T[nl]?nl:"en"}}catch(e){const nl=(navigator.language||"en").toLowerCase().slice(0,2);lang=T[nl]?nl:"en"}
+if(window.KFN_LANG&&T[window.KFN_LANG])lang=window.KFN_LANG;
 let me=null, target="wc", toilets=[], dbOK=null, isOwner=false, tool="none", selWc=null, asks={};
 let db=null, halal=[], drafts={}, spots=[], today=null, fbDocs=[], userCap=null;
 

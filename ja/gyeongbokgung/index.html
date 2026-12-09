@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8"><script>window.KFN_LANG="ja";document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("#langs button[data-l]");if(!b)return;var l=b.getAttribute("data-l");if(l===window.KFN_LANG)return;e.stopPropagation();e.preventDefault();try{localStorage.setItem("gbg-lang",l)}catch(_){}location.href=location.pathname.replace("/"+window.KFN_LANG+"/","/"+l+"/")+location.hash},true);</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="景福宮の中のトイレの地図、守門将交代式の時間、近くの出口、北村への歩き方。実際に歩いて確かめた非公式メモです。">
+<link rel="canonical" href="https://korea-field-notes.github.io/ja/gyeongbokgung/">
+<link rel="alternate" hreflang="ko" href="https://korea-field-notes.github.io/ko/gyeongbokgung/">
+<link rel="alternate" hreflang="en" href="https://korea-field-notes.github.io/en/gyeongbokgung/">
+<link rel="alternate" hreflang="zh-Hans" href="https://korea-field-notes.github.io/zh/gyeongbokgung/">
+<link rel="alternate" hreflang="ja" href="https://korea-field-notes.github.io/ja/gyeongbokgung/">
+<link rel="alternate" hreflang="ar" href="https://korea-field-notes.github.io/ar/gyeongbokgung/">
+<link rel="alternate" hreflang="fa" href="https://korea-field-notes.github.io/fa/gyeongbokgung/">
+<link rel="alternate" hreflang="tr" href="https://korea-field-notes.github.io/tr/gyeongbokgung/">
+<link rel="alternate" hreflang="x-default" href="https://korea-field-notes.github.io/gyeongbokgung/">
+<meta property="og:url" content="https://korea-field-notes.github.io/ja/gyeongbokgung/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="景福宮 トイレの場所・守門将交代式の時間・出口 | Korea Field Notes">
+<meta property="og:description" content="景福宮の中のトイレの地図、守門将交代式の時間、近くの出口、北村への歩き方。実際に歩いて確かめた非公式メモです。">
+<meta property="og:image" content="https://korea-field-notes.github.io/assets/gyeongbokgung.jpg">
+<title>景福宮 トイレの場所・守門将交代式の時間・出口 | Korea Field Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* Layout: one phone-first column — quick questions, answer card, palace map, ceremony times; owner tools below */
+:root{
+  --bg:#eef0ec;        /* 한지 grey-green paper */
+  --surface:#fbfcfa;
+  --ink:#1d2421;       /* 먹 */
+  --muted:#5d6862;
+  --line:#cdd3cd;
+  --accent:#1f6f62;    /* 단청 석록 */
+  --accent-ink:#ffffff;
+  --red:#b8432f;       /* 주칠 */
+  --me:#2b5fb8;
+  --water:#cfe2e4;
+  --ground:#f6f4ec;
+  --roof:#3b4741;
+  --court:#e7e4d8;
+  --font-display:"Gowun Batang","Noto Serif KR","Noto Sans Arabic",serif;
+  --font-body:"Noto Sans KR","Noto Sans Arabic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917;--surface:#1c2320;--ink:#e6ebe7;--muted:#9aa69f;--line:#33403a;
+  --accent:#4fb3a0;--accent-ink:#0c1512;--red:#e0735e;--me:#7aa5f0;
+  --water:#1f3b40;--ground:#232a26;--roof:#aab8b0;--court:#2c332e;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917;--surface:#1c2320;--ink:#e6ebe7;--muted:#9aa69f;--line:#33403a;
+  --accent:#4fb3a0;--accent-ink:#0c1512;--red:#e0735e;--me:#7aa5f0;
+  --water:#1f3b40;--ground:#232a26;--roof:#aab8b0;--court:#2c332e;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--font-display);font-size:28px;line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 10px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 13px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip .dot{width:8px;height:8px;border-radius:2px;background:currentColor;opacity:.7}
+select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+.answer{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.answer .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.answer .big{font-family:var(--font-display);font-size:21px;font-weight:700;line-height:1.3}
+.answer .meta{color:var(--muted);font-size:14px}
+.answer .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mapbox{background:var(--ground);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.maphint{font-size:13px;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px;color:var(--ink);font-weight:500}
+svg{display:block;direction:ltr;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.wall{fill:var(--ground);stroke:var(--roof);stroke-width:5;stroke-linejoin:round}
+.court{fill:var(--court)}
+.water{fill:var(--water)}
+.axis{stroke:var(--line);stroke-width:8;fill:none}
+.bld{fill:var(--roof)}
+.bld.gate{fill:var(--red)}
+.bld.museum{fill:var(--muted);opacity:.55}
+.bld.on{fill:var(--accent)}
+.lbl{font-family:var(--font-body);font-size:21px;fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--ground);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
+.lbl.small{font-size:17px;fill:var(--muted)}
+.lbl.on{fill:var(--accent);font-weight:700;font-size:25px}
+.wc rect{fill:var(--accent);stroke:var(--surface);stroke-width:3}
+.wc text{font:700 15px var(--font-body);fill:var(--accent-ink);pointer-events:none}
+.wc.unver rect{fill:var(--surface);stroke:var(--accent);stroke-dasharray:5 3;stroke-width:3}
+.wc.unver text{fill:var(--accent)}
+.wc.sel rect{stroke:var(--red);stroke-width:5}
+.wc{cursor:pointer}
+.ev circle{fill:var(--red)}
+.ev text{font:700 18px var(--font-body);fill:#fff;pointer-events:none}
+.me circle.c{fill:var(--me);stroke:var(--surface);stroke-width:4}
+.me circle.r{fill:var(--me);opacity:.18}
+.route{stroke:var(--me);stroke-width:5;stroke-dasharray:12 9;fill:none}
+.ring{fill:none;stroke:var(--accent);stroke-width:4}
+@media (prefers-reduced-motion:no-preference){.ring{animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.compass{font:700 20px var(--font-body);fill:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--font-display);font-size:19px;margin:0}
+.next{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.next .t{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;font-family:var(--font-display)}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--red);color:#fff}
+.pill.soft{background:var(--court);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+td.tm{width:64px;font-weight:700;font-variant-numeric:tabular-nums}
+td.done{color:var(--muted);text-decoration:line-through}
+.fine{font-size:12.5px;color:var(--muted);margin:0}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:9px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.warn{color:var(--red);border-color:var(--red)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admin{border-style:dashed}
+.wclist{display:flex;flex-direction:column;gap:8px}
+.wcitem{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:10px;border:1px solid var(--line);border-radius:10px;align-items:center}
+.wcitem.sel{border-color:var(--red)}
+.wcitem input[type=text]{grid-column:1/-1;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wcitem .nm{font-weight:700;min-width:0}
+.tally{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tally button{font:inherit;font-size:14px;text-align:start;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 11px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:6px}
+.tally b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.status{font-size:13px;color:var(--muted)}
+.backhome{font-size:13px;color:var(--accent);text-decoration:none;align-self:flex-start}
+.backhome:hover{text-decoration:underline}
+.faqlist{display:flex;flex-direction:column}
+.faqlist details{border-top:1px solid var(--line);padding:9px 0}
+.faqlist summary{cursor:pointer;font-weight:500;list-style-position:outside}
+.faqlist details p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.linkbtn{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+#moreInfo{margin:-4px 0 0}
+.hlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hl{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:5px}
+.hl-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hl-nm{font-weight:700;font-size:16px}
+.hl-sub{color:var(--muted);font-size:13px}
+.pill.cat-cert{background:var(--accent);color:var(--accent-ink)}
+.pill.cat-self,.pill.cat-friendly,.pill.cat-porkfree{background:var(--court);color:var(--ink)}
+.pill.cat-unknown{background:transparent;color:var(--muted);border:1px solid var(--line)}
+a.btn{text-decoration:none;display:inline-block}
+.fld{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.fld select{width:100%}
+.fld textarea{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0;resize:vertical}
+.pill.ok{background:var(--accent);color:var(--accent-ink)}
+.today{border-color:var(--accent);border-width:2px}
+.inp{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+textarea.inp{resize:vertical}
+
+/* Korea Field Notes bright theme — matches the home page (obangsaek blue/red/yellow on white) */
+:root{color-scheme:light;--bg:#ffffff;--surface:#edf1f8;--ink:#0a1226;--muted:#333d52;--line:#aab4c6;--accent:#153f96;--accent-ink:#ffffff;--red:#c9361d;--yellow:#f5b82e;
+  --me:#0a7fd6;--water:#c4dff3;--ground:#fbfaf6;--roof:#1f2940;--court:#ebe2c9;
+  --font-display:"Noto Sans KR","Noto Sans Arabic","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--accent:#7aa2f0;--accent-ink:#0f1420;--red:#ff7a5c;--yellow:#f7c650;--me:#5cc0ff;--water:#1d3550;--ground:#141b2b;--roof:#b4c0d8;--court:#232c42}}
+:root[data-theme="dark"]{--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--accent:#7aa2f0;--accent-ink:#0f1420;--red:#ff7a5c;--yellow:#f7c650;--me:#5cc0ff;--water:#1d3550;--ground:#141b2b;--roof:#b4c0d8;--court:#232c42}
+h1{font-weight:900;font-size:30px;letter-spacing:-.01em}
+h2{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";flex:none;width:6px;height:18px;border-radius:3px;background:var(--accent)}
+.answer .big,.next .t{font-weight:900}
+header.hero{position:relative;overflow:hidden;border-radius:20px;min-height:220px;padding:18px;align-items:flex-end;color:#fff;
+  background:#2251a8 url("../../assets/gyeongbokgung.jpg") center 40%/cover no-repeat}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.04) 0%,rgba(10,20,45,.15) 40%,rgba(10,20,45,.82) 100%);pointer-events:none}
+header.hero>*{position:relative;z-index:1}
+header.hero h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+header.hero .sub{color:rgba(255,255,255,.94);font-size:14px}
+header.hero .langs button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;border-color:#fff;font-weight:700}
+.chip{border-radius:999px;font-weight:700;border-color:transparent;background:var(--surface)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn{border-radius:999px;font-weight:700}
+.answer,.card,.mapbox{border-radius:18px}
+.answer{background:var(--surface);border-color:var(--line)}
+.card{background:var(--surface);border-color:var(--line)}
+.chip{border-color:var(--line)}
+.today{border-color:var(--yellow);border-width:2px;border-style:solid}
+.pill.soft{background:var(--court);color:var(--ink)}
+.maphint{background:var(--surface)}
+.backhome{font-weight:700}
+.phs{position:relative;margin:10px 0 0}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}
+.ph::-webkit-scrollbar{display:none}
+.ph:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ph figure{margin:0;flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.ph img{display:block;width:100%;height:300px;object-fit:contain;background:#0f1420;border-radius:14px}
+.ph figcaption{font-size:13.5px;line-height:1.45;color:var(--ink);margin-top:6px;padding-inline:2px}
+.ph figcaption b{color:var(--accent);font-variant-numeric:tabular-nums}
+.phb{position:absolute;top:150px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.92);color:#0a1226;font:700 26px/1 var(--font-body);box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.phb.prev{inset-inline-start:8px}.phb.next{inset-inline-end:8px}
+[dir=rtl] .phb{transform:translateY(-50%) scaleX(-1)}
+.phb:disabled{opacity:0;pointer-events:none}
+.phd{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.phd i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.phd i.on{background:var(--accent);width:18px;border-radius:4px}
+.phn{font-size:12px;color:var(--muted);margin:4px 0 0}
+</style>
+<script src="../../assets/nav.js?v=6f435e9c" data-root="../../" data-lang="ja" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
+<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span data-kfn-slot></span><a class="backhome" id="backHome" href="../"></a></div>
+  <header class="hero">
+    <div>
+      <h1 id="h1">경복궁 길잡이</h1>
+      <p class="sub" id="sub">자주 묻는 곳을 바로 찾아요</p>
+    </div>
+    <div class="langs" id="langs" role="group" aria-label="Language">
+      <button data-l="ko" aria-pressed="true">한국어</button>
+      <button data-l="en" aria-pressed="false">EN</button>
+      <button data-l="zh" aria-pressed="false">中文</button>
+      <button data-l="ja" aria-pressed="false">日本語</button>
+      <button data-l="ar" aria-pressed="false" lang="ar">العربية</button>
+      <button data-l="fa" aria-pressed="false" lang="fa">فارسی</button>
+      <button data-l="tr" aria-pressed="false" lang="tr">Türkçe</button>
+    </div>
+  </header>
+
+  <section class="card today" id="today" hidden aria-live="polite"></section>
+
+  <div class="chips" id="chips"></div>
+  <p class="fine" id="moreInfo"></p>
+  <select id="allsel" aria-label="All places"></select>
+
+  <section class="answer" id="answer" aria-live="polite"></section>
+
+  <div class="row"><button class="btn primary" id="gpsBtn">내 위치 찾기</button><span class="status" id="gpsMsg" aria-live="polite"></span></div>
+  <div class="mapbox">
+    <div class="maphint" id="maphint"></div>
+    <svg id="map" role="img" aria-label="Gyeongbokgung map"></svg>
+  </div>
+
+  <section class="card" id="cer"></section>
+
+  <section class="card" id="faq"></section>
+
+  <section class="card" id="fb" hidden>
+    <h2 id="fbTitle">의견 보내기</h2>
+    <p class="fine" id="fbDesc"></p>
+    <select id="fbCat" aria-label="Category"></select>
+    <input type="text" id="fbPlace" class="inp" maxlength="100">
+    <textarea id="fbText" class="inp" rows="4" maxlength="1000"></textarea>
+    <div class="row"><button class="btn primary" id="fbSend">보내기</button><span class="status" id="fbMsg"></span></div>
+  </section>
+
+  <section class="card admin" id="admin" hidden>
+    <h2>관리 모드 <span class="pill soft">나만 보임</span></h2>
+
+    <h2 style="margin-top:4px">오늘의 현장 정보</h2>
+    <p class="fine">저장하면 오늘 하루 동안 모든 관람객 화면 맨 위에 보여요. 날짜가 바뀌면 자동으로 사라져요. 교대식을 "오늘 취소"로 두면 교대식 카드에도 취소로 표시돼요.</p>
+    <label class="fld"><span>수문장 교대식</span><select id="tdCer"><option value="">표시 안 함</option><option value="normal">정상 진행</option><option value="reduced">축소 진행</option><option value="cancelled">오늘 취소</option></select></label>
+    <label class="fld"><span>혼잡도</span><select id="tdCrowd"><option value="">표시 안 함</option><option value="low">한산</option><option value="normal">보통</option><option value="high">붐빔</option></select></label>
+    <label class="fld"><span>현장 메모 (한국어)</span><textarea id="tdNoteKo" class="inp" rows="2" placeholder="예: 향원정 쪽 공사로 일부 통제"></textarea></label>
+    <label class="fld"><span>현장 메모 (영어, 외국어 화면에 표시)</span><textarea id="tdNoteEn" class="inp" rows="2" placeholder="e.g. Part of the Hyangwonjeong area is closed for repairs"></textarea></label>
+    <div class="row"><button class="btn primary" id="tdSave">오늘 정보 저장</button><button class="btn" id="tdClear">오늘 정보 내리기</button><span class="status" id="tdMsg"></span></div>
+
+    <h2 style="margin-top:6px">화장실</h2>
+    <p class="fine">현장에서 확인한 화장실 위치를 지도에 찍어 두세요. 저장하면 이 페이지를 여는 모든 사람에게 보여요.</p>
+    <div class="row">
+      <button class="btn" id="toolAdd" aria-pressed="false">＋ 화장실 추가 (지도 누르기)</button>
+      <button class="btn" id="toolMove" aria-pressed="false" disabled>선택한 화장실 옮기기</button>
+    </div>
+    <div class="status" id="adminStatus">화장실을 추가하려면 버튼을 누른 뒤 지도에서 위치를 누르세요.</div>
+    <div class="wclist" id="wclist"></div>
+
+    <h2 style="margin-top:6px">오늘 받은 질문 기록</h2>
+    <p class="fine">질문을 받을 때마다 눌러 두면 어떤 안내가 가장 필요한지 알 수 있어요. 근무 중에는 안전이 먼저예요. 쉬는 시간에 몰아서 기록해도 됩니다.</p>
+    <div class="tally" id="tally"></div>
+    <div class="status" id="tallySum"></div>
+
+    <h2 style="margin-top:6px">할랄 식당 관리</h2>
+    <p class="fine">직접 가 보고 확인한 식당만 상태를 "확인됨"으로 바꾸세요. 관람객에게는 확인됨만 보여요. 카카오맵 길찾기에서 출발을 광화문, 도착을 식당으로 두고 도보 거리·시간을 넣으면 광화문 기준 거리가 정확하게 나와요.</p>
+    <div class="wclist" id="halalAdmin"></div>
+    <div class="row"><button class="btn" id="addHalal">＋ 식당 추가</button></div>
+
+    <h2 style="margin-top:6px">다음 코스 관리</h2>
+    <p class="fine">직접 걸어 보고 확인한 코스만 "확인됨"으로 바꾸세요. 가는 길은 "나가서 오른쪽, 돌담을 따라 5분"처럼 눈에 보이는 것 위주로 적으면 좋아요. 한국어를 고치면 다른 언어 번역은 Claude에게 갱신을 요청하세요.</p>
+    <div class="wclist" id="spotAdmin"></div>
+
+    <h2 style="margin-top:6px">받은 의견</h2>
+    <p class="fine">관람객이 보낸 의견이에요. Claude에게 "의견 정리해줘"라고 하면 모아서 요약해 드려요.</p>
+    <div class="wclist" id="fbList"></div>
+
+    <div class="row">
+      <button class="btn" id="copyJson">위치 데이터 복사 (JSON)</button>
+      <span class="status" id="copyMsg"></span>
+    </div>
+    <textarea id="jsonOut" hidden readonly style="width:100%;min-height:90px;font:12px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px"></textarea>
+  </section>
+
+  <p class="fine" id="foot"></p>
+</div>
+
+<script>
+(function(){
+"use strict";
+// ---------- projection (meters) ----------
+const LAT0=37.5862, LON0=126.9730, KX=88190, KY=110950;
+const W=(126.9808-LON0)*KX, H=(LAT0-37.5750)*KY;
+const X=lon=>(lon-LON0)*KX, Y=lat=>(LAT0-lat)*KY;
+const toLL=(x,y)=>({lat:LAT0-y/KY, lon:LON0+x/KX});
+const dist=(a,b)=>Math.hypot((b.lon-a.lon)*KX,(b.lat-a.lat)*KY);
+const bearing=(a,b)=>{const d=Math.atan2((b.lon-a.lon)*KX,(b.lat-a.lat)*KY)*180/Math.PI;return (d+360)%360};
+
+// ---------- places (base map) ----------
+// type: gate | hall | pavilion | museum | event
+const P=[
+ {id:"gwanghwamun",t:"gate",lat:37.5758,lon:126.9769,w:44,h:16,ko:"광화문",en:"Gwanghwamun Gate",zh:"光化门",ja:"光化門",s:{en:"Gwanghwamun"},exit:true},
+ {id:"heungnyemun",t:"gate",lat:37.5775,lon:126.9769,w:34,h:12,ko:"흥례문",en:"Heungnyemun Gate",zh:"兴礼门",ja:"興礼門",s:{en:"Heungnyemun"}},
+ {id:"geunjeongmun",t:"gate",lat:37.5783,lon:126.9769,w:28,h:10,ko:"근정문",en:"Geunjeongmun Gate",zh:"勤政门",ja:"勤政門",s:{en:"Geunjeongmun"},nolabel:true},
+ {id:"geunjeongjeon",t:"hall",lat:37.5789,lon:126.9769,w:36,h:24,ko:"근정전",en:"Geunjeongjeon Hall",zh:"勤政殿",ja:"勤政殿",s:{en:"Geunjeongjeon"}},
+ {id:"sajeongjeon",t:"hall",lat:37.5798,lon:126.9769,w:26,h:14,ko:"사정전",en:"Sajeongjeon Hall",zh:"思政殿",ja:"思政殿",s:{en:"Sajeongjeon"},small:true},
+ {id:"gangnyeongjeon",t:"hall",lat:37.5804,lon:126.9769,w:36,h:14,ko:"강녕전",en:"Gangnyeongjeon Hall",zh:"康宁殿",ja:"康寧殿",s:{en:"Gangnyeongjeon"},small:true},
+ {id:"gyotaejeon",t:"hall",lat:37.5810,lon:126.9769,w:32,h:14,ko:"교태전",en:"Gyotaejeon Hall",zh:"交泰殿",ja:"交泰殿",s:{en:"Gyotaejeon"},small:true},
+ {id:"gyeonghoeru",t:"pavilion",lat:37.5797,lon:126.9758,w:34,h:28,ko:"경회루",en:"Gyeonghoeru Pavilion",zh:"庆会楼",ja:"慶会楼",s:{en:"Gyeonghoeru"}},
+ {id:"sujeongjeon",t:"hall",lat:37.5786,lon:126.9757,w:42,h:14,ko:"수정전",en:"Sujeongjeon Hall",zh:"修政殿",ja:"修政殿",s:{en:"Sujeongjeon"},small:true},
+ {id:"hyangwonjeong",t:"pavilion",lat:37.5826,lon:126.9769,w:13,h:13,ko:"향원정",en:"Hyangwonjeong Pavilion",zh:"香远亭",ja:"香遠亭",s:{en:"Hyangwonjeong"}},
+ {id:"geoncheonggung",t:"hall",lat:37.5836,lon:126.9769,w:56,h:30,ko:"건청궁",en:"Geoncheonggung",zh:"乾清宫",ja:"乾清宮",s:{en:"Geoncheonggung"},small:true},
+ {id:"jibokjae",t:"hall",lat:37.5842,lon:126.9755,w:32,h:14,ko:"집옥재",en:"Jibokjae",zh:"集玉斋",ja:"集玉斎",s:{en:"Jibokjae"},small:true},
+ {id:"taewonjeon",t:"hall",lat:37.5836,lon:126.9744,w:32,h:18,ko:"태원전",en:"Taewonjeon",zh:"泰元殿",ja:"泰元殿",s:{en:"Taewonjeon"},small:true},
+ {id:"jagyeongjeon",t:"hall",lat:37.5811,lon:126.9786,w:32,h:14,ko:"자경전",en:"Jagyeongjeon Hall",zh:"慈庆殿",ja:"慈慶殿",s:{en:"Jagyeongjeon"},small:true},
+ {id:"sojubang",t:"hall",lat:37.5801,lon:126.9784,w:30,h:14,ko:"소주방",en:"Sojubang (Royal Kitchen)",zh:"烧厨房",ja:"焼厨房",s:{en:"Sojubang"},small:true},
+ {id:"donggung",t:"hall",lat:37.5791,lon:126.9784,w:30,h:14,ko:"동궁",en:"Donggung (Crown Prince's Quarters)",zh:"东宫",ja:"東宮",s:{en:"Donggung"},small:true},
+ {id:"palacemuseum",t:"museum",lat:37.5764,lon:126.9752,w:80,h:55,ko:"국립고궁박물관",en:"National Palace Museum",zh:"国立古宫博物馆",ja:"国立古宮博物館",s:{en:"Palace Museum",zh:"古宫博物馆",ja:"古宮博物館"}},
+ {id:"folkmuseum",t:"museum",lat:37.5818,lon:126.9791,w:56,h:70,ko:"국립민속박물관",en:"National Folk Museum",zh:"国立民俗博物馆",ja:"国立民俗博物館",s:{en:"Folk Museum",zh:"民俗博物馆",ja:"民俗博物館"},exit:true},
+ {id:"geonchunmun",t:"gate",lat:37.5790,lon:126.97995,w:12,h:22,ko:"건춘문(동문)",en:"Geonchunmun (East Gate)",zh:"建春门(东门)",ja:"建春門(東門)",s:{ko:"건춘문",en:"East Gate",zh:"建春门",ja:"建春門"},dx:-34,small:true},
+ {id:"yeongchumun",t:"gate",lat:37.5792,lon:126.9739,w:12,h:22,ko:"영추문(서문)",en:"Yeongchumun (West Gate)",zh:"迎秋门(西门)",ja:"迎秋門(西門)",s:{ko:"영추문",en:"West Gate",zh:"迎秋门",ja:"迎秋門"},dx:36,small:true,exit:true},
+ {id:"sinmumun",t:"gate",lat:37.5856,lon:126.9768,w:26,h:12,ko:"신무문(북문)",en:"Sinmumun (North Gate)",zh:"神武门(北门)",ja:"神武門(北門)",s:{ko:"신무문",en:"North Gate",zh:"神武门",ja:"神武門"},exit:true},
+ {id:"ceremony",t:"event",lat:37.5768,lon:126.9769,w:0,h:0,ko:"수문장 교대식",en:"Royal Guard Changing Ceremony",zh:"守门将交接仪式",ja:"守門将交代儀式",
+   where:{ko:"흥례문 앞 광장 (광화문과 흥례문 사이)",en:"Square in front of Heungnyemun (between Gwanghwamun and Heungnyemun)",zh:"兴礼门前广场（光化门与兴礼门之间）",ja:"興礼門前の広場（光化門と興礼門の間）"}}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+// Arabic names: [full, short]
+const AR={gwanghwamun:["بوابة غوانغهوامون","غوانغهوامون"],heungnyemun:["بوابة هونغنيمون","هونغنيمون"],geunjeongmun:["بوابة غونجونغمون","غونجونغمون"],geunjeongjeon:["قاعة غونجونغجون","غونجونغجون"],sajeongjeon:["قاعة ساجونغجون","ساجونغجون"],gangnyeongjeon:["قاعة غانغنيونغجون","غانغنيونغجون"],gyotaejeon:["قاعة غيوتيجون","غيوتيجون"],gyeonghoeru:["جناح غيونغهويرو","غيونغهويرو"],sujeongjeon:["قاعة سوجونغجون","سوجونغجون"],hyangwonjeong:["جناح هيانغوونجونغ","هيانغوونجونغ"],geoncheonggung:["غونتشونغغونغ","غونتشونغغونغ"],jibokjae:["جيبوكجاي","جيبوكجاي"],taewonjeon:["تايوونجون","تايوونجون"],jagyeongjeon:["قاعة جاغيونغجون","جاغيونغجون"],sojubang:["سوجوبانغ (المطبخ الملكي)","المطبخ الملكي"],donggung:["دونغغونغ (مقر ولي العهد)","دونغغونغ"],palacemuseum:["المتحف الوطني للقصور","متحف القصور"],folkmuseum:["المتحف الوطني للتراث الشعبي","متحف التراث الشعبي"],geonchunmun:["بوابة غونتشونمون (الشرقية)","البوابة الشرقية"],yeongchumun:["بوابة يونغتشومون (الغربية)","البوابة الغربية"],sinmumun:["بوابة سينمومون (الشمالية)","البوابة الشمالية"],ceremony:["مراسم تبديل الحرس الملكي","مراسم تبديل الحرس"]};
+const FA={gwanghwamun:["دروازه گوانگهوامون","گوانگهوامون"],heungnyemun:["دروازه هونگنیمون","هونگنیمون"],geunjeongmun:["دروازه گونجونگمون","گونجونگمون"],geunjeongjeon:["تالار گونجونگجون","گونجونگجون"],sajeongjeon:["تالار ساجونگجون","ساجونگجون"],gangnyeongjeon:["تالار گانگنیونگجون","گانگنیونگجون"],gyotaejeon:["تالار گیوته‌جون","گیوته‌جون"],gyeonghoeru:["کوشک گیونگهوئه‌رو","گیونگهوئه‌رو"],sujeongjeon:["تالار سوجونگجون","سوجونگجون"],hyangwonjeong:["کوشک هیانگوونجونگ","هیانگوونجونگ"],geoncheonggung:["گونچونگ‌گونگ","گونچونگ‌گونگ"],jibokjae:["جیبوک‌جه","جیبوک‌جه"],taewonjeon:["ته‌وونجون","ته‌وونجون"],jagyeongjeon:["تالار جاگیونگجون","جاگیونگجون"],sojubang:["سوجوبانگ (آشپزخانه سلطنتی)","آشپزخانه سلطنتی"],donggung:["دونگ‌گونگ (اقامتگاه ولیعهد)","دونگ‌گونگ"],palacemuseum:["موزه ملی کاخ‌های کره","موزه کاخ"],folkmuseum:["موزه ملی فرهنگ عامه کره","موزه فرهنگ عامه"],geonchunmun:["دروازه گونچونمون (شرقی)","دروازه شرقی"],yeongchumun:["دروازه یونگچومون (غربی)","دروازه غربی"],sinmumun:["دروازه سینمومون (شمالی)","دروازه شمالی"],ceremony:["مراسم تعویض نگهبانان سلطنتی","تعویض نگهبانان"]};
+const TR={gwanghwamun:["Gwanghwamun Kapısı","Gwanghwamun"],heungnyemun:["Heungnyemun Kapısı","Heungnyemun"],geunjeongmun:["Geunjeongmun Kapısı","Geunjeongmun"],geunjeongjeon:["Geunjeongjeon Salonu","Geunjeongjeon"],sajeongjeon:["Sajeongjeon Salonu","Sajeongjeon"],gangnyeongjeon:["Gangnyeongjeon Salonu","Gangnyeongjeon"],gyotaejeon:["Gyotaejeon Salonu","Gyotaejeon"],gyeonghoeru:["Gyeonghoeru Köşkü","Gyeonghoeru"],sujeongjeon:["Sujeongjeon Salonu","Sujeongjeon"],hyangwonjeong:["Hyangwonjeong Köşkü","Hyangwonjeong"],geoncheonggung:["Geoncheonggung","Geoncheonggung"],jibokjae:["Jibokjae","Jibokjae"],taewonjeon:["Taewonjeon","Taewonjeon"],jagyeongjeon:["Jagyeongjeon Salonu","Jagyeongjeon"],sojubang:["Sojubang (Saray Mutfağı)","Saray Mutfağı"],donggung:["Donggung (Veliaht Prens Konutu)","Donggung"],palacemuseum:["Ulusal Saray Müzesi","Saray Müzesi"],folkmuseum:["Ulusal Halk Müzesi","Halk Müzesi"],geonchunmun:["Geonchunmun (Doğu Kapısı)","Doğu Kapısı"],yeongchumun:["Yeongchumun (Batı Kapısı)","Batı Kapısı"],sinmumun:["Sinmumun (Kuzey Kapısı)","Kuzey Kapısı"],ceremony:["Kraliyet Muhafız Değişim Töreni","Muhafız Değişimi"]};
+for(const [lg,M] of [["ar",AR],["fa",FA],["tr",TR]])for(const p of P){const a=M[p.id];if(!a)continue;p[lg]=a[0];p.s=p.s||{};p.s[lg]=a[1];}
+byId.ceremony.where.fa="میدان جلوی دروازه هونگنیمون (بین گوانگهوامون و هونگنیمون)";
+byId.ceremony.where.tr="Heungnyemun Kapısı önündeki meydan (Gwanghwamun ile Heungnyemun arası)";
+byId.ceremony.where.ar="الساحة أمام بوابة هونغنيمون (بين غوانغهوامون وهونغنيمون)";
+const landmarks=P.filter(p=>p.t!=="event");
+
+// ---------- strings ----------
+const T={
+ ko:{title:"경복궁 길잡이",sub:"자주 묻는 곳을 바로 찾아요",wc:"가장 가까운 화장실",exit:"출구",all:"모든 장소 보기",
+  hintSet:"지도에서 지금 계신 곳을 누르세요",hintSetOk:"현재 위치가 정해졌어요. 다른 곳을 누르면 바뀝니다",
+  me:"현재 위치",dirs:["북","북동","동","남동","남","남서","서","북서"],dirWord:d=>d+"쪽",
+  line:(dir,m,min)=>`${dir} 직선 약 <b>${m}m</b> · 걸어서 약 <b>${min}분</b>`,
+  near:n=>`${n} 근처`,noWc:"아직 확인된 화장실 위치가 없어요. 관리 모드에서 현장에서 확인한 곳을 추가해 주세요.",
+  needMe:"지도에서 지금 계신 곳을 누르면 가장 가까운 곳을 알려 드려요.",
+  axis:"북쪽은 근정전·향원정 방향, 남쪽은 광화문 방향이에요.",
+  unver:"현장 확인 전",nearest:"가장 가까운 출구",
+  cerTitle:"수문장 교대식 시간",change:"수문장 교대의식",watch:"광화문 파수의식",
+  whereChange:"흥례문 앞 광장",whereWatch:"광화문 앞",mins:n=>`약 ${n}분`,
+  next:"다음 순서",inN:(h,m)=>h?`${h}시간 ${m}분 후`:`${m}분 후`,live:"지금 진행 중",doneToday:"오늘 순서가 모두 끝났어요. 내일 오전 10시에 다시 시작해요.",
+  closed:"오늘(화요일)은 경복궁 휴궁일이라 교대식이 없어요.",
+  cerNote:"매주 화요일 휴궁. 비가 오거나 아주 덥거나 추우면 취소될 수 있어요. 정확한 운영 정보는 궁능유적본부 공지를 확인하세요.",
+  foot:"약도입니다. 건물 위치는 대략적이고, 거리는 직선거리예요. 이 시제품은 지도를 눌러 현재 위치를 정해요."},
+ en:{title:"Gyeongbokgung Guide",sub:"Find the places people ask about most",wc:"Nearest restroom",exit:"Exit",all:"All places",
+  hintSet:"Tap where you are on the map",hintSetOk:"Location set. Tap again to change it",
+  me:"You are here",dirs:["north","northeast","east","southeast","south","southwest","west","northwest"],dirWord:d=>d,
+  line:(dir,m,min)=>`About <b>${m} m</b> to the ${dir} · about <b>${min} min</b> on foot`,
+  near:n=>`Near ${n}`,noWc:"No restroom locations have been confirmed yet.",
+  needMe:"Tap where you are on the map to see how far it is.",
+  axis:"North is toward Geunjeongjeon and Hyangwonjeong; south is toward Gwanghwamun.",
+  unver:"not yet checked",nearest:"Nearest exit",
+  cerTitle:"Guard ceremony times",change:"Royal Guard Changing Ceremony",watch:"Gwanghwamun Guard-on-Duty",
+  whereChange:"Heungnyemun Gate square",whereWatch:"In front of Gwanghwamun",mins:n=>`about ${n} min`,
+  next:"Next",inN:(h,m)=>h?`in ${h} h ${m} min`:`in ${m} min`,live:"Happening now",doneToday:"Today's ceremonies are over. They start again at 10:00 tomorrow.",
+  closed:"The palace is closed on Tuesdays, so there is no ceremony today.",
+  cerNote:"Closed on Tuesdays. Ceremonies may be cancelled in rain or extreme heat or cold.",
+  foot:"Simplified map. Building positions are approximate and distances are straight-line."},
+ zh:{title:"景福宫导览",sub:"快速找到最常被问到的地方",wc:"最近的洗手间",exit:"出口",all:"所有地点",
+  hintSet:"请在地图上点击您现在的位置",hintSetOk:"已设定位置，再次点击可更改",
+  me:"当前位置",dirs:["北","东北","东","东南","南","西南","西","西北"],dirWord:d=>d+"方向",
+  line:(dir,m,min)=>`${dir}直线约 <b>${m}米</b> · 步行约 <b>${min}分钟</b>`,
+  near:n=>`${n}附近`,noWc:"尚未确认洗手间位置。",
+  needMe:"在地图上点击您的位置即可显示距离。",
+  axis:"北边是勤政殿、香远亭方向，南边是光化门方向。",
+  unver:"待现场确认",nearest:"最近的出口",
+  cerTitle:"守门将交接仪式时间",change:"守门将交接仪式",watch:"光化门把守仪式",
+  whereChange:"兴礼门前广场",whereWatch:"光化门前",mins:n=>`约${n}分钟`,
+  next:"下一场",inN:(h,m)=>h?`${h}小时${m}分钟后`:`${m}分钟后`,live:"正在进行",doneToday:"今天的仪式已结束，明天上午10点再开始。",
+  closed:"景福宫每周二闭馆，今天没有仪式。",
+  cerNote:"每周二闭馆。遇雨或极端天气可能取消。",
+  foot:"简略地图。建筑位置为大致位置，距离为直线距离。"},
+ ja:{title:"景福宮ガイド",sub:"よく聞かれる場所をすぐ探せます",wc:"最寄りのトイレ",exit:"出口",all:"すべての場所",
+  hintSet:"地図で今いる場所をタップしてください",hintSetOk:"現在地を設定しました。もう一度タップで変更できます",
+  me:"現在地",dirs:["北","北東","東","南東","南","南西","西","北西"],dirWord:d=>d+"方向",
+  line:(dir,m,min)=>`${dir}へ直線で約 <b>${m}m</b> · 徒歩約 <b>${min}分</b>`,
+  near:n=>`${n}の近く`,noWc:"トイレの位置はまだ確認されていません。",
+  needMe:"地図で現在地をタップすると距離が表示されます。",
+  axis:"北は勤政殿・香遠亭の方向、南は光化門の方向です。",
+  unver:"現地確認前",nearest:"最寄りの出口",
+  cerTitle:"守門将交代儀式の時間",change:"守門将交代儀式",watch:"光化門把守儀式",
+  whereChange:"興礼門前の広場",whereWatch:"光化門前",mins:n=>`約${n}分`,
+  next:"次の回",inN:(h,m)=>h?`${h}時間${m}分後`:`${m}分後`,live:"ただいま実施中",doneToday:"本日の儀式は終了しました。明日10時から再開します。",
+  closed:"景福宮は毎週火曜日休宮のため、本日は儀式がありません。",
+  cerNote:"毎週火曜日休宮。雨天や猛暑・厳寒時は中止になる場合があります。",
+  foot:"簡易地図です。建物の位置はおおよそで、距離は直線距離です。"},
+ ar:{title:"دليل قصر غيونغبوكغونغ",sub:"اعثر بسرعة على الأماكن الأكثر سؤالاً عنها",wc:"أقرب دورة مياه",exit:"المخرج",all:"جميع الأماكن",
+  hintSet:"اضغط على موقعك الحالي في الخريطة",hintSetOk:"تم تحديد موقعك. اضغط مرة أخرى لتغييره",
+  me:"أنت هنا",dirs:["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"],dirWord:d=>"باتجاه "+d,
+  line:(dir,m,min)=>`${dir} · حوالي <b>${m} م</b> بخط مستقيم · حوالي <b>${min} دقيقة</b> سيراً`,
+  near:n=>`بالقرب من ${n}`,noWc:"لم يتم تأكيد مواقع دورات المياه بعد.",
+  needMe:"اضغط على موقعك في الخريطة لمعرفة المسافة.",
+  axis:"الشمال باتجاه غونجونغجون وهيانغوونجونغ، والجنوب باتجاه غوانغهوامون.",
+  unver:"لم يتم التحقق بعد",nearest:"أقرب مخرج",
+  cerTitle:"مواعيد مراسم الحرس",change:"مراسم تبديل الحرس الملكي",watch:"مراسم حراسة بوابة غوانغهوامون",
+  whereChange:"ساحة بوابة هونغنيمون",whereWatch:"أمام بوابة غوانغهوامون",mins:n=>`حوالي ${n} دقيقة`,
+  next:"الموعد التالي",inN:(h,m)=>h?`بعد ${h} ساعة و${m} دقيقة`:`بعد ${m} دقيقة`,live:"جارية الآن",doneToday:"انتهت مراسم اليوم. تبدأ مجدداً غداً الساعة 10:00.",
+  closed:"القصر مغلق أيام الثلاثاء، لذلك لا توجد مراسم اليوم.",
+  cerNote:"مغلق أيام الثلاثاء. قد تُلغى المراسم في حالة المطر أو الحر أو البرد الشديد.",
+  foot:"خريطة مبسطة. مواقع المباني تقريبية والمسافات بخط مستقيم."},
+ fa:{title:"راهنمای کاخ گیونگبوک‌گونگ",sub:"مکان‌هایی را که بیشتر پرسیده می‌شوند سریع پیدا کنید",wc:"نزدیک‌ترین سرویس بهداشتی",exit:"خروجی",all:"همه مکان‌ها",
+  hintSet:"جای فعلی خود را روی نقشه لمس کنید",hintSetOk:"موقعیت شما ثبت شد. برای تغییر دوباره لمس کنید",
+  me:"شما اینجا هستید",dirs:["شمال","شمال‌شرق","شرق","جنوب‌شرق","جنوب","جنوب‌غرب","غرب","شمال‌غرب"],dirWord:d=>"به سمت "+d,
+  line:(dir,m,min)=>`${dir} · حدود <b>${m} متر</b> در خط مستقیم · حدود <b>${min} دقیقه</b> پیاده`,
+  near:n=>`نزدیک ${n}`,noWc:"هنوز مکان سرویس‌های بهداشتی تأیید نشده است.",
+  needMe:"برای دیدن فاصله، جای خود را روی نقشه لمس کنید.",
+  axis:"شمال به سمت گونجونگجون و هیانگوونجونگ و جنوب به سمت گوانگهوامون است.",
+  unver:"هنوز بررسی نشده",nearest:"نزدیک‌ترین خروجی",
+  cerTitle:"زمان مراسم نگهبانان",change:"مراسم تعویض نگهبانان سلطنتی",watch:"مراسم نگهبانی دروازه گوانگهوامون",
+  whereChange:"میدان دروازه هونگنیمون",whereWatch:"جلوی دروازه گوانگهوامون",mins:n=>`حدود ${n} دقیقه`,
+  next:"نوبت بعدی",inN:(h,m)=>h?`${h} ساعت و ${m} دقیقه دیگر`:`${m} دقیقه دیگر`,live:"در حال برگزاری",doneToday:"مراسم امروز تمام شده است. فردا ساعت 10:00 دوباره شروع می‌شود.",
+  closed:"کاخ سه‌شنبه‌ها تعطیل است، بنابراین امروز مراسمی برگزار نمی‌شود.",
+  cerNote:"سه‌شنبه‌ها تعطیل است. ممکن است در هوای بارانی یا گرما و سرمای شدید لغو شود.",
+  foot:"نقشه ساده‌شده. مکان ساختمان‌ها تقریبی و فاصله‌ها در خط مستقیم است."},
+ tr:{title:"Gyeongbokgung Rehberi",sub:"En çok sorulan yerleri hemen bulun",wc:"En yakın tuvalet",exit:"Çıkış",all:"Tüm yerler",
+  hintSet:"Haritada bulunduğunuz yere dokunun",hintSetOk:"Konumunuz belirlendi. Değiştirmek için tekrar dokunun",
+  me:"Buradasınız",dirs:["kuzey","kuzeydoğu","doğu","güneydoğu","güney","güneybatı","batı","kuzeybatı"],dirWord:d=>d+" yönünde",
+  line:(dir,m,min)=>`Kuş uçuşu yaklaşık <b>${m} m</b>, ${dir} · yürüyerek yaklaşık <b>${min} dk</b>`,
+  near:n=>`${n} yakınında`,noWc:"Tuvalet konumları henüz doğrulanmadı.",
+  needMe:"Mesafeyi görmek için haritada bulunduğunuz yere dokunun.",
+  axis:"Kuzey Geunjeongjeon ve Hyangwonjeong yönü, güney Gwanghwamun yönüdür.",
+  unver:"henüz kontrol edilmedi",nearest:"En yakın çıkış",
+  cerTitle:"Muhafız töreni saatleri",change:"Kraliyet Muhafız Değişim Töreni",watch:"Gwanghwamun Nöbet Töreni",
+  whereChange:"Heungnyemun Kapısı meydanı",whereWatch:"Gwanghwamun Kapısı önü",mins:n=>`yaklaşık ${n} dk`,
+  next:"Sıradaki",inN:(h,m)=>h?`${h} sa ${m} dk sonra`:`${m} dk sonra`,live:"Şu anda devam ediyor",doneToday:"Bugünkü törenler bitti. Yarın saat 10:00'da yeniden başlıyor.",
+  closed:"Saray salı günleri kapalı olduğu için bugün tören yok.",
+  cerNote:"Salı günleri kapalı. Yağmurlu havada veya aşırı sıcak ve soğukta törenler iptal edilebilir.",
+  foot:"Basitleştirilmiş harita. Bina konumları yaklaşıktır ve mesafeler kuş uçuşudur."}
+};
+const HL={
+ ko:{chip:"할랄 음식",title:"광화문 근처 할랄·무슬림 친화 식당",none:"현장에서 확인된 식당이 아직 없어요.",
+  fromG:(m,min,w)=>w?`광화문에서 걸어서 <b>${m}m</b> · 약 <b>${min}분</b>`:`광화문에서 직선 약 <b>${m}m</b> · 걸어서 약 <b>${min}분</b>`,noDist:"거리 확인 전",
+  cats:{cert:"할랄 인증",self:"자체 인증",friendly:"무슬림 친화",porkfree:"돼지고기 없음",unknown:"인증 확인 중"},hours:"영업시간",checked:d=>`${d} 현장 확인`,kakao:"카카오맵",google:"구글 지도",
+  tip:"인증 상태와 영업시간은 바뀔 수 있어요. 방문 전에 한 번 더 확인하세요."},
+ en:{chip:"Halal food",title:"Halal & Muslim-friendly food near Gwanghwamun",none:"No restaurants have been checked in person yet.",
+  fromG:(m,min,w)=>w?`<b>${m} m</b> walk from Gwanghwamun · about <b>${min} min</b>`:`About <b>${m} m</b> from Gwanghwamun (straight line) · about <b>${min} min</b> on foot`,noDist:"Distance not checked yet",
+  cats:{cert:"Halal certified",self:"Self-certified",friendly:"Muslim-friendly",porkfree:"Pork-free",unknown:"Certification being checked"},hours:"Hours",checked:d=>`Checked in person ${d}`,kakao:"Kakao Map",google:"Google Maps",
+  tip:"Certification and hours can change. Please check again before you go."},
+ zh:{chip:"清真美食",title:"光化门附近清真·穆斯林友好餐厅",none:"尚无经实地确认的餐厅。",
+  fromG:(m,min,w)=>w?`从光化门步行 <b>${m}米</b> · 约 <b>${min}分钟</b>`:`距光化门直线约 <b>${m}米</b> · 步行约 <b>${min}分钟</b>`,noDist:"距离待确认",
+  cats:{cert:"清真认证",self:"自我认证",friendly:"穆斯林友好",porkfree:"不含猪肉",unknown:"认证确认中"},hours:"营业时间",checked:d=>`${d} 实地确认`,kakao:"Kakao地图",google:"谷歌地图",
+  tip:"认证状态和营业时间可能变化，前往前请再次确认。"},
+ ja:{chip:"ハラール料理",title:"光化門近くのハラール・ムスリムフレンドリーの店",none:"現地で確認済みの店はまだありません。",
+  fromG:(m,min,w)=>w?`光化門から徒歩 <b>${m}m</b> · 約 <b>${min}分</b>`:`光化門から直線で約 <b>${m}m</b> · 徒歩約 <b>${min}分</b>`,noDist:"距離未確認",
+  cats:{cert:"ハラール認証",self:"自己認証",friendly:"ムスリムフレンドリー",porkfree:"豚肉不使用",unknown:"認証確認中"},hours:"営業時間",checked:d=>`${d} 現地確認`,kakao:"カカオマップ",google:"Googleマップ",
+  tip:"認証状況や営業時間は変わることがあります。お出かけ前に再度ご確認ください。"},
+ ar:{chip:"طعام حلال",title:"مطاعم حلال وصديقة للمسلمين قرب غوانغهوامون",none:"لم يتم التحقق من أي مطعم ميدانياً بعد.",
+  fromG:(m,min,w)=>w?`<b>${m} م</b> سيراً من غوانغهوامون · حوالي <b>${min} دقيقة</b>`:`حوالي <b>${m} م</b> من غوانغهوامون بخط مستقيم · حوالي <b>${min} دقيقة</b> سيراً`,noDist:"لم يتم التحقق من المسافة بعد",
+  cats:{cert:"حلال معتمد",self:"حلال بشهادة ذاتية",friendly:"صديق للمسلمين",porkfree:"خالٍ من لحم الخنزير",unknown:"جارٍ التحقق من الشهادة"},hours:"ساعات العمل",checked:d=>`تم التحقق ميدانياً ${d}`,kakao:"خرائط كاكاو",google:"خرائط Google",
+  tip:"قد تتغير الشهادة وساعات العمل. يرجى التحقق مرة أخرى قبل الذهاب."},
+ fa:{chip:"غذای حلال",title:"رستوران‌های حلال و دوستدار مسلمانان نزدیک گوانگهوامون",none:"هنوز هیچ رستورانی به‌صورت حضوری بررسی نشده است.",
+  fromG:(m,min,w)=>w?`<b>${m} متر</b> پیاده از گوانگهوامون · حدود <b>${min} دقیقه</b>`:`حدود <b>${m} متر</b> از گوانگهوامون در خط مستقیم · حدود <b>${min} دقیقه</b> پیاده`,noDist:"فاصله هنوز بررسی نشده",
+  cats:{cert:"دارای گواهی حلال",self:"حلال با تأیید خود رستوران",friendly:"دوستدار مسلمانان",porkfree:"بدون گوشت خوک",unknown:"در حال بررسی گواهی"},hours:"ساعات کار",checked:d=>`بررسی حضوری ${d}`,kakao:"نقشه کاکائو",google:"نقشه گوگل",
+  tip:"وضعیت گواهی و ساعات کار ممکن است تغییر کند. لطفاً پیش از رفتن دوباره بررسی کنید."},
+ tr:{chip:"Helal yemek",title:"Gwanghwamun yakınındaki helal ve Müslüman dostu restoranlar",none:"Henüz yerinde kontrol edilmiş restoran yok.",
+  fromG:(m,min,w)=>w?`Gwanghwamun'dan yürüyerek <b>${m} m</b> · yaklaşık <b>${min} dk</b>`:`Gwanghwamun'a kuş uçuşu yaklaşık <b>${m} m</b> · yürüyerek yaklaşık <b>${min} dk</b>`,noDist:"Mesafe henüz kontrol edilmedi",
+  cats:{cert:"Helal sertifikalı",self:"Kendi beyanı helal",friendly:"Müslüman dostu",porkfree:"Domuz eti yok",unknown:"Sertifika kontrol ediliyor"},hours:"Çalışma saatleri",checked:d=>`${d} yerinde kontrol edildi`,kakao:"Kakao Harita",google:"Google Haritalar",
+  tip:"Sertifika ve çalışma saatleri değişebilir. Gitmeden önce tekrar kontrol edin."}
+};
+const HX={
+ ko:{pre:"무슬림 관광객을 위한 정보",link:"할랄 음식점 목록 보기",title:"광화문 근처 할랄 음식점 목록",note:"추천이 아닌 정보 제공용 목록입니다. 공개된 정보를 바탕으로 정리했으며, 인증 여부와 영업 정보는 방문 전에 직접 확인하세요."},
+ en:{pre:"For Muslim visitors",link:"See the list of halal restaurants",title:"Halal restaurants near Gwanghwamun",note:"This list is for information only, not a recommendation. It is compiled from publicly available information. Please check certification and opening details yourself before visiting."},
+ zh:{pre:"为穆斯林游客提供的信息",link:"查看清真餐厅列表",title:"光化门附近的清真餐厅列表",note:"本列表仅供参考，并非推荐。根据公开信息整理，认证情况和营业信息请在前往前自行确认。"},
+ ja:{pre:"ムスリムの方への情報",link:"ハラールレストラン一覧を見る",title:"光化門周辺のハラールレストラン一覧",note:"この一覧はおすすめではなく情報提供のためのものです。公開情報をもとにまとめています。認証や営業情報はご来店前にご自身でご確認ください。"},
+ ar:{pre:"معلومات للزوار المسلمين",link:"عرض قائمة المطاعم الحلال",title:"قائمة المطاعم الحلال قرب غوانغهوامون",note:"هذه القائمة للمعلومات فقط وليست توصية. جُمعت من معلومات متاحة للعامة. يرجى التحقق بنفسك من الشهادة ومعلومات العمل قبل الزيارة."},
+ fa:{pre:"اطلاعات برای گردشگران مسلمان",link:"دیدن فهرست رستوران‌های حلال",title:"فهرست رستوران‌های حلال نزدیک گوانگهوامون",note:"این فهرست فقط برای اطلاع‌رسانی است و توصیه نیست. از اطلاعات عمومی گردآوری شده است. لطفاً پیش از رفتن، گواهی و اطلاعات کاری را خودتان بررسی کنید."},
+ tr:{pre:"Müslüman ziyaretçiler için bilgi",link:"Helal restoran listesini gör",title:"Gwanghwamun yakınındaki helal restoranlar",note:"Bu liste tavsiye değil, yalnızca bilgi amaçlıdır. Herkese açık bilgilerden derlenmiştir. Sertifika ve çalışma bilgilerini gitmeden önce kendiniz kontrol edin."}
+};
+const G=byId.gwanghwamun;
+const r10=m=>Math.max(10,Math.round(m/10)*10);
+function parseLL(s){const m=String(s||"").match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);return m?{lat:+m[1],lon:+m[2]}:null}
+function halalDist(r){
+  if(r.walkM)return {m:+r.walkM,min:+r.walkMin||Math.max(1,Math.round(+r.walkM/70)),walk:true};
+  if(typeof r.lat==="number"&&typeof r.lon==="number"){const d=dist(G,r);return {m:r10(d),min:walkMin(d),walk:false}}
+  return null;
+}
+function renderHalal(){
+  const h=HL[lang],a=$("answer");
+  const key=r=>(halalDist(r)||{m:1e9}).m;
+  const nmOf=r=>String(lang==="ko"?(r.name||""):(r.nameEn||r.name||""));
+  const list=halal.filter(r=>r.status!=="closed"&&(r.status==="verified"||isOwner)).sort((x,y)=>nmOf(x).localeCompare(nmOf(y)));
+  const items=list.map(r=>{
+    const d=halalDist(r);
+    const nm=lang==="ko"?r.name:(r.nameEn||r.name), sub=lang==="ko"?(r.nameEn||""):r.name;
+    const cat=r.category&&h.cats[r.category]?r.category:"unknown";
+    const kq=encodeURIComponent(r.name||"");
+    const gq=encodeURIComponent(typeof r.lat==="number"?`${r.lat},${r.lon}`:`${r.nameEn||r.name} ${r.address||""}`);
+    return `<li class="hl"><div class="hl-top"><span class="hl-nm">${esc(nm||"")}</span>${sub?`<span class="hl-sub">${esc(sub)}</span>`:""}</div>
+      <div class="row"><span class="pill cat-${cat}">${esc(h.cats[cat])}</span>${r.status!=="verified"?`<span class="pill soft">후보 · 확인 전 (나만 보임)</span>`:""}${r.cuisine?`<span class="hl-sub">${esc(r.cuisine)}</span>`:""}</div>
+      ${d?`<div class="meta">${h.fromG(d.m,d.min,d.walk)}</div>`:""}
+      ${r.address?`<div class="meta">${esc(r.address)}</div>`:""}
+      ${r.hours?`<div class="meta">${esc(h.hours)}: ${esc(r.hours)}</div>`:""}
+      ${r.status==="verified"&&r.checkedAt?`<div class="meta">${esc(h.checked(r.checkedAt))}</div>`:""}
+      <div class="row">${routeBtn(r.name||"",r.lat,r.lon).replace("btn primary","btn")}<a class="btn" href="https://map.naver.com/p/search/${kq}" target="_blank" rel="noopener">${esc(NX[lang].naver)}</a><a class="btn" href="https://map.kakao.com/?q=${kq}" target="_blank" rel="noopener">${esc(h.kakao)}</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener">${esc(h.google)}</a></div></li>`;
+  }).join("");
+  const x=HX[lang];
+  a.innerHTML=`<div class="k">${esc(x.pre)}</div><div class="big">${esc(x.title)}</div><p class="fine">${esc(x.note)}</p>`+(list.length?`<ul class="hlist">${items}</ul>`:`<div class="meta">${esc(h.none)}</div>`)+`<p class="fine">${esc(NX[lang].mapTip)}</p>`;
+}
+const HF=[["name","이름 (한국어)"],["nameEn","이름 (영어)"],["address","주소"],["cuisine","음식 종류 (예: 한식 Korean)"],["coords","좌표 (구글 지도에서 복사, 예: 37.5795, 126.9702)"],["walkM","광화문에서 도보 거리 (m, 카카오맵 길찾기)"],["walkMin","도보 시간 (분)"],["hours","영업시간"],["note","메모 (관리용)"]];
+function hval(r,f){const d=drafts[r.id];if(d&&f in d)return d[f];if(f==="coords")return typeof r.lat==="number"?`${r.lat}, ${r.lon}`:"";return r[f]==null?"":r[f]}
+function renderHalalAdmin(){
+  const box=$("halalAdmin");if(!box)return;
+  const rank=s=>s==="verified"?0:s==="closed"?2:1;
+  const rows=[...halal].sort((a,b)=>rank(a.status)-rank(b.status)||String(a.name||"").localeCompare(String(b.name||""),"ko"));
+  const st={candidate:"후보 (관람객에게 안 보임)",verified:"확인됨 (관람객에게 보임)",closed:"폐업·제외"};
+  box.innerHTML=rows.length?rows.map(r=>`<div class="wcitem" data-id="${esc(r.id)}">
+    <div class="nm">${esc(r.name||"이름 없음")}</div><span class="pill ${r.status==="verified"?"cat-cert":"soft"}">${r.status==="verified"?"확인됨":r.status==="closed"?"폐업·제외":"후보"}</span>
+    ${HF.map(([f,l])=>`<label class="fld"><span>${l}</span><input type="text" id="h-${esc(r.id)}-${f}" data-f="${f}" value="${esc(hval(r,f))}"></label>`).join("")}
+    <label class="fld"><span>유형</span><select id="h-${esc(r.id)}-category" data-f="category">${Object.entries(HL.ko.cats).map(([k,v])=>`<option value="${k}"${(hval(r,"category")||"unknown")===k?" selected":""}>${v}</option>`).join("")}</select></label>
+    <label class="fld"><span>상태</span><select id="h-${esc(r.id)}-status" data-f="status">${Object.entries(st).map(([k,v])=>`<option value="${k}"${(hval(r,"status")||"candidate")===k?" selected":""}>${v}</option>`).join("")}</select></label>
+    <div class="row" style="grid-column:1/-1"><button class="btn primary" data-act="hsave">저장</button><span class="status" data-msg></span></div>
+  </div>`).join(""):`<p class="fine">아직 식당이 없어요.</p>`;
+}
+const NX={
+ ko:{chip:"다음 코스",title:"경복궁 다음에 많이 가는 곳",exit:g=>`나가는 곳: ${g}`,none:"현장에서 확인된 코스가 아직 없어요.",naver:"네이버 지도",
+  walk:(m,min)=>`걸어서 <b>${m}m</b> · 약 <b>${min}분</b>`,mapTip:"한국에서는 구글 지도의 도보 길찾기가 안 돼요. 걸어갈 때는 네이버 지도나 카카오맵을 쓰세요.",
+  winOpen:(end,h,m)=>`지금 방문 가능 · ${end}까지 ${h?h+"시간 ":""}${m}분 남음`,winClosed:s=>`지금은 관광객 방문 제한 시간 · ${s}부터 가능`},
+ en:{chip:"Next stops",title:"Where people go after Gyeongbokgung",exit:g=>`Exit: ${g}`,none:"No routes have been checked in person yet.",naver:"Naver Map",
+  walk:(m,min)=>`<b>${m} m</b> on foot · about <b>${min} min</b>`,mapTip:"Google Maps has no walking directions in Korea. Use Naver Map or Kakao Map to walk.",
+  winOpen:(end,h,m)=>`Open to visitors now · ${h?h+" h ":""}${m} min left until ${end}`,winClosed:s=>`Visitors not allowed right now · open from ${s}`},
+ zh:{chip:"下一站",title:"游览景福宫后常去的地方",exit:g=>`出口：${g}`,none:"尚无经实地确认的路线。",naver:"Naver地图",
+  walk:(m,min)=>`步行 <b>${m}米</b> · 约 <b>${min}分钟</b>`,mapTip:"谷歌地图在韩国无法提供步行导航，步行时请使用Naver地图或Kakao地图。",
+  winOpen:(end,h,m)=>`现在可以参观 · 距${end}还有${h?h+"小时":""}${m}分钟`,winClosed:s=>`现在是游客限制时段 · ${s}起可参观`},
+ ja:{chip:"次の行き先",title:"景福宮の後によく行く場所",exit:g=>`出口：${g}`,none:"現地で確認済みのルートはまだありません。",naver:"NAVERマップ",
+  walk:(m,min)=>`徒歩 <b>${m}m</b> · 約 <b>${min}分</b>`,mapTip:"韓国ではGoogleマップの徒歩ルート案内が使えません。歩くときはNAVERマップかカカオマップを使いましょう。",
+  winOpen:(end,h,m)=>`現在訪問できます · ${end}まであと${h?h+"時間":""}${m}分`,winClosed:s=>`現在は観光客の訪問制限時間です · ${s}から訪問できます`},
+ ar:{chip:"الوجهات التالية",title:"أماكن يزورها الناس بعد غيونغبوكغونغ",exit:g=>`المخرج: ${g}`,none:"لم يتم التحقق من أي مسار ميدانياً بعد.",naver:"خرائط نافير",
+  walk:(m,min)=>`<b>${m} م</b> سيراً · حوالي <b>${min} دقيقة</b>`,mapTip:"لا توفر خرائط Google اتجاهات المشي في كوريا. استخدم خرائط نافير أو كاكاو للمشي.",
+  winOpen:(end,h,m)=>`الزيارة مسموحة الآن · متبقٍ ${h?h+" ساعة و":""}${m} دقيقة حتى ${end}`,winClosed:s=>`الزيارة غير مسموحة الآن · تبدأ من ${s}`},
+ fa:{chip:"مقصدهای بعدی",title:"جاهایی که مردم بعد از گیونگبوک‌گونگ می‌روند",exit:g=>`خروجی: ${g}`,none:"هنوز هیچ مسیری به‌صورت حضوری بررسی نشده است.",naver:"نقشه ناور",
+  walk:(m,min)=>`<b>${m} متر</b> پیاده · حدود <b>${min} دقیقه</b>`,mapTip:"نقشه گوگل در کره مسیریابی پیاده ندارد. برای پیاده‌روی از نقشه ناور یا کاکائو استفاده کنید.",
+  winOpen:(end,h,m)=>`اکنون بازدید مجاز است · ${h?h+" ساعت و ":""}${m} دقیقه تا ${end} باقی مانده`,winClosed:s=>`اکنون بازدید گردشگران مجاز نیست · از ${s} مجاز است`},
+ tr:{chip:"Sonraki duraklar",title:"Gyeongbokgung'dan sonra gidilen yerler",exit:g=>`Çıkış: ${g}`,none:"Henüz yerinde kontrol edilmiş rota yok.",naver:"Naver Harita",
+  walk:(m,min)=>`Yürüyerek <b>${m} m</b> · yaklaşık <b>${min} dk</b>`,mapTip:"Google Haritalar Kore'de yürüyüş yol tarifi vermez. Yürürken Naver Harita veya Kakao Harita kullanın.",
+  winOpen:(end,h,m)=>`Şu anda ziyaret edilebilir · ${end}'e kadar ${h?h+" sa ":""}${m} dk kaldı`,winClosed:s=>`Şu anda ziyaret yasak · ${s}'dan itibaren açık`}
+};
+const hm=v=>`${String(Math.floor(v/60)).padStart(2,"0")}:${String(v%60).padStart(2,"0")}`;
+const pickL=o=>o?(o[lang]||o.en||o.ko||""):"";
+const RT={ko:"현재 위치에서 길찾기",en:"Directions from where you are",zh:"从当前位置导航",ja:"現在地からの経路",ar:"الاتجاهات من موقعك الحالي",fa:"مسیریابی از موقعیت فعلی شما",tr:"Bulunduğunuz yerden yol tarifi"};
+function routeBtn(name,lat,lon){
+  if(typeof lat!=="number"||typeof lon!=="number"||!name)return "";
+  return `<a class="btn primary" href="https://map.kakao.com/link/to/${encodeURIComponent(name)},${lat},${lon}" target="_blank" rel="noopener">${esc(RT[lang])}</a>`;
+}
+function mapBtns(ko,en,from){
+  const k=encodeURIComponent(ko||""),g=encodeURIComponent(en||ko||"");
+  return `<div class="row">${from?routeBtn(ko,from.lat,from.lon):""}<a class="btn" href="https://map.naver.com/p/search/${k}" target="_blank" rel="noopener">${esc(NX[lang].naver)}</a><a class="btn" href="https://map.kakao.com/?q=${k}" target="_blank" rel="noopener">${esc(HL[lang].kakao)}</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${g}" target="_blank" rel="noopener">${esc(HL[lang].google)}</a></div>`;
+}
+function renderNext(){
+  const n=NX[lang],a=$("answer"),now=seoulNow().min;
+  const list=spots.filter(s=>s.status!=="closed"&&(s.status==="verified"||isOwner)).sort((x,y)=>(x.order||0)-(y.order||0));
+  const items=list.map(s=>{
+    const g=s.exitGate&&byId[s.exitGate];
+    let win="";
+    if(s.window&&typeof s.window.start==="number"){
+      const st=s.window.start,en=s.window.end;
+      if(now>=st&&now<en){const l=en-now;win=`<span class="pill ok">${esc(n.winOpen(hm(en),Math.floor(l/60),l%60))}</span>`}
+      else win=`<span class="pill">${esc(n.winClosed(hm(st)))}</span>`;
+    }
+    const nm=pickL(s.name), sub=lang==="ko"?"":((s.name&&s.name.ko)||"");
+    const q=s.q||{};
+    return `<li class="hl"><div class="hl-top"><span class="hl-nm">${esc(nm)}</span>${sub?`<span class="hl-sub">${esc(sub)}</span>`:""}</div>
+      ${win||s.status!=="verified"||(isOwner&&s.trStale)?`<div class="row">${win}${s.status!=="verified"?`<span class="pill soft">후보 · 확인 전 (나만 보임)</span>`:""}${isOwner&&s.trStale?`<span class="pill soft">번역 갱신 필요</span>`:""}</div>`:""}
+      ${g?`<div class="meta">${esc(n.exit(name(g)))}</div>`:""}
+      ${s.walkM?`<div class="meta">${n.walk(+s.walkM,+s.walkMin||Math.max(1,Math.round(+s.walkM/70)))}</div>`:""}
+      ${pickL(s.route)?`<div class="meta">${esc(pickL(s.route))}</div>`:""}
+      ${pickL(s.tip)?`<div class="meta">⚠ ${esc(pickL(s.tip))}</div>`:""}
+      ${s.status==="verified"&&s.checkedAt?`<div class="meta">${esc(HL[lang].checked(s.checkedAt))}</div>`:""}
+      ${phHtml(s.id)}
+      ${mapBtns(q.ko||(s.name&&s.name.ko),q.en||(s.name&&s.name.en),{lat:s.lat,lon:s.lon})}</li>`;
+  }).join("");
+  a.innerHTML=`<div class="k">${esc(n.chip)}</div><div class="big">${esc(n.title)}</div>`+(list.length?`<ul class="hlist">${items}</ul>`:`<div class="meta">${esc(n.none)}</div>`)+`<p class="fine">${esc(n.mapTip)}</p>`;
+}
+const SF=[["routeKo","가는 길 (한국어)"],["tipKo","주의·팁 (한국어)"],["walkM","출구에서 도보 거리 (m, 카카오맵 길찾기)"],["walkMin","도보 시간 (분)"],["coords","도착지 좌표 (구글 지도에서 복사, 예: 37.5830, 126.9836). 넣으면 '현재 위치에서 길찾기' 버튼이 생겨요"],["note","메모 (관리용)"]];
+function sval(s,f){const d=drafts[s.id];if(d&&f in d)return d[f];if(f==="coords")return typeof s.lat==="number"?`${s.lat}, ${s.lon}`:"";if(f==="routeKo")return (s.route&&s.route.ko)||"";if(f==="tipKo")return (s.tip&&s.tip.ko)||"";return s[f]==null?"":s[f]}
+function renderSpotAdmin(){
+  const box=$("spotAdmin");if(!box)return;
+  const gates=P.filter(p=>p.t==="gate"||p.id==="folkmuseum");
+  const st={candidate:"후보 (관람객에게 안 보임)",verified:"확인됨 (관람객에게 보임)",closed:"제외"};
+  box.innerHTML=spots.length?[...spots].sort((a,b)=>(a.order||0)-(b.order||0)).map(s=>`<div class="wcitem" data-id="${esc(s.id)}">
+    <div class="nm">${esc((s.name&&s.name.ko)||s.id)}</div><span class="pill ${s.status==="verified"?"cat-cert":"soft"}">${s.status==="verified"?"확인됨":s.status==="closed"?"제외":"후보"}</span>
+    ${s.trStale?`<p class="fine" style="grid-column:1/-1;color:var(--red)">한국어 내용이 바뀌었어요. 다른 언어 번역은 Claude에게 갱신을 요청하세요.</p>`:""}
+    ${SF.map(([f,l])=>`<label class="fld"><span>${l}</span>${f==="routeKo"||f==="tipKo"?`<textarea id="s-${esc(s.id)}-${f}" data-f="${f}" rows="3">${esc(sval(s,f))}</textarea>`:`<input type="text" id="s-${esc(s.id)}-${f}" data-f="${f}" value="${esc(sval(s,f))}">`}</label>`).join("")}
+    <label class="fld"><span>나가는 문</span><select id="s-${esc(s.id)}-exitGate" data-f="exitGate">${gates.map(g=>`<option value="${g.id}"${sval(s,"exitGate")===g.id?" selected":""}>${g.ko}</option>`).join("")}</select></label>
+    <label class="fld"><span>상태</span><select id="s-${esc(s.id)}-status" data-f="status">${Object.entries(st).map(([k,v])=>`<option value="${k}"${(sval(s,"status")||"candidate")===k?" selected":""}>${v}</option>`).join("")}</select></label>
+    <div class="row" style="grid-column:1/-1"><button class="btn primary" data-act="ssave">저장</button><span class="status" data-msg></span></div>
+  </div>`).join(""):`<p class="fine">아직 코스가 없어요.</p>`;
+}
+const TD={
+ ko:{title:"오늘의 현장 정보",upd:t=>`${t} 현장 업데이트`,cer:"수문장 교대식",cs:{normal:"정상 진행",cancelled:"오늘 취소",reduced:"축소 진행"},crowd:"혼잡도",cr:{low:"한산",normal:"보통",high:"붐빔"}},
+ en:{title:"Today on site",upd:t=>`Updated on site at ${t}`,cer:"Guard ceremony",cs:{normal:"On schedule",cancelled:"Cancelled today",reduced:"Shortened today"},crowd:"Crowds",cr:{low:"Quiet",normal:"Moderate",high:"Busy"}},
+ zh:{title:"今日现场信息",upd:t=>`${t} 现场更新`,cer:"守门将仪式",cs:{normal:"正常进行",cancelled:"今日取消",reduced:"简化进行"},crowd:"拥挤程度",cr:{low:"人少",normal:"一般",high:"拥挤"}},
+ ja:{title:"本日の現地情報",upd:t=>`${t} 現地更新`,cer:"守門将交代式",cs:{normal:"通常どおり実施",cancelled:"本日中止",reduced:"縮小して実施"},crowd:"混雑",cr:{low:"空いている",normal:"普通",high:"混雑"}},
+ ar:{title:"معلومات اليوم من الموقع",upd:t=>`تحديث من الموقع الساعة ${t}`,cer:"مراسم الحرس",cs:{normal:"في موعدها",cancelled:"أُلغيت اليوم",reduced:"مختصرة اليوم"},crowd:"الازدحام",cr:{low:"هادئ",normal:"متوسط",high:"مزدحم"}},
+ fa:{title:"اطلاعات امروز از محل",upd:t=>`به‌روزرسانی از محل، ساعت ${t}`,cer:"مراسم نگهبانان",cs:{normal:"طبق برنامه",cancelled:"امروز لغو شد",reduced:"امروز کوتاه‌تر برگزار می‌شود"},crowd:"شلوغی",cr:{low:"خلوت",normal:"متوسط",high:"شلوغ"}},
+ tr:{title:"Bugün sahadan",upd:t=>`Sahadan güncellendi: ${t}`,cer:"Muhafız töreni",cs:{normal:"Planlandığı gibi",cancelled:"Bugün iptal",reduced:"Bugün kısaltılmış"},crowd:"Kalabalık",cr:{low:"Sakin",normal:"Orta",high:"Kalabalık"}}
+};
+const FB={
+ ko:{title:"의견 보내기",desc:"필요한 기능, 추가했으면 하는 장소, 틀린 정보를 알려 주세요. 보낸 내용은 운영자만 봐요.",cats:{feature:"기능 제안",place:"장소 추가 요청",error:"정보 오류",other:"기타"},ph:"자유롭게 적어 주세요",placePh:"관련 장소 (선택)",send:"보내기",sent:"보냈어요. 고맙습니다!",empty:"내용을 적어 주세요.",off:"의견을 보내려면 로그인이 필요해요.",fail:"보내지 못했어요. 잠시 후 다시 시도해 주세요."},
+ en:{title:"Send feedback",desc:"Tell us what feature you need, which place to add, or what is wrong. Only the site owner can read it.",cats:{feature:"Feature idea",place:"Add a place",error:"Wrong information",other:"Other"},ph:"Write anything",placePh:"Related place (optional)",send:"Send",sent:"Sent. Thank you!",empty:"Please write something first.",off:"Sign in to send feedback.",fail:"Could not send. Please try again later."},
+ zh:{title:"提交意见",desc:"告诉我们需要的功能、想添加的地点或错误信息。内容仅运营者可见。",cats:{feature:"功能建议",place:"添加地点",error:"信息有误",other:"其他"},ph:"请随意填写",placePh:"相关地点（选填）",send:"提交",sent:"已提交，谢谢！",empty:"请先填写内容。",off:"需要登录才能提交意见。",fail:"提交失败，请稍后再试。"},
+ ja:{title:"ご意見を送る",desc:"欲しい機能や追加してほしい場所、間違った情報を教えてください。内容は運営者だけが見ます。",cats:{feature:"機能の提案",place:"場所の追加",error:"情報の誤り",other:"その他"},ph:"自由にご記入ください",placePh:"関連する場所（任意）",send:"送信",sent:"送信しました。ありがとうございます！",empty:"内容を入力してください。",off:"ご意見を送るにはログインが必要です。",fail:"送信できませんでした。しばらくしてからもう一度お試しください。"},
+ ar:{title:"أرسل ملاحظاتك",desc:"أخبرنا بالميزة التي تحتاجها أو المكان الذي تريد إضافته أو أي معلومة خاطئة. لا يقرأ الرسائل إلا صاحب الموقع.",cats:{feature:"اقتراح ميزة",place:"إضافة مكان",error:"معلومة خاطئة",other:"أخرى"},ph:"اكتب ما تشاء",placePh:"المكان المعني (اختياري)",send:"إرسال",sent:"تم الإرسال. شكراً لك!",empty:"يرجى كتابة شيء أولاً.",off:"سجّل الدخول لإرسال ملاحظاتك.",fail:"تعذر الإرسال. يرجى المحاولة لاحقاً."},
+ fa:{title:"ارسال نظر",desc:"بگویید چه قابلیتی لازم دارید، چه مکانی اضافه شود یا چه اطلاعاتی اشتباه است. فقط صاحب سایت آن را می‌خواند.",cats:{feature:"پیشنهاد قابلیت",place:"افزودن مکان",error:"اطلاعات نادرست",other:"سایر"},ph:"هر چه می‌خواهید بنویسید",placePh:"مکان مربوط (اختیاری)",send:"ارسال",sent:"ارسال شد. سپاسگزاریم!",empty:"لطفاً ابتدا چیزی بنویسید.",off:"برای ارسال نظر وارد شوید.",fail:"ارسال نشد. لطفاً بعداً دوباره امتحان کنید."},
+ tr:{title:"Görüş gönder",desc:"İhtiyacınız olan özelliği, eklenmesini istediğiniz yeri veya yanlış bilgiyi bize bildirin. Yalnızca site sahibi okuyabilir.",cats:{feature:"Özellik önerisi",place:"Yer ekleme",error:"Yanlış bilgi",other:"Diğer"},ph:"İstediğinizi yazın",placePh:"İlgili yer (isteğe bağlı)",send:"Gönder",sent:"Gönderildi. Teşekkürler!",empty:"Lütfen önce bir şey yazın.",off:"Görüş göndermek için giriş yapın.",fail:"Gönderilemedi. Lütfen daha sonra tekrar deneyin."}
+};
+const FQ={
+ ko:[["운영 시간과 휴궁일은?","오전 9시에 문을 열고, 문 닫는 시간은 계절마다 달라요. 매주 화요일은 휴궁이에요. 정확한 시간은 매표소나 공식 홈페이지에서 확인하세요."],["무료로 들어갈 수 있나요?","한복을 입으면 무료로 들어갈 수 있어요. 매달 마지막 수요일('문화가 있는 날')도 무료예요. 자세한 조건은 매표소에서 확인하세요."],["수문장 교대식은 언제, 어디서 하나요?","교대의식은 10:00, 14:00에 광화문과 흥례문 사이 광장에서 약 20분 진행돼요. 광화문 파수의식은 11:00, 13:00에 광화문 앞에서 약 5분 진행돼요. 화요일에는 없고, 날씨에 따라 취소될 수 있어요."],["화장실은 어디 있나요?","궁 안에 화장실이 여러 곳 있고, 장애인 화장실도 있어요. 위의 '가장 가까운 화장실'을 누른 뒤 지도에서 현재 위치를 누르면 가장 가까운 곳을 알려 드려요. 수유실은 국립고궁박물관 1층에 있어요."],["경회루와 향원정 안에 들어갈 수 있나요?","아니요. 경회루와 향원정은 밖에서만 볼 수 있어요."],["출구는 어디인가요?","정문인 광화문, 북문인 신무문(문 닫는 시간까지), 서문인 영추문, 동쪽의 국립민속박물관 아래쪽 출구로 나갈 수 있어요."],["국립민속박물관에 가면 경복궁에 다시 들어올 수 있나요?","아니요. 경복궁에서 국립민속박물관으로 들어가면 경복궁에 다시 들어올 수 없어요. 민속박물관 건물 안에는 출구가 없고, 아래쪽 출구를 이용해요."],["길을 찾을 때 어떤 지도 앱을 쓰나요?","한국에서는 구글 지도의 도보 길찾기가 안 돼요. 네이버 지도나 카카오맵을 쓰세요. 북촌 같은 주변 장소는 '다음 코스'에서 볼 수 있어요."]],
+ en:[["What are the opening hours and closing days?","The palace opens at 9:00 a.m. Closing time changes by season. It is closed every Tuesday. Check the exact hours at the ticket office or on the official website."],["Can I get in for free?","Entry is free if you wear hanbok. It is also free on the last Wednesday of every month (Culture Day). Check the exact conditions at the ticket office."],["When and where is the guard ceremony?","The Royal Guard Changing Ceremony takes place at 10:00 and 14:00 on the square between Gwanghwamun and Heungnyemun, for about 20 minutes. The Gwanghwamun guard-on-duty ceremony takes place at 11:00 and 13:00 in front of Gwanghwamun, for about 5 minutes. There is none on Tuesdays, and it may be cancelled in bad weather."],["Where are the restrooms?","There are several restrooms inside the palace, including accessible ones. Tap “Nearest restroom” above, then tap where you are on the map. The nursing room is on the 1st floor of the National Palace Museum."],["Can I go inside Gyeonghoeru or Hyangwonjeong?","No. Gyeonghoeru and Hyangwonjeong can only be viewed from outside."],["Where are the exits?","You can leave through Gwanghwamun (main gate), Sinmumun (north gate, until closing time), Yeongchumun (west gate), or the east exit below the National Folk Museum."],["If I go into the National Folk Museum, can I come back into the palace?","No. Once you enter the National Folk Museum from the palace, you cannot re-enter the palace. There is no exit inside the museum building; use the exit below it."],["Which map app should I use?","Google Maps has no walking directions in Korea. Use Naver Map or Kakao Map. For nearby places such as Bukchon, see “Next stops”."]],
+ zh:[["开放时间和闭馆日是？","上午9点开门，闭馆时间随季节变化。每周二闭馆。准确时间请在售票处或官方网站确认。"],["可以免费入场吗？","穿韩服可免费入场。每月最后一个星期三（文化日）也免费。具体条件请在售票处确认。"],["守门将仪式在何时何地举行？","守门将交接仪式于10:00和14:00在光化门与兴礼门之间的广场举行，约20分钟。光化门把守仪式于11:00和13:00在光化门前举行，约5分钟。周二没有，天气不好时可能取消。"],["洗手间在哪里？","宫内有多处洗手间，也有无障碍洗手间。点击上方“最近的洗手间”，再在地图上点击您的位置即可。哺乳室在国立古宫博物馆1楼。"],["可以进入庆会楼和香远亭内部吗？","不可以。庆会楼和香远亭只能从外面观赏。"],["出口在哪里？","可以从正门光化门、北门神武门（开放至闭馆）、西门迎秋门，或东侧国立民俗博物馆下方的出口离开。"],["去了国立民俗博物馆还能再回景福宫吗？","不能。从景福宫进入国立民俗博物馆后不能再返回景福宫。博物馆建筑内没有出口，请使用下方的出口。"],["找路用什么地图应用？","谷歌地图在韩国无法提供步行导航，请使用Naver地图或Kakao地图。北村等周边地点请查看“下一站”。"]],
+ ja:[["開館時間と休館日は？","午前9時に開門し、閉門時間は季節によって変わります。毎週火曜日は休宮日です。正確な時間はチケット売り場か公式サイトでご確認ください。"],["無料で入れますか？","韓服を着ていれば無料で入場できます。毎月最終水曜日（文化の日）も無料です。詳しい条件はチケット売り場でご確認ください。"],["守門将交代式はいつ、どこで行われますか？","守門将交代儀式は10:00と14:00に光化門と興礼門の間の広場で約20分行われます。光化門把守儀式は11:00と13:00に光化門前で約5分行われます。火曜日はなく、天候により中止になることがあります。"],["トイレはどこですか？","宮内には複数のトイレがあり、多目的トイレもあります。上の「最寄りのトイレ」を押して、地図で現在地をタップしてください。授乳室は国立古宮博物館の1階にあります。"],["慶会楼や香遠亭の中に入れますか？","いいえ。慶会楼と香遠亭は外から見学するのみです。"],["出口はどこですか？","正門の光化門、北門の神武門（閉門時間まで）、西門の迎秋門、東側の国立民俗博物館の下にある出口から出られます。"],["国立民俗博物館に行ったら景福宮に戻れますか？","いいえ。景福宮から国立民俗博物館に入ると、景福宮には再入場できません。博物館の建物内に出口はないので、下にある出口をご利用ください。"],["道案内にはどの地図アプリを使えばいいですか？","韓国ではGoogleマップの徒歩ルート案内が使えません。NAVERマップかカカオマップを使いましょう。北村など周辺の場所は「次の行き先」をご覧ください。"]],
+ ar:[["ما مواعيد الفتح وأيام الإغلاق؟","يفتح القصر الساعة 9:00 صباحاً، ويتغير وقت الإغلاق حسب الموسم. القصر مغلق كل يوم ثلاثاء. تحقق من المواعيد الدقيقة في مكتب التذاكر أو على الموقع الرسمي."],["هل يمكن الدخول مجاناً؟","الدخول مجاني لمن يرتدي الهانبوك. والدخول مجاني أيضاً في آخر يوم أربعاء من كل شهر (يوم الثقافة). تحقق من الشروط الدقيقة في مكتب التذاكر."],["متى وأين تُقام مراسم الحرس؟","تُقام مراسم تبديل الحرس الملكي الساعة 10:00 و14:00 في الساحة بين بوابة غوانغهوامون وبوابة هونغنيمون لمدة 20 دقيقة تقريباً. وتُقام مراسم حراسة بوابة غوانغهوامون الساعة 11:00 و13:00 أمام البوابة لمدة 5 دقائق تقريباً. لا تُقام يوم الثلاثاء، وقد تُلغى في الطقس السيئ."],["أين دورات المياه؟","توجد عدة دورات مياه داخل القصر، منها دورات مياه لذوي الإعاقة. اضغط «أقرب دورة مياه» في الأعلى ثم اضغط على موقعك في الخريطة. غرفة الرضاعة في الطابق الأول من المتحف الوطني للقصور."],["هل يمكن الدخول إلى جناح غيونغهويرو أو هيانغوونجونغ؟","لا. يمكن مشاهدة غيونغهويرو وهيانغوونجونغ من الخارج فقط."],["أين المخارج؟","يمكنك الخروج من بوابة غوانغهوامون (البوابة الرئيسية)، أو سينمومون (البوابة الشمالية، حتى وقت الإغلاق)، أو يونغتشومون (البوابة الغربية)، أو المخرج الشرقي أسفل المتحف الوطني للتراث الشعبي."],["إذا دخلت المتحف الوطني للتراث الشعبي، هل يمكنني العودة إلى القصر؟","لا. بعد دخول المتحف من القصر لا يمكنك العودة إلى القصر. لا يوجد مخرج داخل مبنى المتحف، استخدم المخرج الواقع أسفله."],["أي تطبيق خرائط أستخدم؟","لا توفر خرائط Google اتجاهات المشي في كوريا. استخدم خرائط نافير أو كاكاو. للأماكن القريبة مثل بوكتشون، راجع «الوجهات التالية»."]],
+ fa:[["ساعات بازدید و روزهای تعطیل چیست؟","کاخ ساعت 9:00 صبح باز می‌شود و ساعت بسته شدن بسته به فصل تغییر می‌کند. هر سه‌شنبه تعطیل است. ساعت دقیق را در گیشه یا وب‌سایت رسمی بررسی کنید."],["آیا ورود رایگان ممکن است؟","با پوشیدن هانبوک ورود رایگان است. آخرین چهارشنبه هر ماه (روز فرهنگ) نیز رایگان است. شرایط دقیق را در گیشه بپرسید."],["مراسم نگهبانان کی و کجا برگزار می‌شود؟","مراسم تعویض نگهبانان سلطنتی ساعت 10:00 و 14:00 در میدان بین دروازه گوانگهوامون و هونگنیمون، حدود 20 دقیقه برگزار می‌شود. مراسم نگهبانی دروازه گوانگهوامون ساعت 11:00 و 13:00 جلوی دروازه، حدود 5 دقیقه برگزار می‌شود. سه‌شنبه‌ها برگزار نمی‌شود و در هوای بد ممکن است لغو شود."],["سرویس بهداشتی کجاست؟","چند سرویس بهداشتی در کاخ هست، از جمله سرویس مخصوص افراد دارای معلولیت. دکمه «نزدیک‌ترین سرویس بهداشتی» را در بالا بزنید و جای خود را روی نقشه لمس کنید. اتاق شیردهی در طبقه اول موزه ملی کاخ‌ها است."],["آیا می‌توان وارد گیونگهوئه‌رو یا هیانگوونجونگ شد؟","خیر. گیونگهوئه‌رو و هیانگوونجونگ را فقط از بیرون می‌توان دید."],["خروجی‌ها کجا هستند؟","می‌توانید از دروازه گوانگهوامون (در اصلی)، سینمومون (در شمالی، تا ساعت بسته شدن)، یونگچومون (در غربی) یا خروجی شرقی پایین موزه ملی فرهنگ عامه خارج شوید."],["اگر به موزه ملی فرهنگ عامه بروم، می‌توانم به کاخ برگردم؟","خیر. پس از ورود از کاخ به موزه ملی فرهنگ عامه، دیگر نمی‌توانید وارد کاخ شوید. داخل ساختمان موزه خروجی نیست؛ از خروجی پایین آن استفاده کنید."],["برای مسیریابی از کدام نقشه استفاده کنم؟","نقشه گوگل در کره مسیریابی پیاده ندارد. از نقشه ناور یا کاکائو استفاده کنید. برای مکان‌های اطراف مانند بوکچون، بخش «مقصدهای بعدی» را ببینید."]],
+ tr:[["Ziyaret saatleri ve kapalı günler nelerdir?","Saray sabah 9:00'da açılır, kapanış saati mevsime göre değişir. Her salı kapalıdır. Kesin saatleri gişeden veya resmi web sitesinden kontrol edin."],["Ücretsiz girebilir miyim?","Hanbok giyenler ücretsiz girer. Her ayın son çarşamba günü (Kültür Günü) de giriş ücretsizdir. Kesin koşulları gişeden öğrenin."],["Muhafız töreni ne zaman ve nerede?","Kraliyet Muhafız Değişim Töreni 10:00 ve 14:00'te Gwanghwamun ile Heungnyemun arasındaki meydanda yaklaşık 20 dakika sürer. Gwanghwamun Nöbet Töreni 11:00 ve 13:00'te Gwanghwamun önünde yaklaşık 5 dakika sürer. Salı günleri yapılmaz ve kötü havada iptal edilebilir."],["Tuvaletler nerede?","Saray içinde engelli tuvaletleri de dahil birkaç tuvalet var. Yukarıdaki “En yakın tuvalet” düğmesine basın, ardından haritada bulunduğunuz yere dokunun. Emzirme odası Ulusal Saray Müzesi'nin 1. katındadır."],["Gyeonghoeru veya Hyangwonjeong'un içine girebilir miyim?","Hayır. Gyeonghoeru ve Hyangwonjeong yalnızca dışarıdan görülebilir."],["Çıkışlar nerede?","Gwanghwamun (ana kapı), Sinmumun (kuzey kapısı, kapanış saatine kadar), Yeongchumun (batı kapısı) veya Ulusal Halk Müzesi'nin altındaki doğu çıkışından çıkabilirsiniz."],["Ulusal Halk Müzesi'ne gidersem saraya geri dönebilir miyim?","Hayır. Saraydan Ulusal Halk Müzesi'ne girdikten sonra saraya tekrar giremezsiniz. Müze binasının içinde çıkış yoktur; altındaki çıkışı kullanın."],["Hangi harita uygulamasını kullanmalıyım?","Google Haritalar Kore'de yürüyüş yol tarifi vermez. Naver Harita veya Kakao Harita kullanın. Bukchon gibi yakın yerler için “Sonraki duraklar” bölümüne bakın."]]
+};
+const FX={
+ ko:{faqTitle:"자주 묻는 질문",askBtn:"원하는 답이 없나요? 질문하기",placeBtn:"다른 장소가 궁금한가요? 알려 주기",title:"질문·요청 보내기",desc:"궁금한 점, 알고 싶은 장소, 필요한 기능, 틀린 정보를 보내 주세요. 보낸 내용은 운영자만 보고, 자주 받는 질문은 위의 '자주 묻는 질문'에 답을 추가해요.",catQ:"궁금한 점",catP:"궁금한 장소",phQ:"궁금한 점을 적어 주세요",phP:"어떤 장소가 궁금한가요? 무엇이 궁금한지도 적어 주세요"},
+ en:{faqTitle:"Frequently asked questions",askBtn:"Can't find your answer? Ask a question",placeBtn:"Curious about another place? Tell us",title:"Ask or send a request",desc:"Send us a question, a place you want to know about, a feature you need, or wrong information. Only the site owner reads it, and common questions are answered in the FAQ above.",catQ:"Question",catP:"Place to add",phQ:"Write your question",phP:"Which place are you curious about? Tell us what you want to know"},
+ zh:{faqTitle:"常见问题",askBtn:"没有找到答案？提问",placeBtn:"想了解其他地方？告诉我们",title:"提问与建议",desc:"欢迎提交问题、想了解的地点、需要的功能或错误信息。内容仅运营者可见，常见问题会在上方“常见问题”中解答。",catQ:"问题",catP:"想了解的地点",phQ:"请写下您的问题",phP:"您想了解哪个地方？也请写下想知道什么"},
+ ja:{faqTitle:"よくある質問",askBtn:"答えが見つかりませんか？質問する",placeBtn:"ほかの場所が気になりますか？教えてください",title:"質問・リクエストを送る",desc:"質問、知りたい場所、欲しい機能、間違った情報をお送りください。内容は運営者だけが見て、よくある質問は上の「よくある質問」に回答を追加します。",catQ:"質問",catP:"知りたい場所",phQ:"質問をご記入ください",phP:"どの場所が気になりますか？知りたいことも書いてください"},
+ ar:{faqTitle:"الأسئلة الشائعة",askBtn:"لم تجد إجابتك؟ اطرح سؤالاً",placeBtn:"هل تريد معرفة مكان آخر؟ أخبرنا",title:"أرسل سؤالاً أو طلباً",desc:"أرسل لنا سؤالك أو مكاناً تريد معرفته أو ميزة تحتاجها أو معلومة خاطئة. لا يقرأ الرسائل إلا صاحب الموقع، وتُضاف إجابات الأسئلة المتكررة إلى قسم «الأسئلة الشائعة» أعلاه.",catQ:"سؤال",catP:"مكان أريد معرفته",phQ:"اكتب سؤالك",phP:"أي مكان تريد معرفته؟ اكتب أيضاً ما الذي تود معرفته"},
+ fa:{faqTitle:"پرسش‌های پرتکرار",askBtn:"پاسخ خود را پیدا نکردید؟ بپرسید",placeBtn:"درباره مکان دیگری کنجکاوید؟ به ما بگویید",title:"ارسال پرسش یا درخواست",desc:"پرسش، مکانی که می‌خواهید بدانید، قابلیت مورد نیاز یا اطلاعات نادرست را بفرستید. فقط صاحب سایت آن را می‌خواند و پاسخ پرسش‌های پرتکرار به بخش «پرسش‌های پرتکرار» در بالا اضافه می‌شود.",catQ:"پرسش",catP:"مکان مورد نظر",phQ:"پرسش خود را بنویسید",phP:"درباره کدام مکان کنجکاوید؟ بنویسید چه چیزی می‌خواهید بدانید"},
+ tr:{faqTitle:"Sık sorulan sorular",askBtn:"Cevabınızı bulamadınız mı? Soru sorun",placeBtn:"Başka bir yeri mi merak ediyorsunuz? Bize yazın",title:"Soru veya istek gönder",desc:"Sorunuzu, merak ettiğiniz yeri, ihtiyacınız olan özelliği veya yanlış bilgiyi gönderin. Yalnızca site sahibi okur; sık sorulan soruların cevapları yukarıdaki “Sık sorulan sorular” bölümüne eklenir.",catQ:"Soru",catP:"Merak edilen yer",phQ:"Sorunuzu yazın",phP:"Hangi yeri merak ediyorsunuz? Ne öğrenmek istediğinizi de yazın"}
+};
+let faqLang=null;
+function renderFaq(){
+  if(faqLang===lang)return; faqLang=lang; const x=FX[lang];
+  $("faq").innerHTML=`<h2>${esc(x.faqTitle)}</h2><div class="faqlist">${FQ[lang].map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>${FEEDBACK_URL?`<div class="row"><a class="btn primary" href="${FEEDBACK_URL}">${esc(x.askBtn)}</a><a class="btn" href="${FEEDBACK_URL}">${esc(x.placeBtn)}</a></div>`:""}`;
+}
+const seoulHM=ts=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ts||Date.now()));
+const seoulMDHM=ts=>new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ts||Date.now()));
+const todayLive=()=>today&&today.date===dayKey()?today:null;
+function renderToday(){
+  const box=$("today"),td=todayLive(),t=TD[lang];
+  const note=td?(lang==="ko"?td.noteKo:(td.noteEn||"")):"";
+  if(!td||(!td.ceremony&&!td.crowd&&!note)){box.hidden=true;return}
+  box.hidden=false;
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><h2>${esc(t.title)}</h2><span class="status">${esc(t.upd(seoulHM(td.updatedAt)))}</span></div>`+
+    `<div class="row">${td.ceremony&&t.cs[td.ceremony]?`<span class="pill ${td.ceremony==="normal"?"ok":""}">${esc(t.cer)}: ${esc(t.cs[td.ceremony])}</span>`:""}${td.crowd&&t.cr[td.crowd]?`<span class="pill soft">${esc(t.crowd)}: ${esc(t.cr[td.crowd])}</span>`:""}</div>`+
+    (note?`<div class="meta">${esc(note)}</div>`:"");
+}
+function renderFb(){
+  const f=FB[lang],x=FX[lang],sel=$("fbCat"),v=sel.value||"question";
+  $("fbTitle").textContent=x.title;$("fbDesc").textContent=x.desc;
+  const cats={question:x.catQ,place:x.catP,feature:f.cats.feature,error:f.cats.error,other:f.cats.other};
+  sel.innerHTML=Object.entries(cats).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");sel.value=cats[v]?v:"question";
+  $("fbPlace").placeholder=f.placePh;$("fbPlace").hidden=sel.value==="question";
+  $("fbText").placeholder=sel.value==="place"?x.phP:sel.value==="question"?x.phQ:f.ph;$("fbSend").textContent=f.send;
+}
+function renderFbAdmin(){
+  const box=$("fbList");if(!box)return;
+  const all=[];for(const d of fbDocs)for(const it of (d.items||[]))all.push(it);
+  all.sort((a,b)=>(b.at||0)-(a.at||0));
+  box.innerHTML=all.length?all.slice(0,100).map(it=>`<div class="wcitem"><div class="nm">${esc(({question:"궁금한 점",place:"궁금한 장소"})[it.cat]||FB.ko.cats[it.cat]||it.cat||"")} <span class="hl-sub">${esc(it.lang||"")} · ${esc(seoulMDHM(it.at))}</span></div><div></div>${it.place?`<div class="meta" style="grid-column:1/-1">장소: ${esc(it.place)}</div>`:""}<div style="grid-column:1/-1;white-space:pre-wrap">${esc(it.text||"")}</div></div>`).join(""):`<p class="fine">아직 받은 의견이 없어요.</p>`;
+}
+function fillTodayAdmin(){
+  const ids=["tdCer","tdCrowd","tdNoteKo","tdNoteEn"];
+  if(ids.some(i=>document.activeElement===$(i)))return;
+  const td=todayLive()||{};
+  $("tdCer").value=td.ceremony||"";$("tdCrowd").value=td.crowd||"";$("tdNoteKo").value=td.noteKo||"";$("tdNoteEn").value=td.noteEn||"";
+}
+const PF={"ko": {"sub": "경복궁에서 자주 받는 질문들을 모아 둔 개인 메모예요", "foot": "개인이 직접 걸어 보며 정리한 비공식 메모예요. 궁능유적본부·국가유산청과는 관련이 없어요. 지도는 약도라 위치가 조금 다를 수 있고, 거리는 직선거리예요. 정확한 운영 정보는 공식 홈페이지에서 확인해 주세요. 마지막 업데이트: 2026년 12월", "gps": "내 위치 찾기", "finding": "위치를 찾는 중…", "outside": "경복궁 밖에 계신 것 같아요. 지도에서 직접 위치를 눌러 주세요.", "denied": "위치 권한이 꺼져 있어요. 지도에서 직접 위치를 눌러 주세요.", "ok": "현재 위치를 찾았어요."}, "en": {"sub": "My personal notes on the questions people ask most at Gyeongbokgung", "foot": "Unofficial notes I put together by walking the palace myself. Not affiliated with the Royal Palaces and Tombs Center or the Korea Heritage Service. The map is a sketch, so positions may be slightly off, and distances are straight-line. Please check the official website for exact operating information. Last updated: December 2026", "gps": "Find my location", "finding": "Finding your location…", "outside": "You seem to be outside the palace. Tap your location on the map instead.", "denied": "Location access is off. Tap your location on the map instead.", "ok": "Found your location."}, "zh": {"sub": "这是我整理的景福宫常被问到的问题的个人笔记", "foot": "这是我亲自走访后整理的非官方笔记，与宫陵遗迹本部及国家遗产厅无关。地图为示意图，位置可能略有偏差，距离为直线距离。准确的运营信息请查看官方网站。最后更新：2026年12月", "gps": "查找我的位置", "finding": "正在查找位置…", "outside": "您似乎不在景福宫内。请直接在地图上点击您的位置。", "denied": "位置权限已关闭。请直接在地图上点击您的位置。", "ok": "已找到您的位置。"}, "ja": {"sub": "景福宮でよく聞かれる質問をまとめた個人的なメモです", "foot": "実際に歩いて確認した内容をまとめた非公式のメモです。宮陵遺跡本部・国家遺産庁とは関係ありません。地図は略図のため位置が多少ずれることがあり、距離は直線距離です。正確な運営情報は公式サイトでご確認ください。最終更新：2026年12月", "gps": "現在地を探す", "finding": "現在地を探しています…", "outside": "景福宮の外にいるようです。地図で現在地をタップしてください。", "denied": "位置情報がオフになっています。地図で現在地をタップしてください。", "ok": "現在地が見つかりました。"}, "ar": {"sub": "ملاحظاتي الشخصية عن الأسئلة الأكثر شيوعاً في غيونغبوكغونغ", "foot": "ملاحظات غير رسمية جمعتها بنفسي أثناء التجول في القصر، ولا علاقة لها بالجهات الرسمية المسؤولة عن القصور والتراث في كوريا. الخريطة مبسطة وقد تختلف المواقع قليلاً، والمسافات بخط مستقيم. يرجى التحقق من الموقع الرسمي لمعلومات التشغيل الدقيقة. آخر تحديث: ديسمبر 2026", "gps": "حدد موقعي", "finding": "جارٍ تحديد موقعك…", "outside": "يبدو أنك خارج القصر. اضغط على موقعك في الخريطة بدلاً من ذلك.", "denied": "الوصول إلى الموقع متوقف. اضغط على موقعك في الخريطة بدلاً من ذلك.", "ok": "تم تحديد موقعك."}, "fa": {"sub": "یادداشت‌های شخصی من درباره پرسش‌های پرتکرار در گیونگبوک‌گونگ", "foot": "یادداشت‌هایی غیررسمی که خودم با گشتن در کاخ جمع کرده‌ام و ارتباطی با نهادهای رسمی کاخ‌ها و میراث کره ندارد. نقشه ساده‌شده است و مکان‌ها ممکن است کمی جابه‌جا باشند و فاصله‌ها در خط مستقیم است. برای اطلاعات دقیق، وب‌سایت رسمی را ببینید. آخرین به‌روزرسانی: دسامبر 2026", "gps": "پیدا کردن موقعیت من", "finding": "در حال پیدا کردن موقعیت…", "outside": "به نظر می‌رسد بیرون از کاخ هستید. جای خود را روی نقشه لمس کنید.", "denied": "دسترسی به موقعیت خاموش است. جای خود را روی نقشه لمس کنید.", "ok": "موقعیت شما پیدا شد."}, "tr": {"sub": "Gyeongbokgung'da en çok sorulan sorular hakkında kişisel notlarım", "foot": "Sarayı bizzat gezerek derlediğim gayriresmî notlar. Kore saray ve miras kurumlarıyla bir bağlantısı yoktur. Harita bir krokidir, konumlar biraz farklı olabilir ve mesafeler kuş uçuşudur. Kesin bilgiler için resmi web sitesine bakın. Son güncelleme: Aralık 2026", "gps": "Konumumu bul", "finding": "Konumunuz bulunuyor…", "outside": "Sarayın dışında görünüyorsunuz. Bunun yerine haritada konumunuza dokunun.", "denied": "Konum erişimi kapalı. Bunun yerine haritada konumunuza dokunun.", "ok": "Konumunuz bulundu."}};
+// Paste your Google Form link here to show the question buttons and form link. Leave empty to hide them.
+const FEEDBACK_URL=(window.KFN&&window.KFN.SUGGEST)||"";
+const BK={"ko": "한국 여행 현장 메모", "en": "Korea Field Notes", "zh": "韩国旅行现场笔记", "ja": "韓国旅行・現地メモ", "ar": "ملاحظات ميدانية عن كوريا", "fa": "یادداشت‌های میدانی کره", "tr": "Kore Saha Notları"};
+var lastWc=null;
+const PH={"gwanghwamun": [{"f": "gwanghwamun.jpg", "w": 1400, "h": 1050, "c": {"ko": "궁 안쪽에서 본 광화문", "en": "Gwanghwamun Gate, seen from inside the palace", "zh": "从宫内看光化门", "ja": "宮の内側から見た光化門", "ar": "بوابة غوانغهوامون من داخل القصر", "fa": "دروازه گوانگ‌هوامون از داخل کاخ", "tr": "Saray içinden Gwanghwamun Kapısı"}}, {"f": "gwanghwamun-guards.jpg", "w": 1400, "h": 1050, "c": {"ko": "광화문 앞에 서 있는 수문장들 (교대식이 없는 평소 모습)", "en": "Gate guards standing in front of Gwanghwamun (a normal moment, not the ceremony)", "zh": "站在光化门前的守门将（平时的样子，不是交接仪式）", "ja": "光化門の前に立つ守門将たち（交代式ではない普段の様子）", "ar": "حراس البوابة أمام غوانغهوامون (في وقت عادي، وليس أثناء المراسم)", "fa": "نگهبانان جلوی دروازه گوانگ‌هوامون (حالت عادی، نه هنگام مراسم)", "tr": "Gwanghwamun önünde duran kapı muhafızları (tören dışında, olağan bir an)"}}], "geunjeongjeon": [{"f": "geunjeongjeon-courtyard.jpg", "w": 1400, "h": 1050, "c": {"ko": "비 그친 뒤의 근정전과 돌이 깔린 앞마당", "en": "Geunjeongjeon and its stone-paved courtyard after rain", "zh": "雨后的勤政殿与石板铺成的前庭", "ja": "雨上がりの勤政殿と石敷きの前庭", "ar": "قاعة غونجونغجون وساحتها المرصوفة بالحجارة بعد المطر", "fa": "تالار گئونجونگ‌جون و حیاط سنگ‌فرش آن پس از باران", "tr": "Yağmurdan sonra Geunjeongjeon ve taş döşeli avlusu"}}, {"f": "geunjeongjeon.jpg", "w": 1400, "h": 1050, "c": {"ko": "관람객이 많은 낮의 근정전 앞", "en": "Geunjeongjeon on a busy afternoon", "zh": "游客众多的白天的勤政殿前", "ja": "観光客で賑わう昼の勤政殿前", "ar": "أمام قاعة غونجونغجون في وقت الظهيرة المزدحم", "fa": "جلوی تالار گئونجونگ‌جون در یک بعدازظهر شلوغ", "tr": "Kalabalık bir öğleden sonra Geunjeongjeon önü"}}, {"f": "geunjeongjeon-inside-1.jpg", "w": 1400, "h": 1050, "c": {"ko": "근정전 안: 왕이 앉던 자리(어좌)와 뒤의 일월오봉도", "en": "Inside Geunjeongjeon: the royal throne and the Sun, Moon and Five Peaks screen", "zh": "勤政殿内部：御座与后面的日月五峰图", "ja": "勤政殿の内部：玉座と後ろの日月五峰図", "ar": "داخل قاعة غونجونغجون: العرش الملكي ولوحة الشمس والقمر والقمم الخمس خلفه", "fa": "داخل تالار گئونجونگ‌جون: تخت پادشاه و پرده خورشید، ماه و پنج قله پشت آن", "tr": "Geunjeongjeon'un içi: kraliyet tahtı ve arkasındaki Güneş, Ay ve Beş Tepe paravanı"}}, {"f": "geunjeongjeon-inside-2.jpg", "w": 1400, "h": 1050, "c": {"ko": "옆에서 본 근정전 안과 천장의 용 장식", "en": "Inside Geunjeongjeon from the side, with the dragon carving on the ceiling", "zh": "从侧面看勤政殿内部和天花板上的龙饰", "ja": "横から見た勤政殿の内部と天井の龍の装飾", "ar": "داخل قاعة غونجونغجون من الجانب، مع زخرفة التنين في السقف", "fa": "نمای کناری داخل تالار گئونجونگ‌جون و تزئین اژدها در سقف", "tr": "Yandan Geunjeongjeon'un içi ve tavandaki ejderha süslemesi"}}], "gyeonghoeru": [{"f": "gyeonghoeru-2-front.jpg", "w": 1400, "h": 1050, "c": {"ko": "정면에서 본 경회루와 연못에 비친 모습", "en": "Gyeonghoeru from the front, reflected in the pond", "zh": "从正面看庆会楼及其池中倒影", "ja": "正面から見た慶会楼と池に映る姿", "ar": "جناح غيونغهويرو من الأمام وانعكاسه في البركة", "fa": "کوشک گیونگهوئه‌رو از روبه‌رو و بازتابش در برکه", "tr": "Önden Gyeonghoeru ve göldeki yansıması"}}, {"f": "gyeonghoeru-3-side.jpg", "w": 1400, "h": 1050, "c": {"ko": "연못가에서 비스듬히 본 경회루와 뒤쪽 산", "en": "Gyeonghoeru from the pond's edge, with the mountains behind", "zh": "从池边斜看庆会楼和后面的山", "ja": "池のほとりから斜めに見た慶会楼と背後の山", "ar": "غيونغهويرو من حافة البركة، والجبال خلفه", "fa": "گیونگهوئه‌رو از لبه برکه، با کوه‌های پشت آن", "tr": "Gölün kenarından Gyeonghoeru ve arkadaki dağlar"}}, {"f": "gyeonghoeru-1-branches.jpg", "w": 1400, "h": 1050, "c": {"ko": "나뭇가지 사이로 보이는 경회루", "en": "Gyeonghoeru through the bare branches", "zh": "透过树枝看到的庆会楼", "ja": "木の枝越しに見える慶会楼", "ar": "غيونغهويرو من بين أغصان الأشجار", "fa": "گیونگهوئه‌رو از میان شاخه‌های درختان", "tr": "Ağaç dalları arasından Gyeonghoeru"}}, {"f": "gyeonghoeru-4-gate.jpg", "w": 1050, "h": 1400, "c": {"ko": "경회루로 건너가는 돌다리. 입구가 막혀 있어 밖에서만 볼 수 있어요", "en": "The stone bridge to Gyeonghoeru. The entrance is closed, so you can only look from outside", "zh": "通往庆会楼的石桥。入口封闭，只能在外面看", "ja": "慶会楼へ渡る石橋。入口は閉じられていて外から見るだけです", "ar": "الجسر الحجري المؤدي إلى غيونغهويرو. المدخل مغلق، فلا يمكن المشاهدة إلا من الخارج", "fa": "پل سنگی به سوی گیونگهوئه‌رو. ورودی بسته است و فقط از بیرون می‌شود دید", "tr": "Gyeonghoeru'ya giden taş köprü. Giriş kapalı, yalnızca dışarıdan bakılabiliyor"}}], "hyangwonjeong": [{"f": "hyangwonjeong-2-front.jpg", "w": 1400, "h": 1050, "c": {"ko": "연못 가운데 섬 위의 향원정과 북쪽으로 건너가는 나무다리(취향교)", "en": "Hyangwonjeong on its island, with the wooden bridge (Chwihyanggyo) to the north", "zh": "池中小岛上的香远亭和通往北边的木桥（醉香桥）", "ja": "池の中の島に建つ香遠亭と北へ渡る木の橋（酔香橋）", "ar": "جناح هيانغوونجونغ على جزيرته، والجسر الخشبي (تشويهيانغغيو) نحو الشمال", "fa": "کوشک هیانگوونجونگ روی جزیره، با پل چوبی (چوی‌هیانگ‌گیو) به سمت شمال", "tr": "Adasındaki Hyangwonjeong ve kuzeye uzanan ahşap köprü (Chwihyanggyo)"}}, {"f": "hyangwonjeong-1-branches.jpg", "w": 1400, "h": 1050, "c": {"ko": "나뭇가지 아래로 보이는 향원정과 연못", "en": "Hyangwonjeong and the pond under the branches", "zh": "树枝下看到的香远亭和池塘", "ja": "木の枝の下に見える香遠亭と池", "ar": "هيانغوونجونغ والبركة من تحت أغصان الأشجار", "fa": "هیانگوونجونگ و برکه از زیر شاخه‌ها", "tr": "Dalların altından Hyangwonjeong ve gölet"}}, {"f": "hyangwonjeong-3-gate.jpg", "w": 1050, "h": 1400, "c": {"ko": "향원정 다리 앞 문. 잠겨 있어 섬 안으로는 들어갈 수 없어요", "en": "The gate before the bridge to Hyangwonjeong. It is locked, so you cannot go onto the island", "zh": "香远亭桥前的门。门是锁着的，不能进入岛内", "ja": "香遠亭の橋の前の門。鍵がかかっていて島には入れません", "ar": "البوابة أمام جسر هيانغوونجونغ. إنها مقفلة، فلا يمكن دخول الجزيرة", "fa": "دروازه جلوی پل هیانگوونجونگ. قفل است و نمی‌شود وارد جزیره شد", "tr": "Hyangwonjeong köprüsünün önündeki kapı. Kilitli olduğu için adaya geçilemiyor"}}], "folkmuseum": [{"f": "folkmuseum-front.jpg", "w": 1050, "h": 1400, "c": {"ko": "국립민속박물관 정면", "en": "The front of the National Folk Museum of Korea", "zh": "国立民俗博物馆正面", "ja": "国立民俗博物館の正面", "ar": "واجهة المتحف الوطني للتراث الشعبي الكوري", "fa": "نمای روبه‌روی موزه ملی فرهنگ عامه کره", "tr": "Kore Ulusal Halk Müzesi'nin önü"}}], "wc3": [{"f": "wc3-mansimun.jpg", "w": 1400, "h": 1050, "c": {"ko": "만시문 바로 옆 화장실 (흥복전 남쪽)", "en": "The restroom right next to Mansimun Gate (south of Heungbokjeon)", "zh": "万始门旁边的洗手间（兴福殿南侧）", "ja": "萬始門のすぐ横のトイレ（興福殿の南）", "ar": "دورة المياه بجوار بوابة مانسيمون مباشرة (جنوب هونغبوكجون)", "fa": "سرویس بهداشتی درست کنار دروازه مان‌سی‌مون (جنوب هونگ‌بوک‌جون)", "tr": "Mansimun Kapısı'nın hemen yanındaki tuvalet (Heungbokjeon'un güneyi)"}}], "wc4": [{"f": "wc4-path.jpg", "w": 1050, "h": 1400, "c": {"ko": "향원정 동쪽 화장실로 가는 길. 화장실 표지판을 따라가요", "en": "The path to the restroom east of Hyangwonjeong. Follow the restroom sign", "zh": "通往香远亭东侧洗手间的路，跟着洗手间指示牌走", "ja": "香遠亭の東側のトイレへ行く道。トイレの案内板に沿って進みます", "ar": "الطريق إلى دورة المياه شرق هيانغوونجونغ. اتبع لافتة دورة المياه", "fa": "مسیر سرویس بهداشتی شرق هیانگوونجونگ. تابلوی سرویس را دنبال کنید", "tr": "Hyangwonjeong'un doğusundaki tuvalete giden yol. Tuvalet tabelasını izleyin"}}], "wc5": [{"f": "wc5-office.jpg", "w": 1400, "h": 1050, "c": {"ko": "경복궁관리소 옆 화장실 (건춘문 북쪽)", "en": "The restroom next to the palace management office (north of Geonchunmun)", "zh": "景福宫管理所旁边的洗手间（建春门北侧）", "ja": "景福宮管理所の横のトイレ（建春門の北）", "ar": "دورة المياه بجوار مكتب إدارة القصر (شمال غونتشونمون)", "fa": "سرویس بهداشتی کنار دفتر مدیریت کاخ (شمال گونچون‌مون)", "tr": "Saray yönetim ofisinin yanındaki tuvalet (Geonchunmun'un kuzeyi)"}}], "wc6": [{"f": "wc6-culture.jpg", "w": 1400, "h": 1050, "c": {"ko": "전통문화배움터 옆 화장실 (국립민속박물관 건물 밖)", "en": "The restroom next to the Traditional Culture Center (outside the National Folk Museum building)", "zh": "传统文化学习馆旁边的洗手间（国立民俗博物馆建筑外）", "ja": "伝統文化学び舎の横のトイレ（国立民俗博物館の建物の外）", "ar": "دورة المياه بجوار مركز الثقافة التقليدية (خارج مبنى المتحف الوطني للتراث الشعبي)", "fa": "سرویس بهداشتی کنار مرکز فرهنگ سنتی (بیرون ساختمان موزه ملی فرهنگ عامه)", "tr": "Geleneksel Kültür Merkezi'nin yanındaki tuvalet (Ulusal Halk Müzesi binasının dışında)"}}], "palacemuseum": [{"f": "palacemuseum-hours.jpg", "w": 1050, "h": 1400, "c": {"ko": "국립고궁박물관 입구의 관람 안내판", "en": "Visiting hours sign at the National Palace Museum entrance", "zh": "国立古宫博物馆入口的参观指南", "ja": "国立古宮博物館入口の観覧案内板", "ar": "لافتة مواعيد الزيارة عند مدخل المتحف الوطني للقصر", "fa": "تابلوی ساعات بازدید در ورودی موزه ملی کاخ", "tr": "Ulusal Saray Müzesi girişindeki ziyaret saatleri tabelası"}}], "bukchon": [{"f": "bukchon-1-wall.jpg", "w": 1050, "h": 1400, "c": {"ko": "① 경복궁 동쪽 돌담길을 따라 걸어요", "en": "① Walk along the palace's east stone wall", "zh": "① 沿着景福宫东侧石墙走", "ja": "① 景福宮の東側の石垣沿いに歩きます", "ar": "① امشِ بمحاذاة السور الحجري الشرقي للقصر", "fa": "① کنار دیوار سنگی شرقی کاخ راه بروید", "tr": "① Sarayın doğu taş duvarı boyunca yürüyün"}}, {"f": "bukchon-2-cross.jpg", "w": 1400, "h": 1050, "c": {"ko": "② 횡단보도로 큰길을 건너요", "en": "② Cross the main road at the crosswalk", "zh": "② 走人行横道过大马路", "ja": "② 横断歩道で大通りを渡ります", "ar": "② اعبر الشارع الرئيسي من ممر المشاة", "fa": "② از خط عابر پیاده از خیابان اصلی رد شوید", "tr": "② Ana caddeyi yaya geçidinden geçin"}}, {"f": "bukchon-3-alley.jpg", "w": 1050, "h": 1400, "c": {"ko": "③ 동쪽 골목으로 올라가요", "en": "③ Head up the alleys to the east", "zh": "③ 往东边的小巷走上去", "ja": "③ 東側の路地を上っていきます", "ar": "③ اصعد عبر الأزقة شرقاً", "fa": "③ از کوچه‌های سمت شرق بالا بروید", "tr": "③ Doğudaki ara sokaklardan yukarı çıkın"}}, {"f": "bukchon-4-redzone.jpg", "w": 1050, "h": 1400, "c": {"ko": "레드존 안내판: 17:00~다음 날 10:00 관광객 방문 제한, 과태료 10만 원", "en": "Red Zone sign: no tourist visits 17:00–10:00, fine KRW 100,000", "zh": "红色区域告示：17:00至次日10:00限制游客进入，罚款10万韩元", "ja": "レッドゾーン案内板：17:00〜翌10:00は観光客の訪問制限、過料10万ウォン", "ar": "لافتة المنطقة الحمراء: يُمنع دخول السياح من 17:00 حتى 10:00، والغرامة 100,000 وون", "fa": "تابلوی منطقه قرمز: ورود گردشگران از ۱۷:۰۰ تا ۱۰:۰۰ ممنوع، جریمه ۱۰۰٬۰۰۰ وون", "tr": "Kırmızı Bölge tabelası: 17:00–10:00 arası turist ziyareti yasak, ceza 100.000 KRW"}}, {"f": "bukchon-5-hanok.jpg", "w": 1050, "h": 1400, "c": {"ko": "북촌 한옥 골목", "en": "A hanok alley in Bukchon", "zh": "北村韩屋小巷", "ja": "北村の韓屋の路地", "ar": "زقاق بيوت الهانوك في بوكتشون", "fa": "کوچه‌ای با خانه‌های هانوک در بوکچون", "tr": "Bukchon'da bir hanok sokağı"}}, {"f": "bukchon-6-hanok.jpg", "w": 1050, "h": 1400, "c": {"ko": "주민이 사는 골목이에요. 조용히 다녀 주세요", "en": "People live here. Please keep your voice down", "zh": "这里有居民居住，请保持安静", "ja": "住民が暮らす路地です。お静かに", "ar": "يسكن الناس هنا، يُرجى خفض الصوت", "fa": "اینجا مردم زندگی می‌کنند؛ لطفاً آرام باشید", "tr": "Burada insanlar yaşıyor, lütfen sessiz olun"}}]};
+const PHN={"ko": "직접 찍은 사진이에요. 사진을 누르면 크게 볼 수 있어요.", "en": "Photos taken on site. Tap a photo to see it larger.", "zh": "现场亲自拍摄的照片，点击可查看大图。", "ja": "現地で撮影した写真です。タップすると大きく表示されます。", "ar": "صور التُقطت في الموقع. اضغط على الصورة لتكبيرها.", "fa": "عکس‌ها در محل گرفته شده‌اند. برای دیدن بزرگ‌تر روی عکس بزنید.", "tr": "Fotoğraflar yerinde çekildi. Büyük görmek için fotoğrafa dokunun."};
+function phHtml(id){const l=PH[id];if(!l)return "";const c=p=>p.c[lang]||p.c.en,n=l.length;const figs=l.map((p,i)=>`<figure><a href="../../assets/gyeongbokgung/${p.f}" target="_blank" rel="noopener"><img src="../../assets/gyeongbokgung/${p.f}" alt="${esc(c(p))}" loading="lazy" width="${p.w}" height="${p.h}"></a><figcaption>${n>1?`<b>${i+1}/${n}</b> `:""}${esc(c(p))}</figcaption></figure>`).join("");if(n===1)return `<div class="phs"><div class="ph">${figs}</div></div><p class="phn">${esc(PHN[lang]||PHN.en)}</p>`;return `<div class="phs" data-n="${n}"><div class="ph" tabindex="0">${figs}</div><button type="button" class="phb prev" data-d="-1" aria-label="Previous photo" disabled>&#8249;</button><button type="button" class="phb next" data-d="1" aria-label="Next photo">&#8250;</button><div class="phd" aria-hidden="true">${l.map((_,i)=>`<i${i?"":" class=\"on\""}></i>`).join("")}</div></div><p class="phn">${esc(PHN[lang]||PHN.en)}</p>`}
+function phIdx(st){const w=st.clientWidth||1;return Math.round(Math.abs(st.scrollLeft)/w)}
+function phSync(st){const box=st.closest(".phs"),i=phIdx(st),n=+box.dataset.n;box.querySelectorAll(".phd i").forEach((d,k)=>d.classList.toggle("on",k===i));box.querySelector(".phb.prev").disabled=i<=0;box.querySelector(".phb.next").disabled=i>=n-1}
+document.addEventListener("click",e=>{const b=e.target.closest(".phb");if(!b)return;const st=b.closest(".phs").querySelector(".ph");const rtl=getComputedStyle(st).direction==="rtl";st.scrollBy({left:(+b.dataset.d)*st.clientWidth*(rtl?-1:1),behavior:"smooth"})});
+document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("ph")&&t.closest(".phs[data-n]"))phSync(t)},true);
+document.addEventListener("keydown",e=>{const t=e.target;if(!(t&&t.classList&&t.classList.contains("ph"))||!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();t.scrollBy({left:(e.key==="ArrowRight"?1:-1)*t.clientWidth,behavior:"smooth"})});
+const CER=[ // KST
+ {h:10,m:0,dur:20,k:"change"},{h:11,m:0,dur:5,k:"watch"},{h:13,m:0,dur:5,k:"watch"},{h:14,m:0,dur:20,k:"change"}];
+
+// ---------- state ----------
+let lang="ko";
+try{const s=localStorage.getItem("gbg-lang");if(s&&T[s])lang=s;else{const nl=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);lang=T[nl]?nl:"en"}}catch(e){const nl=(navigator.language||"en").toLowerCase().slice(0,2);lang=T[nl]?nl:"en"}
+if(window.KFN_LANG&&T[window.KFN_LANG])lang=window.KFN_LANG;
+let me=null, target="wc", toilets=[], dbOK=null, isOwner=false, tool="none", selWc=null, asks={};
+let db=null, halal=[], drafts={}, spots=[], today=null, fbDocs=[], userCap=null;
+
+const $=id=>document.getElementById(id);
+const name=p=>p[lang]||p.ko;
+const short=p=>(p.s&&p.s[lang])||p[lang]||p.ko;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nearestLandmark=pt=>{let best=null,bd=1e9;for(const p of landmarks){const d=dist(pt,p);if(d<bd){bd=d;best=p}}return best};
+const wcLabel=w=>T[lang].near(short(nearestLandmark(w)));
+const dirOf=(a,b)=>{const i=Math.round(bearing(a,b)/45)%8;return T[lang].dirWord(T[lang].dirs[i])};
+const walkMin=m=>Math.max(1,Math.round(m*1.3/70));
+
+// ---------- map ----------
+const NS="http://www.w3.org/2000/svg";
+const svg=$("map");
+svg.setAttribute("viewBox",`0 0 ${W.toFixed(0)} ${H.toFixed(0)}`);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e}
+
+function drawMap(){
+  svg.textContent="";
+  const wall=[[37.5758,126.9741],[37.5758,126.9798],[37.5851,126.9801],[37.5857,126.9768],[37.5852,126.9736]];
+  el("polygon",{class:"wall",points:wall.map(([a,o])=>`${X(o)},${Y(a)}`).join(" ")});
+  el("line",{class:"axis",x1:X(126.9769),y1:Y(37.5758),x2:X(126.9769),y2:Y(37.5856)});
+  // 근정전 courtyard
+  el("rect",{class:"court",x:X(126.9762),y:Y(37.5796),width:X(126.9776)-X(126.9762),height:Y(37.5782)-Y(37.5796),rx:4});
+  // ponds
+  el("rect",{class:"water",x:X(126.9758)-56,y:Y(37.5797)-63,width:112,height:126,rx:6});
+  el("ellipse",{class:"water",cx:X(126.9769),cy:Y(37.5826),rx:46,ry:40});
+  // compass
+  el("text",{class:"compass",x:W-30,y:44,"text-anchor":"middle"}).textContent=["en","ar","fa","tr"].includes(lang)?"N":"北";
+  el("path",{d:`M${W-30} 52 l-9 22 l9 -6 l9 6 z`,fill:"currentColor",class:"compass"});
+
+  const tgt=target!=="wc"?byId[target]:null;
+  for(const p of P){
+    if(p.t==="event")continue;
+    const on=tgt&&tgt.id===p.id;
+    el("rect",{class:`bld ${p.t}${on?" on":""}`,x:X(p.lon)-p.w/2,y:Y(p.lat)-p.h/2,width:p.w,height:p.h,rx:p.t==="museum"?6:2});
+    if(p.nolabel&&!on)continue;
+    const lx=X(p.lon)+(p.dx||0), ly=Y(p.lat)+(p.dx?6:p.h/2+22);
+    const t=el("text",{class:`lbl${p.small?" small":""}${on?" on":""}`,x:lx,y:ly,"text-anchor":"middle"});
+    t.textContent=short(p);
+  }
+  // ceremony marker
+  const c=byId.ceremony, cx=X(c.lon), cy=Y(c.lat);
+  const g=el("g",{class:"ev"});
+  el("circle",{cx,cy,r:15},g); el("text",{x:cx,y:cy+6,"text-anchor":"middle"},g).textContent="★";
+  const cl=el("text",{class:`lbl small${target==="ceremony"?" on":""}`,x:cx+24,y:cy+7,"text-anchor":"start"});
+  cl.textContent=name(c);
+
+  // toilets
+  const nearest=nearestWc();
+  for(const w of toilets){
+    const x=X(w.lon), y=Y(w.lat);
+    const gg=el("g",{class:`wc${w.verified?"":" unver"}${selWc===w.id?" sel":""}`,"data-id":w.id,tabindex:"0",role:"button","aria-label":wcLabel(w)});
+    el("rect",{x:x-17,y:y-14,width:34,height:28,rx:6},gg);
+    el("text",{x,y:y+5,"text-anchor":"middle"},gg).textContent="WC";
+    gg.addEventListener("click",ev=>{ev.stopPropagation();onWcClick(w.id)});
+  }
+  // target ring + route
+  let tp=null;
+  if(target==="wc"&&nearest)tp=nearest.w;
+  else if(target==="exit"&&me)tp=nearestExit();
+  else if(tgt)tp=tgt; else if(target==="ceremony")tp=c;
+  if(tp){el("circle",{class:"ring",cx:X(tp.lon),cy:Y(tp.lat),r:30})}
+  if(me&&tp){el("line",{class:"route",x1:X(me.lon),y1:Y(me.lat),x2:X(tp.lon),y2:Y(tp.lat)})}
+  if(me){const mg=el("g",{class:"me"});el("circle",{class:"r",cx:X(me.lon),cy:Y(me.lat),r:26},mg);el("circle",{class:"c",cx:X(me.lon),cy:Y(me.lat),r:11},mg)}
+}
+
+function svgPoint(ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return toLL(p.x,p.y)}
+svg.addEventListener("click",ev=>{
+  const ll=svgPoint(ev);
+  if(isOwner&&tool==="add"){addWc(ll);return}
+  if(isOwner&&tool==="move"&&selWc){moveWc(selWc,ll);return}
+  me=ll; render();
+});
+function onWcClick(id){lastWc=id;
+  if(isOwner&&$("admin").hidden===false&&(tool!=="none"||true)){selWc=selWc===id?null:id; if(!selWc&&tool==="move")setTool("none");}
+  target="wc"; render();
+}
+
+// ---------- logic ----------
+function nearestWc(){
+  if(!toilets.length)return null;
+  if(!me){return null}
+  let best=null,bd=1e9;for(const w of toilets){const d=dist(me,w);if(d<bd){bd=d;best=w}}return {w:best,d:bd};
+}
+function nearestExit(){let best=null,bd=1e9;for(const p of P.filter(p=>p.exit)){const d=dist(me,p);if(d<bd){bd=d;best=p}}return best}
+
+function renderAnswer(){
+  if(target==="halal"){renderHalal();return}
+  if(target==="next"){renderNext();return}
+  const L=T[lang], a=$("answer");
+  let k="",big="",meta="";
+  if(target==="wc"){
+    k=L.wc;
+    if(dbOK===false&&!toilets.length){big="—";meta=L.noWc}
+    else if(!toilets.length){big="—";meta=L.noWc}
+    else if(!me){big=toilets.length+" WC";meta=L.needMe}
+    else{const n=nearestWc();const m=Math.round(n.d/10)*10||10;big=wcLabel(n.w)+(n.w.verified?"":` <span class="pill soft">${L.unver}</span>`);meta=L.line(dirOf(me,n.w),m,walkMin(n.d));{const nt=lang==="ko"?n.w.note:(n.w.noteEn||n.w.note);if(nt)meta+=`<br>${esc(nt)}`}}
+  }else if(target==="exit"){
+    k=L.exit;
+    if(!me){big=P.filter(p=>p.exit).map(short).join(" · ");meta=L.needMe}
+    else{const e=nearestExit(),d=dist(me,e);big=name(e);meta=L.line(dirOf(me,e),Math.round(d/10)*10||10,walkMin(d))}
+  }else{
+    const p=byId[target]; k=p.t==="event"?L.cerTitle:"";
+    big=name(p);
+    const where=p.where?esc(p.where[lang]):"";
+    if(!me)meta=(where?where+"<br>":"")+L.needMe;
+    else{const d=dist(me,p);meta=(where?where+"<br>":"")+L.line(dirOf(me,p),Math.round(d/10)*10||10,walkMin(d))}
+  }
+  const gp=target==="wc"?(me&&toilets.length?nearestWc().w:null):target==="exit"?(me?nearestExit():null):byId[target];
+  const gl=(gp&&gp.id!=="gwanghwamun")?`<div class="meta">${HL[lang].fromG(r10(dist(G,gp)),walkMin(dist(G,gp)),false)}</div>`:"";
+  a.innerHTML=(k?`<div class="k">${esc(k)}</div>`:"")+`<div class="big">${big}</div><div class="meta">${meta}</div>${gl}<div class="meta" style="font-size:12.5px">${esc(L.axis)}</div>`+phHtml(target==="wc"?(gp?gp.id:lastWc):target);
+}
+
+function renderChips(){
+  const L=T[lang];
+  const items=[["wc",L.wc],["ceremony",name(byId.ceremony)],["gyeonghoeru",short(byId.gyeonghoeru)],["hyangwonjeong",short(byId.hyangwonjeong)],["geunjeongjeon",short(byId.geunjeongjeon)],["exit",L.exit],["next",NX[lang].chip]];
+  $("moreInfo").innerHTML=`${esc(HX[lang].pre)}: <button class="linkbtn" data-t="halal"${target==="halal"?' aria-current="true"':""}>${esc(HX[lang].link)}</button>`;
+  $("chips").innerHTML=items.map(([id,l])=>`<button class="chip" data-t="${id}" aria-pressed="${target===id}">${esc(l)}</button>`).join("");
+  const sel=$("allsel");
+  sel.innerHTML=`<option value="">${esc(L.all)}</option>`+P.map(p=>`<option value="${p.id}"${target===p.id?" selected":""}>${esc(name(p))}</option>`).join("");
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;render()});
+$("moreInfo").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;render();try{$("answer").scrollIntoView({block:"start"})}catch(_){}});
+$("allsel").addEventListener("change",e=>{if(e.target.value){target=e.target.value;render()}});
+
+// ---------- ceremony ----------
+function seoulNow(){
+  const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g=t=>parts.find(p=>p.type===t).value;
+  return {wd:g("weekday"),min:(parseInt(g("hour"),10)%24)*60+parseInt(g("minute"),10)};
+}
+function renderCer(){
+  const L=T[lang], now=seoulNow(), closed=now.wd==="Tue";
+  let head="";
+  if(closed){head=`<div class="next"><span class="pill soft">${esc(L.closed)}</span></div>`}
+  else if(todayLive()&&today.ceremony==="cancelled"){head=`<div class="next"><span class="pill">${esc(TD[lang].cs.cancelled)}</span><span class="status">${esc(TD[lang].upd(seoulHM(today.updatedAt)))}</span></div>`}
+  else{
+    const live=CER.find(c=>now.min>=c.h*60+c.m&&now.min<c.h*60+c.m+c.dur);
+    const nxt=CER.find(c=>c.h*60+c.m>now.min);
+    if(live)head=`<div class="next"><span class="pill">${esc(L.live)}</span><span>${esc(L[live.k])} · ${esc(live.k==="change"?L.whereChange:L.whereWatch)}</span></div>`;
+    else if(nxt){const d=nxt.h*60+nxt.m-now.min;head=`<div class="next"><span class="k" style="font-size:12px;color:var(--muted)">${esc(L.next)}</span><span class="t">${String(nxt.h).padStart(2,"0")}:${String(nxt.m).padStart(2,"0")}</span><span>${esc(L[nxt.k])} · ${esc(L.inN(Math.floor(d/60),d%60))}</span></div>`}
+    else head=`<div class="next"><span class="pill soft">${esc(L.doneToday)}</span></div>`;
+  }
+  const rows=CER.map(c=>{const past=!closed&&now.min>=c.h*60+c.m+c.dur;return `<tr><td class="tm${past?" done":""}">${String(c.h).padStart(2,"0")}:${String(c.m).padStart(2,"0")}</td><td class="${past?"done":""}">${esc(L[c.k])} <span style="color:var(--muted)">· ${esc(c.k==="change"?L.whereChange:L.whereWatch)} · ${esc(L.mins(c.dur))}</span></td></tr>`}).join("");
+  $("cer").innerHTML=`<h2>${esc(L.cerTitle)}</h2>${head}<table><tbody>${rows}</tbody></table><p class="fine">${esc(L.cerNote)}</p>`;
+}
+
+// ---------- render ----------
+function render(){
+  const L=T[lang];
+  document.documentElement.lang=lang==="zh"?"zh-CN":lang;
+  document.documentElement.dir=(lang==="ar"||lang==="fa")?"rtl":"ltr";
+  $("h1").textContent=L.title; $("sub").textContent=PF[lang].sub; $("gpsBtn").textContent=PF[lang].gps; $("backHome").textContent=((lang==="ar"||lang==="fa")?"→ ":"← ")+BK[lang];
+  $("maphint").textContent=(me?L.hintSetOk:L.hintSet);
+  $("foot").textContent=PF[lang].foot;
+  document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  renderChips(); renderAnswer(); drawMap(); renderCer(); renderToday(); renderFaq(); renderFb(); if(isOwner)renderAdmin();
+}
+$("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("gbg-lang",lang)}catch(_){}render()});
+setInterval(()=>{renderCer();if(target==="next")renderAnswer()},30000);
+
+// ---------- admin ----------
+let wq=Promise.resolve();
+const queue=fn=>{wq=wq.then(fn).catch(err=>{$("adminStatus").textContent="저장하지 못했어요: "+(err&&err.message||err)});return wq};
+function setTool(t){tool=t;$("toolAdd").setAttribute("aria-pressed",t==="add");$("toolMove").setAttribute("aria-pressed",t==="move");render()}
+$("toolAdd").addEventListener("click",()=>setTool(tool==="add"?"none":"add"));
+$("toolMove").addEventListener("click",()=>setTool(tool==="move"?"none":"move"));
+function addWc(ll){
+  if(!db)return;
+  const lat=+ll.lat.toFixed(6),lon=+ll.lon.toFixed(6);
+  $("adminStatus").textContent="저장 중…";
+  queue(async()=>{const ref=await db.collection("toilets").add({lat,lon,note:"",verified:true,createdAt:Date.now()});selWc=ref.id;$("adminStatus").textContent="화장실을 추가했어요. 계속 누르면 더 추가돼요.";});
+}
+function moveWc(id,ll){
+  queue(async()=>{await db.doc("toilets/"+id).update({lat:+ll.lat.toFixed(6),lon:+ll.lon.toFixed(6)});$("adminStatus").textContent="위치를 옮겼어요.";setTool("none")});
+}
+let pendingDel=null;
+function renderAdmin(){
+  $("toolMove").disabled=!selWc;
+  const list=$("wclist");
+  if(!toilets.length){list.innerHTML=`<p class="fine">아직 추가한 화장실이 없어요.</p>`}
+  else list.innerHTML=toilets.map((w,i)=>`<div class="wcitem${selWc===w.id?" sel":""}" data-id="${w.id}">
+    <div class="nm">${i+1}. ${esc(T.ko.near(nearestLandmark(w).ko))}</div>
+    <div class="row">
+      <label class="status"><input type="checkbox" data-act="ver" ${w.verified?"checked":""}> 확인됨</label>
+      <button class="btn" data-act="sel">${selWc===w.id?"선택됨":"선택"}</button>
+      <button class="btn warn" data-act="del">${pendingDel===w.id?"정말 삭제":"삭제"}</button>
+    </div>
+    <input type="text" id="note-${w.id}" data-act="note" value="${esc(w.note||"")}" placeholder="메모 (예: 경회루 서쪽 담장 옆, 장애인 화장실 있음)">
+  </div>`).join("");
+  const today=dayKey(), td=asks[today]||{};
+  const cats=[["wc","화장실"],["ceremony","수문장 교대식"],["gyeonghoeru","경회루"],["hyangwonjeong","향원정"],["geunjeongjeon","근정전"],["exit","출구"],["museum","박물관"],["other","기타"]];
+  $("tally").innerHTML=cats.map(([k,l])=>`<button data-k="${k}"><span>${l}</span><b>${td[k]||0}</b></button>`).join("");
+  const days=Object.keys(asks).sort().slice(-7);
+  const tot={};for(const d of days)for(const k in asks[d])if(k!=="date")tot[k]=(tot[k]||0)+(asks[d][k]||0);
+  const top=Object.entries(tot).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>`${(cats.find(c=>c[0]===k)||[k,k])[1]} ${v}회`).join(", ");
+  $("tallySum").textContent=days.length?`최근 ${days.length}일 합계: ${top||"없음"}`:"아직 기록이 없어요.";
+}
+$("wclist").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const id=b.closest(".wcitem").dataset.id;
+  if(b.dataset.act==="sel"){selWc=selWc===id?null:id;render()}
+  if(b.dataset.act==="del"){if(pendingDel!==id){pendingDel=id;renderAdmin();return}pendingDel=null;if(selWc===id)selWc=null;queue(()=>db.doc("toilets/"+id).delete())}
+});
+$("wclist").addEventListener("change",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const id=b.closest(".wcitem").dataset.id;
+  if(b.dataset.act==="ver")queue(()=>db.doc("toilets/"+id).update({verified:b.checked}));
+  if(b.dataset.act==="note")queue(()=>db.doc("toilets/"+id).update({note:b.value.slice(0,200)}));
+});
+function dayKey(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}).format(new Date())}
+$("tally").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]");if(!b||!db)return;const k=b.dataset.k,d=dayKey();
+  asks[d]=asks[d]||{};asks[d][k]=(asks[d][k]||0)+1;renderAdmin();
+  queue(async()=>{const ref=db.doc("asks/"+d);const s=await ref.get();const cur=s.exists?s.data():{};await ref.set({...cur,date:d,[k]:(cur[k]||0)+1})});
+});
+$("copyJson").addEventListener("click",()=>{
+  const data=JSON.stringify(toilets.map(w=>({lat:w.lat,lon:w.lon,near:nearestLandmark(w).ko,note:w.note||"",verified:!!w.verified})),null,1);
+  const ta=$("jsonOut");ta.value=data;
+  navigator.clipboard.writeText(data).then(()=>{$("copyMsg").textContent="복사했어요";ta.hidden=true},()=>{ta.hidden=false;ta.select();$("copyMsg").textContent="아래 내용을 직접 복사하세요"});
+});
+
+// ---------- halal admin ----------
+$("halalAdmin").addEventListener("input",e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;const id=e.target.closest(".wcitem").dataset.id;(drafts[id]=drafts[id]||{})[f]=e.target.value});
+$("halalAdmin").addEventListener("change",e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;const id=e.target.closest(".wcitem").dataset.id;(drafts[id]=drafts[id]||{})[f]=e.target.value});
+$("halalAdmin").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act=hsave]");if(!b||!db)return;
+  const card=b.closest(".wcitem"),id=card.dataset.id,msg=card.querySelector("[data-msg]");
+  const cur=halal.find(r=>r.id===id)||{}, d=drafts[id]||{}, out={};
+  for(const [f] of HF){if(f==="coords"||!(f in d))continue;out[f]=String(d[f]).trim().slice(0,300)}
+  if("walkM" in out)out.walkM=out.walkM?Math.round(+out.walkM)||null:null;
+  if("walkMin" in out)out.walkMin=out.walkMin?Math.round(+out.walkMin)||null:null;
+  if("coords" in d){if(!String(d.coords).trim()){out.lat=null;out.lon=null}else{const ll=parseLL(d.coords);if(!ll||Math.abs(ll.lat-37.57)>0.2||Math.abs(ll.lon-126.97)>0.2){msg.textContent="좌표 형식이 맞지 않아요. 예: 37.5795, 126.9702";return}out.lat=ll.lat;out.lon=ll.lon}}
+  if("category" in d)out.category=d.category;
+  if("status" in d){out.status=d.status;if(d.status==="verified"&&cur.status!=="verified")out.checkedAt=dayKey()}
+  if(!Object.keys(out).length){msg.textContent="바뀐 내용이 없어요.";return}
+  out.updatedAt=Date.now();msg.textContent="저장 중…";
+  queue(async()=>{await db.doc("halal/"+id).update(out);delete drafts[id];const m=document.querySelector(`.wcitem[data-id="${id}"] [data-msg]`);if(m)m.textContent="저장했어요."});
+});
+$("addHalal").addEventListener("click",()=>{if(!db)return;queue(()=>db.collection("halal").add({name:"새 식당",status:"candidate",category:"unknown",createdAt:Date.now()}))});
+
+// ---------- spot admin ----------
+for(const ev of ["input","change"])$("spotAdmin").addEventListener(ev,e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;const id=e.target.closest(".wcitem").dataset.id;(drafts[id]=drafts[id]||{})[f]=e.target.value});
+$("spotAdmin").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act=ssave]");if(!b||!db)return;
+  const card=b.closest(".wcitem"),id=card.dataset.id,msg=card.querySelector("[data-msg]");
+  const cur=spots.find(s=>s.id===id)||{}, d=drafts[id]||{}, out={};
+  if("routeKo" in d){out.route={...(cur.route||{}),ko:String(d.routeKo).trim().slice(0,500)};out.trStale=true}
+  if("tipKo" in d){out.tip={...(cur.tip||{}),ko:String(d.tipKo).trim().slice(0,500)};out.trStale=true}
+  if("walkM" in d)out.walkM=String(d.walkM).trim()?Math.round(+d.walkM)||null:null;
+  if("walkMin" in d)out.walkMin=String(d.walkMin).trim()?Math.round(+d.walkMin)||null:null;
+  if("note" in d)out.note=String(d.note).trim().slice(0,300);
+  if("coords" in d){if(!String(d.coords).trim()){out.lat=null;out.lon=null}else{const ll=parseLL(d.coords);if(!ll||Math.abs(ll.lat-37.57)>0.2||Math.abs(ll.lon-126.97)>0.2){msg.textContent="좌표 형식이 맞지 않아요. 예: 37.5830, 126.9836";return}out.lat=ll.lat;out.lon=ll.lon}}
+  if("exitGate" in d)out.exitGate=d.exitGate;
+  if("status" in d){out.status=d.status;if(d.status==="verified"&&cur.status!=="verified")out.checkedAt=dayKey()}
+  if(!Object.keys(out).length){msg.textContent="바뀐 내용이 없어요.";return}
+  out.updatedAt=Date.now();msg.textContent="저장 중…";
+  queue(async()=>{await db.doc("spots/"+id).update(out);delete drafts[id];const m=document.querySelector(`.wcitem[data-id="${id}"] [data-msg]`);if(m)m.textContent="저장했어요."});
+});
+
+// ---------- today + feedback ----------
+$("tdSave").addEventListener("click",()=>{
+  if(!db)return;
+  const data={date:dayKey(),ceremony:$("tdCer").value,crowd:$("tdCrowd").value,noteKo:$("tdNoteKo").value.trim().slice(0,300),noteEn:$("tdNoteEn").value.trim().slice(0,300),updatedAt:Date.now()};
+  $("tdMsg").textContent="저장 중…";
+  queue(async()=>{await db.doc("today/now").set(data);$("tdMsg").textContent="저장했어요. 관람객 화면 맨 위에 보여요."});
+});
+$("tdClear").addEventListener("click",()=>{
+  if(!db)return;
+  queue(async()=>{await db.doc("today/now").set({date:"",updatedAt:Date.now()});["tdCer","tdCrowd","tdNoteKo","tdNoteEn"].forEach(i=>$(i).value="");$("tdMsg").textContent="내렸어요."});
+});
+$("faq").addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(!b)return;$("fbCat").value=b.dataset.go;renderFb();try{$("fb").scrollIntoView({block:"start"})}catch(_){};try{$("fbText").focus({preventScroll:true})}catch(_){}});
+$("fbCat").addEventListener("change",renderFb);
+$("fbSend").addEventListener("click",async()=>{
+  const f=FB[lang],msg=$("fbMsg"),text=$("fbText").value.trim();
+  if(!text){msg.textContent=f.empty;return}
+  if(!db||!userCap){msg.textContent=f.off;return}
+  let uid=null;try{uid=await userCap.id()}catch(_){}
+  if(!uid){msg.textContent=f.off;return}
+  $("fbSend").disabled=true;
+  try{
+    const ref=db.doc("feedback/"+uid),s=await ref.get(),cur=s.exists?((s.data()||{}).items||[]):[];
+    const item={at:Date.now(),cat:$("fbCat").value,text:text.slice(0,1000),place:$("fbPlace").value.trim().slice(0,100),lang};
+    await ref.set({items:[...cur,item].slice(-50),updatedAt:Date.now()});
+    $("fbText").value="";$("fbPlace").value="";msg.textContent=f.sent;
+  }catch(_){msg.textContent=f.fail}
+  finally{$("fbSend").disabled=false}
+});
+
+
+$("gpsBtn").addEventListener("click",()=>{
+  const p=PF[lang],m=$("gpsMsg");
+  if(!navigator.geolocation){m.textContent=p.denied;return}
+  m.textContent=p.finding;
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=pos.coords.latitude,lon=pos.coords.longitude;
+    if(lat<37.5750||lat>37.5862||lon<126.9730||lon>126.9808){m.textContent=p.outside;return}
+    me={lat,lon};m.textContent=p.ok;render();
+  },()=>{m.textContent=p.denied},{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+});
+// ---------- static data (public version) ----------
+toilets=[{"createdAt": 1, "lat": 37.5763, "lon": 126.9757, "note": "국립고궁박물관 건물 안 (지하1층·1층·2층). 정문 입구는 2층. 장애인 화장실 있음, 기저귀 교환대 없음. 1층에 수유실 있음.", "verified": true, "id": "wc1", "noteEn": "Inside the National Palace Museum (B1, 1F, 2F). Main entrance on 2F. Accessible restroom. No diaper table. Nursing room on 1F."}, {"createdAt": 2, "lat": 37.57865, "lon": 126.9754, "note": "경회루 연못 남쪽, 카페(사랑 경복궁) 옆. 장애인 화장실, 기저귀 교환대 있음.", "verified": true, "id": "wc2", "noteEn": "South of the Gyeonghoeru pond, next to the café. Accessible restroom and diaper table."}, {"createdAt": 3, "lat": 37.5807, "lon": 126.9763, "note": "만시문 바로 옆 (흥복전 남쪽). 장애인 화장실, 기저귀 교환대 있음.", "verified": true, "id": "wc3", "noteEn": "Right next to Mansimun Gate (south of Heungbokjeon). Accessible restroom and diaper table."}, {"createdAt": 4, "lat": 37.5827, "lon": 126.9782, "note": "향원정 동쪽, 전기등소 터 바로 앞. 장애인 화장실, 기저귀 교환대 있음.", "verified": true, "id": "wc4", "noteEn": "East of Hyangwonjeong, in front of the first electric light site. Accessible restroom and diaper table."}, {"createdAt": 5, "lat": 37.5803, "lon": 126.9797, "note": "경복궁관리소 옆 (건춘문 북쪽). 장애인 화장실, 기저귀 교환대 있음.", "verified": true, "id": "wc5", "noteEn": "Next to the palace management office (north of Geonchunmun). Accessible restroom and diaper table."}, {"createdAt": 6, "lat": 37.5822, "lon": 126.97985, "note": "국립민속박물관 전통문화배움터 옆 (박물관 밖 화장실). 박물관 안 화장실은 국립민속박물관 홈페이지 참고.", "verified": true, "id": "wc6", "noteEn": "Next to the Traditional Culture Center at the National Folk Museum (outside the museum building)."}, {"createdAt": 7, "lat": 37.584, "lon": 126.98, "note": "국립민속박물관 볕들재와 어린이박물관 사이 골목 (박물관 밖 화장실).", "verified": true, "id": "wc7", "noteEn": "In the lane between Byeotdeuljae and the Children's Museum at the National Folk Museum (outside the museum building)."}];
+halal=[{"address": "서울 종로구 자하문로1길 50-1", "category": "cert", "createdAt": 1, "cuisine": "한식 Korean · 주류 없음 No alcohol", "hours": "", "name": "이프타르", "nameEn": "Iftar", "status": "verified", "id": "iftar"}, {"address": "서울 중구 세종대로 135-7 2층", "category": "friendly", "createdAt": 2, "cuisine": "양고기 숯불구이 Lamb BBQ · 주류 판매 Serves alcohol", "hours": "", "name": "관호 광화문점", "nameEn": "Kwanho Gwanghwamun", "status": "verified", "id": "kwanho"}];
+spots=[{"exitGate": "folkmuseum", "lat": 37.58306, "lon": 126.98361, "name": {"ar": "قرية بوكتشون هانوك", "en": "Bukchon Hanok Village", "fa": "دهکده هانوک بوکچون", "ja": "北村韓屋村", "ko": "북촌한옥마을", "tr": "Bukchon Hanok Köyü", "zh": "北村韩屋村"}, "order": 1, "q": {"en": "Bukchon Hanok Village", "ko": "북촌한옥마을"}, "route": {"ar": "اخرج من المخرج الواقع أسفل (جنوب) المتحف الوطني للتراث الشعبي، وامشِ بمحاذاة السور الحجري الشرقي للقصر، ثم اعبر الطريق واصعد الأزقة شرقاً لتصل إلى بوكتشون. لا يوجد مخرج داخل مبنى المتحف، وبعد دخول المتحف لا يمكنك العودة إلى القصر.", "en": "Leave by the exit just below (south of) the National Folk Museum, walk along the palace's east stone wall, then cross the road and head up the lanes to the east to reach Bukchon. There is no exit inside the museum building, and once you enter the museum you cannot re-enter the palace.", "fa": "از خروجی پایین (جنوب) موزه ملی فرهنگ عامه بیرون بروید، در امتداد دیوار سنگی شرقی کاخ بروید، سپس از خیابان رد شوید و از کوچه‌های شرقی بالا بروید تا به بوکچون برسید. داخل ساختمان موزه خروجی نیست و پس از ورود به موزه نمی‌توانید دوباره وارد کاخ شوید.", "ja": "国立民俗博物館の下（南側）にある出口から出て、景福宮東側の石垣沿いに歩き、道路を渡って東側の路地を上ると北村です。博物館の建物内には出口がなく、民俗博物館に入ると景福宮には再入場できません。", "ko": "국립민속박물관 아래쪽 출구로 나와 경복궁 동쪽 돌담길을 따라 걷다가, 길을 건너 동쪽 골목으로 올라가면 북촌이에요. 민속박물관 건물 안에는 출구가 없고, 민속박물관으로 들어가면 경복궁에 다시 들어올 수 없어요.", "tr": "Ulusal Halk Müzesi'nin hemen altındaki (güneyindeki) çıkıştan çıkın, sarayın doğu taş duvarı boyunca yürüyün, ardından yolu geçip doğudaki ara sokaklardan yukarı çıkın; burası Bukchon. Müze binasının içinde çıkış yoktur ve müzeye girdikten sonra saraya tekrar giremezsiniz.", "zh": "从国立民俗博物馆下方（南侧）的出口出去，沿着景福宫东侧石墙走，过马路后往东边的小巷上坡就是北村。博物馆建筑内没有出口，进入民俗博物馆后不能再返回景福宫。"}, "status": "verified", "tip": {"ar": "في المنطقة الحمراء حول بوكتشون-رو 11-غيل يُسمح بالزيارة من 10:00 إلى 17:00 فقط، وخارج هذه الساعات تبلغ الغرامة 100,000 وون. يعيش السكان هنا، لذا يرجى الحفاظ على الهدوء.", "en": "In the Red Zone around Bukchon-ro 11-gil, visitors are allowed only from 10:00 to 17:00. Outside these hours the fine is 100,000 won. People live here, so please keep quiet.", "fa": "در منطقه قرمز اطراف بوکچون‌رو 11‌گیل، بازدید فقط از ساعت 10:00 تا 17:00 مجاز است و خارج از این ساعت‌ها جریمه 100,000 وون است. اینجا محل زندگی مردم است، لطفاً آرام باشید.", "ja": "北村路11ギル一帯（レッドゾーン）の観光客の訪問時間は10時〜17時です。時間外に立ち入ると過料10万ウォン。住民が暮らす場所なので静かに歩きましょう。", "ko": "북촌로11길 일대(레드존)는 관광객 방문 시간이 오전 10시~오후 5시예요. 이 시간 밖에 들어가면 과태료 10만 원. 주민이 사는 곳이라 조용히 다녀 주세요.", "tr": "Bukchon-ro 11-gil çevresindeki Kırmızı Bölge'ye turistler yalnızca 10:00–17:00 arasında girebilir. Bu saatler dışında para cezası 100.000 won'dur. Burada insanlar yaşıyor, lütfen sessiz olun.", "zh": "北村路11街一带（红色区域）游客只能在上午10点至下午5点参观，其他时间进入将被罚款10万韩元。这里是居民区，请保持安静。"}, "window": {"end": 1020, "start": 600}, "id": "bukchon"}];
+dbOK=true; isOwner=false;
+render();
+})();
+</script>
+
+</body>
+</html>
