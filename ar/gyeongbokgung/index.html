@@ -82,9 +82,9 @@ svg{display:block;direction:ltr;width:100%;height:auto;touch-action:manipulation
 .bld.gate{fill:var(--red)}
 .bld.museum{fill:var(--muted);opacity:.55}
 .bld.on{fill:var(--accent)}
-.lbl{font-family:var(--font-body);font-size:21px;fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--ground);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
-.lbl.small{font-size:17px;fill:var(--muted)}
-.lbl.on{fill:var(--accent);font-weight:700;font-size:25px}
+.lbl{font-family:var(--font-body);font-size:24px;fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--ground);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
+.lbl.small{font-size:20px;fill:var(--muted)}
+.lbl.on{fill:var(--accent);font-weight:700;font-size:28px}
 .wc rect{fill:var(--accent);stroke:var(--surface);stroke-width:3}
 .wc text{font:700 15px var(--font-body);fill:var(--accent-ink);pointer-events:none}
 .wc.unver rect{fill:var(--surface);stroke:var(--accent);stroke-dasharray:5 3;stroke-width:3}
@@ -109,7 +109,7 @@ h2{font-family:var(--font-display);font-size:19px;margin:0}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
 td.tm{width:64px;font-weight:700;font-variant-numeric:tabular-nums}
-td.done{color:var(--muted);text-decoration:line-through}
+td.done{color:var(--muted);opacity:.72}
 .fine{font-size:12.5px;color:var(--muted);margin:0}
 .btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:9px;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -163,10 +163,10 @@ h2::before{content:"";flex:none;width:6px;height:18px;border-radius:3px;backgrou
 .answer .big,.next .t{font-weight:900}
 header.hero{position:relative;overflow:hidden;border-radius:20px;min-height:220px;padding:18px;align-items:flex-end;color:#fff;
   background:#2251a8 url("../../assets/gyeongbokgung.jpg") center 40%/cover no-repeat}
-header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.04) 0%,rgba(10,20,45,.15) 40%,rgba(10,20,45,.82) 100%);pointer-events:none}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,45,.42) 0%,rgba(10,20,45,.38) 45%,rgba(10,20,45,.82) 100%);pointer-events:none}
 header.hero>*{position:relative;z-index:1}
 header.hero h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-header.hero .sub{color:rgba(255,255,255,.94);font-size:14px}
+header.hero .sub{color:#fff;font-size:14.5px;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 header.hero .langs button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;border-color:#fff;font-weight:700}
 .chip{border-radius:999px;font-weight:700;border-color:transparent;background:var(--surface)}
@@ -204,7 +204,7 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
 .phd i.on{background:var(--accent);width:18px;border-radius:4px}
 .phn{font-size:12px;color:var(--muted);margin:4px 0 0}
 </style>
-<script src="../../assets/nav.js?v=407e5801" data-root="../../" data-lang="ar" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
+<script src="../../assets/nav.js?v=71347e6b" data-root="../../" data-lang="ar" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
 <style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
 <body>
@@ -812,6 +812,7 @@ function exitGuide(p,btns){
   const g=EXG[p.id];if(!g)return "";
   return `<div class="meta"><b>${esc(pickL(g.dir))}</b> · ${esc(pickL(g.out))}</div>`+(btns?mapBtns(g.q[0],g.q[1]):"");
 }
+const WCN={ko:n=>`화장실 ${n}곳`,en:n=>`${n} restrooms`,zh:n=>`${n}处洗手间`,ja:n=>`トイレ ${n}か所`,ar:n=>`${n} دورات مياه`,fa:n=>`${n} سرویس بهداشتی`,tr:n=>`${n} tuvalet`};
 function renderAnswer(){
   if(target==="halal"){renderHalal();return}
   if(target==="next"){renderNext();return}
@@ -821,7 +822,7 @@ function renderAnswer(){
     k=L.wc;
     if(dbOK===false&&!toilets.length){big="—";meta=L.noWc}
     else if(!toilets.length){big="—";meta=L.noWc}
-    else if(!me){big=toilets.length+" WC";meta=L.needMe}
+    else if(!me){big=WCN[lang](toilets.length);meta=L.needMe}
     else{const n=nearestWc();const m=Math.round(n.d/10)*10||10;big=wcLabel(n.w)+(n.w.verified?"":` <span class="pill soft">${L.unver}</span>`);meta=L.line(dirOf(me,n.w),m,walkMin(n.d));{const nt=lang==="ko"?n.w.note:(n.w.noteEn||n.w.note);if(nt)meta+=`<br>${esc(nt)}`}}
   }else if(target==="exit"){
     k=L.exit;
