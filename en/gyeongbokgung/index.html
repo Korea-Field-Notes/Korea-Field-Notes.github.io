@@ -110,6 +110,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
 td.tm{width:64px;font-weight:700;font-variant-numeric:tabular-nums}
 td.done{color:var(--muted);opacity:.72}
+.way{margin:6px 0 8px;padding:9px 12px;border-inline-start:3px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px;line-height:1.6}
+.way b{display:block;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.way span{white-space:normal}
+.way i{font-style:normal;font-weight:700;color:var(--accent);margin:0 .4em}
+.facs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .fine{font-size:12.5px;color:var(--muted);margin:0}
 .btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:9px;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -822,6 +827,25 @@ function exitGuide(p,btns){
   const g=EXG[p.id];if(!g)return "";
   return `<div class="meta"><b>${esc(pickL(g.dir))}</b> · ${esc(pickL(g.out))}</div>`+(btns?mapBtns(g.q[0],g.q[1]):"");
 }
+// How to reach each restroom: three short steps from a building everyone can find (from the field notes)
+const WAYL={ko:"가는 길",en:"How to get there",zh:"怎么走",ja:"行き方",ar:"الطريق",fa:"مسیر",tr:"Nasıl gidilir"};
+const WAY={
+ wc1:{ko:["흥례문 앞마당","서쪽 국립고궁박물관","건물 안 (지하1층·1층·2층)"],en:["Courtyard in front of Heungnyemun","National Palace Museum on the west side","Inside the building (B1, 1F, 2F)"],zh:["兴礼门前广场","西侧的国立古宫博物馆","建筑内（地下1层、1层、2层）"],ja:["興礼門前の広場","西側の国立古宮博物館","建物の中（地下1階・1階・2階）"],ar:["الساحة أمام بوابة هونغنيمون","المتحف الوطني للقصور في الجهة الغربية","داخل المبنى (الطابق السفلي والأول والثاني)"],fa:["حیاط جلوی دروازه هونگنیمون","موزه ملی کاخ‌ها در سمت غرب","داخل ساختمان (زیرزمین، طبقه ۱ و ۲)"],tr:["Heungnyemun önündeki avlu","Batı taraftaki Ulusal Saray Müzesi","Binanın içinde (B1, 1. ve 2. kat)"]},
+ wc2:{ko:["경회루","연못 남쪽 길","수정전 서쪽 카페 옆"],en:["Gyeonghoeru","Path along the south side of the pond","Next to the café west of Sujeongjeon"],zh:["庆会楼","池塘南侧的路","修政殿西侧咖啡店旁"],ja:["慶会楼","池の南側の道","修政殿の西、カフェの横"],ar:["غيونغهويرو","الممر جنوب البركة","بجوار المقهى غرب سوجونغجون"],fa:["گیونگهوئه‌رو","مسیر جنوب برکه","کنار کافه، غرب سوجونگجون"],tr:["Gyeonghoeru","Göletin güney tarafındaki yol","Sujeongjeon'un batısındaki kafenin yanı"]},
+ wc3:{ko:["강녕전·교태전","서쪽으로","흥복전 앞 만시문 바로 옆"],en:["Gangnyeongjeon / Gyotaejeon","Head west","Right next to Mansimun Gate, in front of Heungbokjeon"],zh:["康宁殿・交泰殿","往西走","兴福殿前万始门旁边"],ja:["康寧殿・交泰殿","西へ","興福殿の前、萬始門のすぐ横"],ar:["غانغنيونغجون / غيوتيجون","اتجه غرباً","بجوار بوابة مانسيمون مباشرة أمام هونغبوكجون"],fa:["گانگنیونگجون / گیوته‌جون","به سمت غرب بروید","درست کنار دروازه مان‌سی‌مون، جلوی هونگ‌بوک‌جون"],tr:["Gangnyeongjeon / Gyotaejeon","Batıya yürüyün","Heungbokjeon'un önünde, Mansimun Kapısı'nın hemen yanı"]},
+ wc4:{ko:["향원정","연못 동쪽 길","'화장실' 표지판 따라 (전기등소 터 앞)"],en:["Hyangwonjeong","Path on the east side of the pond","Follow the restroom sign (in front of the first electric light site)"],zh:["香远亭","池塘东侧的路","跟着洗手间指示牌走（电灯所旧址前）"],ja:["香遠亭","池の東側の道","トイレの案内板に沿って（電気灯所跡の前）"],ar:["هيانغوونجونغ","الممر شرق البركة","اتبع لافتة دورة المياه (أمام موقع أول محطة كهرباء)"],fa:["هیانگوونجونگ","مسیر شرق برکه","تابلوی سرویس بهداشتی را دنبال کنید (جلوی محل نخستین چراغ برق)"],tr:["Hyangwonjeong","Göletin doğu tarafındaki yol","Tuvalet tabelasını izleyin (ilk elektrik lambası alanının önü)"]},
+ wc5:{ko:["소주방","동쪽 담장 쪽으로","경복궁관리소 옆 (건춘문 북쪽)"],en:["Sojubang (Royal Kitchen)","Toward the east wall","Next to the palace management office (north of Geonchunmun)"],zh:["烧厨房","往东墙方向","景福宫管理所旁（建春门北侧）"],ja:["焼厨房","東の塀の方へ","景福宮管理所の横（建春門の北）"],ar:["سوجوبانغ (المطبخ الملكي)","نحو السور الشرقي","بجوار مكتب إدارة القصر (شمال غونتشونمون)"],fa:["سوجوبانگ (آشپزخانه سلطنتی)","به سمت دیوار شرقی","کنار دفتر مدیریت کاخ (شمال گونچون‌مون)"],tr:["Sojubang (Saray Mutfağı)","Doğu duvarına doğru","Saray yönetim ofisinin yanı (Geonchunmun'un kuzeyi)"]},
+ wc6:{ko:["국립민속박물관","박물관 건물 밖 북동쪽","전통문화배움터 옆"],en:["National Folk Museum","Outside the building, to the northeast","Next to the Traditional Culture Center"],zh:["国立民俗博物馆","博物馆建筑外东北侧","传统文化学习馆旁"],ja:["国立民俗博物館","建物の外、北東側","伝統文化学び舎の横"],ar:["المتحف الوطني للتراث الشعبي","خارج المبنى نحو الشمال الشرقي","بجوار مركز الثقافة التقليدية"],fa:["موزه ملی فرهنگ عامه","بیرون ساختمان، سمت شمال‌شرقی","کنار مرکز فرهنگ سنتی"],tr:["Ulusal Halk Müzesi","Binanın dışında, kuzeydoğuya","Geleneksel Kültür Merkezi'nin yanı"]},
+ wc7:{ko:["국립민속박물관","북쪽 골목으로","볕들재와 어린이박물관 사이"],en:["National Folk Museum","Take the lane to the north","Between Byeotdeuljae and the Children's Museum"],zh:["国立民俗博物馆","往北边的小巷走","Byeotdeuljae 与儿童博物馆之间"],ja:["国立民俗博物館","北側の路地へ","ビョットゥルジェとこども博物館の間"],ar:["المتحف الوطني للتراث الشعبي","اسلك الزقاق شمالاً","بين بيوتدولجاي ومتحف الأطفال"],fa:["موزه ملی فرهنگ عامه","از کوچه سمت شمال بروید","بین بیوت‌دول‌جه و موزه کودکان"],tr:["Ulusal Halk Müzesi","Kuzeydeki ara sokağa girin","Byeotdeuljae ile Çocuk Müzesi arasında"]}
+};
+// Facilities at each restroom, shown as small tags in every language (from the field notes)
+const FAC={wc1:["acc","nurse"],wc2:["acc","diaper"],wc3:["acc","diaper"],wc4:["acc","diaper"],wc5:["acc","diaper"],wc6:["out"],wc7:["out"]};
+const FACL={acc:{ko:"장애인 화장실",en:"Accessible",zh:"无障碍洗手间",ja:"多目的トイレ",ar:"مناسب لذوي الإعاقة",fa:"مناسب افراد دارای معلولیت",tr:"Engelli tuvaleti"},
+ diaper:{ko:"기저귀 교환대",en:"Diaper table",zh:"尿布台",ja:"おむつ交換台",ar:"طاولة تغيير الحفاضات",fa:"میز تعویض پوشک",tr:"Bebek bezi masası"},
+ nurse:{ko:"수유실 (1층)",en:"Nursing room (1F)",zh:"哺乳室（1层）",ja:"授乳室（1階）",ar:"غرفة رضاعة (الطابق الأول)",fa:"اتاق شیردهی (طبقه ۱)",tr:"Emzirme odası (1. kat)"},
+ out:{ko:"박물관 건물 밖",en:"Outside the museum building",zh:"博物馆建筑外",ja:"博物館の建物の外",ar:"خارج مبنى المتحف",fa:"بیرون ساختمان موزه",tr:"Müze binasının dışında"}};
+function facHtml(w){const f=FAC[w.id];if(!f||!f.length)return "";return `<div class="facs">${f.map(x=>`<span class="pill soft">${esc(FACL[x][lang]||FACL[x].en)}</span>`).join("")}</div>`}
+function wayHtml(w){const g=WAY[w.id];if(!g)return "";const st=g[lang]||g.en;return `<div class="way"><b>${esc(WAYL[lang])}</b>${st.map(x=>`<span>${esc(x)}</span>`).join(`<i aria-hidden="true">${lang==="ar"||lang==="fa"?"‹":"›"}</i>`)}</div>`}
 const WCP={ko:"고른 화장실",en:"Selected restroom",zh:"选中的洗手间",ja:"選んだトイレ",ar:"دورة المياه المختارة",fa:"سرویس بهداشتی انتخاب‌شده",tr:"Seçilen tuvalet"};
 const WCN={ko:n=>`화장실 ${n}곳`,en:n=>`${n} restrooms`,zh:n=>`${n}处洗手间`,ja:n=>`トイレ ${n}か所`,ar:n=>`${n} دورات مياه`,fa:n=>`${n} سرویس بهداشتی`,tr:n=>`${n} tuvalet`};
 function renderAnswer(){
@@ -834,8 +858,8 @@ function renderAnswer(){
     if(dbOK===false&&!toilets.length){big="—";meta=L.noWc}
     else if(!toilets.length){big="—";meta=L.noWc}
     else if(!shownWc()){big=WCN[lang](toilets.length);meta=L.needMe}
-    else{const n=shownWc();if(n.picked)k=WCP[lang];const m=Math.round((n.d||0)/10)*10||10;big=wcLabel(n.w)+(n.w.verified?"":` <span class="pill soft">${L.unver}</span>`);meta=n.d!=null?L.line(dirOf(me,n.w),m,walkMin(n.d)):L.needMe;
-      xg=`<div class="row">${routeBtn("경복궁 화장실 ("+nearestLandmark(n.w).ko+" 근처)",n.w.lat,n.w.lon)}</div>`;{const nt=lang==="ko"?n.w.note:(n.w.noteEn||n.w.note);if(nt)meta+=`<br>${esc(nt)}`}}
+    else{const n=shownWc();if(n.picked)k=WCP[lang];const m=Math.round((n.d||0)/10)*10||10;big=wcLabel(n.w)+(n.w.verified?"":` <span class="pill soft">${L.unver}</span>`);meta=wayHtml(n.w)+(n.d!=null?L.line(dirOf(me,n.w),m,walkMin(n.d)):L.needMe);
+      xg=`<div class="row">${routeBtn("경복궁 화장실 ("+nearestLandmark(n.w).ko+" 근처)",n.w.lat,n.w.lon)}</div>`;meta+=facHtml(n.w)}
   }else if(target==="exit"){
     k=L.exit;
     if(!me){big=P.filter(p=>p.exit).map(short).join(" · ");meta=L.needMe;xg=P.filter(p=>p.exit).map(p=>exitGuide(p,false).replace('<b>',`<b>${esc(short(p))}</b> · <b>`)).join("")}
