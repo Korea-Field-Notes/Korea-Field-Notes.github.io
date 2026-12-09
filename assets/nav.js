@@ -105,6 +105,7 @@ var css = ""
 + ".kfn-list small{font-size:12px;color:var(--kfn-muted);font-weight:400}"
 + ".kfn-req{padding:6px 10px;border:1px dashed var(--kfn-line);border-radius:10px;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}"
 + ".kfn-req i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--kfn-yellow);align-self:center;flex:none}"
++ "img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}"
 + ".kfn-copy{max-width:680px;margin:20px auto 0;padding:0 8px 10px;text-align:center;font-size:12px;line-height:1.5;color:var(--kfn-muted)}"
 + ".kfn-priv{font-size:12.5px;color:var(--kfn-muted)!important;text-decoration:underline!important}"
 + ".kfn-none{color:var(--kfn-muted);font-size:13.5px;padding:0 10px}"
@@ -188,5 +189,8 @@ function build(){
   document.addEventListener("kfn:requests", render);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 }
+// Photos: no right-click "Save image", no long-press menu, no drag-and-drop saving.
+document.addEventListener("contextmenu", function(e){ if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
