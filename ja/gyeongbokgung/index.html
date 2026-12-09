@@ -756,8 +756,11 @@ function drawMap(){
 
   // toilets
   const nearest=nearestWc();
+  // a WC box drawn on the wall line looks like it is outside the palace: keep every box fully inside the wall
+  const wallSpan=y=>{const xs=[];for(let i=0;i<wall.length;i++){const[a1,o1]=wall[i],[a2,o2]=wall[(i+1)%wall.length],y1=Y(a1),y2=Y(a2);if(y1!==y2&&(y-y1)*(y-y2)<=0)xs.push(X(o1)+(X(o2)-X(o1))*(y-y1)/(y2-y1))}return xs.length>1?[Math.min(...xs),Math.max(...xs)]:null};
+  const inside=(x,y)=>{const r=wallSpan(y);return r?Math.min(Math.max(x,r[0]+26),r[1]-26):x};
   for(const w of toilets){
-    const x=X(w.lon), y=Y(w.lat);
+    const y=Y(w.lat), x=inside(X(w.lon),y); w._x=x;
     const gg=el("g",{class:`wc${w.verified?"":" unver"}${selWc===w.id?" sel":""}`,"data-id":w.id,tabindex:"0",role:"button","aria-label":wcLabel(w)});
     el("rect",{x:x-17,y:y-14,width:34,height:28,rx:6},gg);
     el("text",{x,y:y+5,"text-anchor":"middle"},gg).textContent="WC";
@@ -768,8 +771,9 @@ function drawMap(){
   if(target==="wc"&&nearest)tp=nearest.w;
   else if(target==="exit"&&me)tp=nearestExit();
   else if(tgt)tp=tgt; else if(target==="ceremony")tp=c;
-  if(tp){el("circle",{class:"ring",cx:X(tp.lon),cy:Y(tp.lat),r:30})}
-  if(me&&tp){el("line",{class:"route",x1:X(me.lon),y1:Y(me.lat),x2:X(tp.lon),y2:Y(tp.lat)})}
+  const tx=tp?(target==="wc"&&tp._x!==undefined?tp._x:X(tp.lon)):0;
+  if(tp){el("circle",{class:"ring",cx:tx,cy:Y(tp.lat),r:30})}
+  if(me&&tp){el("line",{class:"route",x1:X(me.lon),y1:Y(me.lat),x2:tx,y2:Y(tp.lat)})}
   if(me){const mg=el("g",{class:"me"});el("circle",{class:"r",cx:X(me.lon),cy:Y(me.lat),r:26},mg);el("circle",{class:"c",cx:X(me.lon),cy:Y(me.lat),r:11},mg)}
 }
 
