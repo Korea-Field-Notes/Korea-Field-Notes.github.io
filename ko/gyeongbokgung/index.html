@@ -705,7 +705,7 @@ let lang="ko";
 try{const s=localStorage.getItem("gbg-lang");if(s&&T[s])lang=s;else{const nl=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase().slice(0,2);lang=T[nl]?nl:"en"}}catch(e){const nl=(navigator.language||"en").toLowerCase().slice(0,2);lang=T[nl]?nl:"en"}
 if(window.KFN_LANG&&T[window.KFN_LANG])lang=window.KFN_LANG;
 let me=null, target="wc", toilets=[], dbOK=null, isOwner=false, tool="none", selWc=null, asks={};
-let pickWc=null, zoomOff=false; // restroom tapped on the map; map zoom turned off by the visitor
+let pickWc=null; // restroom tapped on the map
 let db=null, halal=[], drafts={}, spots=[], today=null, fbDocs=[], userCap=null;
 
 const $=id=>document.getElementById(id);
@@ -775,15 +775,6 @@ function drawMap(){
   if(tp){el("circle",{class:"ring",cx:tx,cy:Y(tp.lat),r:30})}
   if(me&&tp){el("line",{class:"route",x1:X(me.lon),y1:Y(me.lat),x2:tx,y2:Y(tp.lat)})}
   if(me){const mg=el("g",{class:"me"});el("circle",{class:"r",cx:X(me.lon),cy:Y(me.lat),r:26},mg);el("circle",{class:"c",cx:X(me.lon),cy:Y(me.lat),r:11},mg)}
-  // restroom chosen: zoom the map to you and that restroom so the buildings in between are easy to read (same shape, so the page does not jump)
-  let vb=[0,0,W,H];
-  if(target==="wc"&&tp&&!zoomOff){
-    const xs=[tx],ys=[Y(tp.lat)];if(me){xs.push(X(me.lon));ys.push(Y(me.lat))}
-    const asp=W/H,pad=90,cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
-    let w=Math.max(380,Math.max(...xs)-Math.min(...xs)+pad*2,(Math.max(...ys)-Math.min(...ys)+pad*2)*asp);w=Math.min(w,W);const h=w/asp;
-    vb=[Math.min(Math.max(cx-w/2,0),W-w),Math.min(Math.max(cy-h/2,0),H-h),w,h];
-  }
-  svg.setAttribute("viewBox",vb.map(v=>v.toFixed(0)).join(" "));
 }
 
 function svgPoint(ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return toLL(p.x,p.y)}
@@ -793,7 +784,7 @@ svg.addEventListener("click",ev=>{
   if(isOwner&&tool==="move"&&selWc){moveWc(selWc,ll);return}
   me=ll; render();
 });
-function onWcClick(id){pickWc=id;zoomOff=false;
+function onWcClick(id){pickWc=id;
   if(isOwner&&$("admin").hidden===false&&(tool!=="none"||true)){selWc=selWc===id?null:id; if(!selWc&&tool==="move")setTool("none");}
   target="wc"; render();
 }
@@ -832,9 +823,6 @@ function exitGuide(p,btns){
   return `<div class="meta"><b>${esc(pickL(g.dir))}</b> · ${esc(pickL(g.out))}</div>`+(btns?mapBtns(g.q[0],g.q[1]):"");
 }
 const WCP={ko:"고른 화장실",en:"Selected restroom",zh:"选中的洗手间",ja:"選んだトイレ",ar:"دورة المياه المختارة",fa:"سرویس بهداشتی انتخاب‌شده",tr:"Seçilen tuvalet"};
-const ZM={on:{},off:{}};
-Object.assign(ZM.on,{ko:"화장실 쪽 크게 보기",en:"Zoom in on the restroom",zh:"放大洗手间附近",ja:"トイレ周辺を拡大",ar:"تكبير منطقة دورة المياه",fa:"بزرگ‌نمایی اطراف سرویس",tr:"Tuvalete yakınlaştır"});
-Object.assign(ZM.off,{ko:"전체 지도 보기",en:"Show the whole map",zh:"查看整张地图",ja:"地図全体を表示",ar:"عرض الخريطة كاملة",fa:"نمایش کل نقشه",tr:"Haritanın tamamını göster"});
 const WCN={ko:n=>`화장실 ${n}곳`,en:n=>`${n} restrooms`,zh:n=>`${n}处洗手间`,ja:n=>`トイレ ${n}か所`,ar:n=>`${n} دورات مياه`,fa:n=>`${n} سرویس بهداشتی`,tr:n=>`${n} tuvalet`};
 function renderAnswer(){
   if(target==="halal"){renderHalal();return}
@@ -847,7 +835,7 @@ function renderAnswer(){
     else if(!toilets.length){big="—";meta=L.noWc}
     else if(!shownWc()){big=WCN[lang](toilets.length);meta=L.needMe}
     else{const n=shownWc();if(n.picked)k=WCP[lang];const m=Math.round((n.d||0)/10)*10||10;big=wcLabel(n.w)+(n.w.verified?"":` <span class="pill soft">${L.unver}</span>`);meta=n.d!=null?L.line(dirOf(me,n.w),m,walkMin(n.d)):L.needMe;
-      xg=`<div class="row">${routeBtn("경복궁 화장실 ("+nearestLandmark(n.w).ko+" 근처)",n.w.lat,n.w.lon)}<button type="button" class="btn" id="zoomBtn">${esc(zoomOff?ZM.on[lang]:ZM.off[lang])}</button></div>`;{const nt=lang==="ko"?n.w.note:(n.w.noteEn||n.w.note);if(nt)meta+=`<br>${esc(nt)}`}}
+      xg=`<div class="row">${routeBtn("경복궁 화장실 ("+nearestLandmark(n.w).ko+" 근처)",n.w.lat,n.w.lon)}</div>`;{const nt=lang==="ko"?n.w.note:(n.w.noteEn||n.w.note);if(nt)meta+=`<br>${esc(nt)}`}}
   }else if(target==="exit"){
     k=L.exit;
     if(!me){big=P.filter(p=>p.exit).map(short).join(" · ");meta=L.needMe;xg=P.filter(p=>p.exit).map(p=>exitGuide(p,false).replace('<b>',`<b>${esc(short(p))}</b> · <b>`)).join("")}
@@ -873,8 +861,7 @@ function renderChips(){
   const sel=$("allsel");
   sel.innerHTML=`<option value="">${esc(L.all)}</option>`+P.map(p=>`<option value="${p.id}"${target===p.id?" selected":""}>${esc(name(p))}</option>`).join("");
 }
-$("chips").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;if(target==="wc"){pickWc=null;zoomOff=false}render()});
-$("answer").addEventListener("click",e=>{if(e.target.closest("#zoomBtn")){zoomOff=!zoomOff;render()}});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;if(target==="wc")pickWc=null;render()});
 $("moreInfo").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;render();try{$("answer").scrollIntoView({block:"start"})}catch(_){}});
 $("allsel").addEventListener("change",e=>{if(e.target.value){target=e.target.value;render()}});
 
