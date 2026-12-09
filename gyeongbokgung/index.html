@@ -172,6 +172,13 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
 .pill.soft{background:var(--court);color:var(--ink)}
 .maphint{background:var(--surface)}
 .backhome{font-weight:700}
+.ph{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px 0 0;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.ph figure{margin:0;flex:0 0 74%;max-width:340px;scroll-snap-align:start}
+.ph.one figure{flex-basis:100%;max-width:100%}
+.ph img{display:block;width:100%;height:260px;object-fit:cover;border-radius:12px;background:var(--surface)}
+.ph.one img{height:auto;max-height:440px;object-fit:contain;width:auto;max-width:100%}
+.ph figcaption{font-size:13px;line-height:1.45;color:var(--ink);margin-top:5px}
+.phn{font-size:12px;color:var(--muted);margin:2px 0 0}
 </style>
 <script src="../assets/nav.js?v=39e63285" data-root="../" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
 <style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
@@ -559,6 +566,7 @@ function renderNext(){
       ${pickL(s.route)?`<div class="meta">${esc(pickL(s.route))}</div>`:""}
       ${pickL(s.tip)?`<div class="meta">⚠ ${esc(pickL(s.tip))}</div>`:""}
       ${s.status==="verified"&&s.checkedAt?`<div class="meta">${esc(HL[lang].checked(s.checkedAt))}</div>`:""}
+      ${phHtml(s.id)}
       ${mapBtns(q.ko||(s.name&&s.name.ko),q.en||(s.name&&s.name.en),{lat:s.lat,lon:s.lon})}</li>`;
   }).join("");
   a.innerHTML=`<div class="k">${esc(n.chip)}</div><div class="big">${esc(n.title)}</div>`+(list.length?`<ul class="hlist">${items}</ul>`:`<div class="meta">${esc(n.none)}</div>`)+`<p class="fine">${esc(n.mapTip)}</p>`;
@@ -655,6 +663,9 @@ const PF={"ko": {"sub": "경복궁에서 자주 받는 질문들을 모아 둔 �
 // Paste your Google Form link here to show the question buttons and form link. Leave empty to hide them.
 const FEEDBACK_URL=(window.KFN&&window.KFN.SUGGEST)||"";
 const BK={"ko": "한국 여행 현장 메모", "en": "Korea Field Notes", "zh": "韩国旅行现场笔记", "ja": "韓国旅行・現地メモ", "ar": "ملاحظات ميدانية عن كوريا", "fa": "یادداشت‌های میدانی کره", "tr": "Kore Saha Notları"};
+const PH={"gwanghwamun": [{"f": "gwanghwamun.jpg", "w": 1400, "h": 1050, "c": {"ko": "궁 안쪽에서 본 광화문", "en": "Gwanghwamun Gate, seen from inside the palace", "zh": "从宫内看光化门", "ja": "宮の内側から見た光化門", "ar": "بوابة غوانغهوامون من داخل القصر", "fa": "دروازه گوانگ‌هوامون از داخل کاخ", "tr": "Saray içinden Gwanghwamun Kapısı"}}], "geunjeongjeon": [{"f": "geunjeongjeon.jpg", "w": 1400, "h": 1050, "c": {"ko": "근정전", "en": "Geunjeongjeon Hall", "zh": "勤政殿", "ja": "勤政殿", "ar": "قاعة غونجونغجون", "fa": "تالار گئونجونگ‌جون", "tr": "Geunjeongjeon Salonu"}}], "palacemuseum": [{"f": "palacemuseum-hours.jpg", "w": 1050, "h": 1400, "c": {"ko": "국립고궁박물관 입구의 관람 안내판", "en": "Visiting hours sign at the National Palace Museum entrance", "zh": "国立古宫博物馆入口的参观指南", "ja": "国立古宮博物館入口の観覧案内板", "ar": "لافتة مواعيد الزيارة عند مدخل المتحف الوطني للقصر", "fa": "تابلوی ساعات بازدید در ورودی موزه ملی کاخ", "tr": "Ulusal Saray Müzesi girişindeki ziyaret saatleri tabelası"}}], "bukchon": [{"f": "bukchon-1-wall.jpg", "w": 1050, "h": 1400, "c": {"ko": "① 경복궁 동쪽 돌담길을 따라 걸어요", "en": "① Walk along the palace's east stone wall", "zh": "① 沿着景福宫东侧石墙走", "ja": "① 景福宮の東側の石垣沿いに歩きます", "ar": "① امشِ بمحاذاة السور الحجري الشرقي للقصر", "fa": "① کنار دیوار سنگی شرقی کاخ راه بروید", "tr": "① Sarayın doğu taş duvarı boyunca yürüyün"}}, {"f": "bukchon-2-cross.jpg", "w": 1400, "h": 1050, "c": {"ko": "② 횡단보도로 큰길을 건너요", "en": "② Cross the main road at the crosswalk", "zh": "② 走人行横道过大马路", "ja": "② 横断歩道で大通りを渡ります", "ar": "② اعبر الشارع الرئيسي من ممر المشاة", "fa": "② از خط عابر پیاده از خیابان اصلی رد شوید", "tr": "② Ana caddeyi yaya geçidinden geçin"}}, {"f": "bukchon-3-alley.jpg", "w": 1050, "h": 1400, "c": {"ko": "③ 동쪽 골목으로 올라가요", "en": "③ Head up the alleys to the east", "zh": "③ 往东边的小巷走上去", "ja": "③ 東側の路地を上っていきます", "ar": "③ اصعد عبر الأزقة شرقاً", "fa": "③ از کوچه‌های سمت شرق بالا بروید", "tr": "③ Doğudaki ara sokaklardan yukarı çıkın"}}, {"f": "bukchon-4-redzone.jpg", "w": 1050, "h": 1400, "c": {"ko": "레드존 안내판: 17:00~다음 날 10:00 관광객 방문 제한, 과태료 10만 원", "en": "Red Zone sign: no tourist visits 17:00–10:00, fine KRW 100,000", "zh": "红色区域告示：17:00至次日10:00限制游客进入，罚款10万韩元", "ja": "レッドゾーン案内板：17:00〜翌10:00は観光客の訪問制限、過料10万ウォン", "ar": "لافتة المنطقة الحمراء: يُمنع دخول السياح من 17:00 حتى 10:00، والغرامة 100,000 وون", "fa": "تابلوی منطقه قرمز: ورود گردشگران از ۱۷:۰۰ تا ۱۰:۰۰ ممنوع، جریمه ۱۰۰٬۰۰۰ وون", "tr": "Kırmızı Bölge tabelası: 17:00–10:00 arası turist ziyareti yasak, ceza 100.000 KRW"}}, {"f": "bukchon-5-hanok.jpg", "w": 1050, "h": 1400, "c": {"ko": "북촌 한옥 골목", "en": "A hanok alley in Bukchon", "zh": "北村韩屋小巷", "ja": "北村の韓屋の路地", "ar": "زقاق بيوت الهانوك في بوكتشون", "fa": "کوچه‌ای با خانه‌های هانوک در بوکچون", "tr": "Bukchon'da bir hanok sokağı"}}, {"f": "bukchon-6-hanok.jpg", "w": 1050, "h": 1400, "c": {"ko": "주민이 사는 골목이에요. 조용히 다녀 주세요", "en": "People live here. Please keep your voice down", "zh": "这里有居民居住，请保持安静", "ja": "住民が暮らす路地です。お静かに", "ar": "يسكن الناس هنا، يُرجى خفض الصوت", "fa": "اینجا مردم زندگی می‌کنند؛ لطفاً آرام باشید", "tr": "Burada insanlar yaşıyor, lütfen sessiz olun"}}]};
+const PHN={"ko": "사진은 2026년 11월에 직접 찍었어요.", "en": "Photos taken on site in November 2026.", "zh": "照片为2026年11月现场拍摄。", "ja": "写真は2026年11月に現地で撮影しました。", "ar": "التُقطت الصور في الموقع في نوفمبر 2026.", "fa": "عکس‌ها در نوامبر ۲۰۲۶ در محل گرفته شده‌اند.", "tr": "Fotoğraflar Kasım 2026'da yerinde çekildi."};
+function phHtml(id){const l=PH[id];if(!l)return "";const c=p=>p.c[lang]||p.c.en;return `<div class="ph${l.length===1?" one":""}">`+l.map(p=>`<figure><a href="../assets/gyeongbokgung/${p.f}" target="_blank" rel="noopener"><img src="../assets/gyeongbokgung/${p.f}" alt="${esc(c(p))}" loading="lazy" width="${p.w}" height="${p.h}"></a><figcaption>${esc(c(p))}</figcaption></figure>`).join("")+`</div><p class="phn">${esc(PHN[lang]||PHN.en)}</p>`}
 const CER=[ // KST
  {h:10,m:0,dur:20,k:"change"},{h:11,m:0,dur:5,k:"watch"},{h:13,m:0,dur:5,k:"watch"},{h:14,m:0,dur:20,k:"change"}];
 
@@ -773,7 +784,7 @@ function renderAnswer(){
   }
   const gp=target==="wc"?(me&&toilets.length?nearestWc().w:null):target==="exit"?(me?nearestExit():null):byId[target];
   const gl=(gp&&gp.id!=="gwanghwamun")?`<div class="meta">${HL[lang].fromG(r10(dist(G,gp)),walkMin(dist(G,gp)),false)}</div>`:"";
-  a.innerHTML=(k?`<div class="k">${esc(k)}</div>`:"")+`<div class="big">${big}</div><div class="meta">${meta}</div>${gl}<div class="meta" style="font-size:12.5px">${esc(L.axis)}</div>`;
+  a.innerHTML=(k?`<div class="k">${esc(k)}</div>`:"")+`<div class="big">${big}</div><div class="meta">${meta}</div>${gl}<div class="meta" style="font-size:12.5px">${esc(L.axis)}</div>`+phHtml(target);
 }
 
 function renderChips(){
