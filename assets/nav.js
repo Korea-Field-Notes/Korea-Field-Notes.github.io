@@ -1,4 +1,4 @@
-/* Korea Field Notes — shared site data + side list of record pages.
+/* Gabwasseo (가봤어) — shared site data + side list of record pages.
    Edit the three settings below to update every page at once. */
 (function(){
 "use strict";
@@ -30,13 +30,13 @@ var COUNTER = {project:"kfn-counter", key:"AIzaSyBs6U9DUu7v7CFMdtHh0deyfq4tvY4GI
 
 
 var L = {
-  ko:{visits:"누적 방문 {n}",copy:"글과 사진은 허락 없이 가져다 쓸 수 없어요.",theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"한국 여행 현장 메모",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
-  en:{visits:"Total visits: {n}",copy:"Text and photos may not be reused without permission.",theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Korea Field Notes",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
-  zh:{visits:"累计访问 {n}",copy:"未经许可，请勿转载本站文字和照片。",theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"韩国旅行现场笔记",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
-  ja:{visits:"累計訪問数 {n}",copy:"文章と写真の無断転載はご遠慮ください。",theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"韓国旅行・現地メモ",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
-  ar:{visits:"إجمالي الزيارات: {n}",copy:"لا يجوز إعادة استخدام النصوص والصور دون إذن.",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"ملاحظات ميدانية عن كوريا",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
-  fa:{visits:"مجموع بازدیدها: {n}",copy:"استفاده از متن‌ها و عکس‌ها بدون اجازه مجاز نیست.",theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"یادداشت‌های میدانی کره",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
-  tr:{visits:"Toplam ziyaret: {n}",copy:"Metinler ve fotoğraflar izinsiz kullanılamaz.",theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Kore Saha Notları",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
+  ko:{visits:"누적 방문 {n}",copy:"글과 사진은 허락 없이 가져다 쓸 수 없어요.",theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"가봤어",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
+  en:{visits:"Total visits: {n}",copy:"Text and photos may not be reused without permission.",theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Gabwasseo",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
+  zh:{visits:"累计访问 {n}",copy:"未经许可，请勿转载本站文字和照片。",theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"Gabwasseo",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
+  ja:{visits:"累計訪問数 {n}",copy:"文章と写真の無断転載はご遠慮ください。",theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"Gabwasseo",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
+  ar:{visits:"إجمالي الزيارات: {n}",copy:"لا يجوز إعادة استخدام النصوص والصور دون إذن.",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"Gabwasseo",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
+  fa:{visits:"مجموع بازدیدها: {n}",copy:"استفاده از متن‌ها و عکس‌ها بدون اجازه مجاز نیست.",theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"Gabwasseo",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
+  tr:{visits:"Toplam ziyaret: {n}",copy:"Metinler ve fotoğraflar izinsiz kullanılamaz.",theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Gabwasseo",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
 };
 
 var me = document.currentScript;
@@ -227,7 +227,7 @@ function build(){
     html += "<a class=\"kfn-priv\" href=\"" + ROOT + "privacy/\">" + esc(t.privacy) + "</a>";
     side.innerHTML = html;
     var y = new Date().getFullYear();
-    copy.textContent = "\u00a9 " + (y > 2026 ? "2026\u2013" + y : "2026") + " Korea Field Notes. " + t.copy;
+    copy.textContent = "\u00a9 " + (y > 2026 ? "2026\u2013" + y : "2026") + " Gabwasseo. " + t.copy;
     side.setAttribute("aria-label", t.menu);
     var showN = visits !== null && visits >= COUNTER.SHOW_AT;
     vis.hidden = !showN;

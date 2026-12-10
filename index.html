@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="UBk_15TmSUoKbnb9QCOxQuQwv5Ta1JtdRnpZ2ULuUUQ" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Korea Field Notes · 한국 여행 현장 메모</title>
-<meta name="description" content="Personal, unofficial notes on places in Korea, checked on foot: restrooms, ceremony times, exits and practical tips. Suggest a place you are curious about. 직접 걸어 보고 확인한 한국 여행지 개인 메모.">
+<title>Gabwasseo 가봤어 · Korea travel notes, checked in person by a local</title>
+<meta name="description" content="Gabwasseo (가봤어, Korean for “I’ve been there”): personal, unofficial notes on places in Korea, checked on foot: restrooms, ceremony times, exits and practical tips. Suggest a place you are curious about. 직접 걸어 보고 확인한 한국 여행지 개인 메모.">
 <link rel="canonical" href="https://korea-field-notes.github.io/">
 <link rel="alternate" hreflang="ko" href="https://korea-field-notes.github.io/ko/">
 <link rel="alternate" hreflang="en" href="https://korea-field-notes.github.io/en/">
@@ -17,7 +17,9 @@
 <link rel="alternate" hreflang="x-default" href="https://korea-field-notes.github.io/">
 <meta property="og:url" content="https://korea-field-notes.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Korea Field Notes · 한국 여행 현장 메모">
+<meta property="og:site_name" content="Gabwasseo">
+<meta property="og:title" content="Gabwasseo 가봤어 · Korea travel notes, checked in person by a local">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Gabwasseo","alternateName":["가봤어","Gabwasseo Korea"],"url":"https://korea-field-notes.github.io/"}</script>
 <meta property="og:description" content="Personal, unofficial notes on places in Korea, checked on foot. Suggest a place you are curious about.">
 <meta property="og:image" content="https://korea-field-notes.github.io/assets/hero.jpg">
 <meta name="theme-color" content="#2251a8">
@@ -57,6 +59,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15.
 .langs button[aria-pressed="true"]{background:#fff;color:#14213d;border-color:#fff}
 h1{font-weight:900;font-size:clamp(32px,8vw,46px);line-height:1.1;margin:0 0 8px;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .lead{margin:0;font-size:16px;max-width:30em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.tagline{margin:-2px 0 12px;font-size:14px;font-weight:700;letter-spacing:.01em;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .ask{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:16px}
 .askbtn{font-weight:700;font-size:16px;text-decoration:none;color:#fff;background:var(--red);border-radius:999px;padding:12px 22px;box-shadow:0 6px 18px rgba(224,72,47,.35)}
 .askbtn:hover{filter:brightness(1.05)}
@@ -93,18 +96,19 @@ footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;fon
 footer p{margin:0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 </style>
-<script src="assets/nav.js?v=e3cb5b73" data-root=""></script>
+<script src="assets/nav.js?v=a7e42a51" data-root=""></script>
 </head>
 <body>
 <header class="hero gut">
   <div class="wrap topbar" style="width:100%">
-    <span style="display:flex;align-items:center;gap:8px"><span data-kfn-slot></span><span class="brand">Korea Field Notes</span></span>
+    <span style="display:flex;align-items:center;gap:8px"><span data-kfn-slot></span><span class="brand">Gabwasseo</span></span>
     <div class="langs" id="langs" role="group" aria-label="Language">
       <button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ja">日本語</button><button data-l="ar" lang="ar">العربية</button><button data-l="fa" lang="fa">فارسی</button><button data-l="tr" lang="tr">Türkçe</button>
     </div>
   </div>
   <div class="wrap" style="width:100%">
-    <h1 id="title">Korea Field Notes</h1>
+    <h1 id="title">Gabwasseo</h1>
+    <p class="tagline" id="tagline"></p>
     <p class="lead" id="sub"></p>
     <div class="ask" id="askBox" hidden><a class="askbtn" id="askBtn" href="suggest/"></a><span class="asknote" id="askNote"></span></div>
   </div>
@@ -153,13 +157,13 @@ const X={
  tr:{sub:"Kore'de merak ettiğiniz yerleri bana söyleyin. Oraya gidip yerinde kontrol edeceğim ve bu notları birlikte oluşturacağız.",how:"Notları birlikte böyle oluşturuyoruz",steps:["Merak ettiğiniz bir yeri ya da soruyu söyleyin","Oraya gidip yürüyerek kontrol ederim","Kontrol ettiklerimi buraya eklerim"],places:"Şimdiye kadarki yerler",req:"Sıradaki yer (istekleriniz)",reqEmpty:"Henüz istek yok. İlk öneriyi siz yapın!",badge:"Kontrol edilecek",ask:"Bir yer önerin",askNote:"Google ile giriş yaparak yazın ya da giriş yapmadan gönderin."}
 };
 const S={
- ko:{title:"한국 여행 현장 메모",sub:"직접 걸어 보고 확인한 한국 여행지 메모예요. 관광객이 자주 묻는 것들을 정리해 두었어요.",city:"서울 · 종로구",name:"경복궁",desc:"화장실 위치, 수문장 교대식 시간, 출구, 북촌 가는 길",go:"보기",more:"다녀온 곳이 생기면 하나씩 추가할게요.",foot:"개인이 정리한 비공식 메모예요. 어떤 관광 기관과도 관련이 없어요. 마지막 업데이트: 2026년 12월"},
- en:{title:"Korea Field Notes",sub:"Notes on places in Korea that I've walked and checked myself, focused on the questions visitors ask most.",city:"Seoul · Jongno",name:"Gyeongbokgung Palace",desc:"Restrooms, guard ceremony times, exits, walking to Bukchon",go:"Open",more:"I'll add more places as I visit them.",foot:"Personal, unofficial notes. Not affiliated with any tourism organization. Last updated: December 2026"},
- zh:{title:"韩国旅行现场笔记",sub:"这是我亲自走访并确认过的韩国旅游地笔记，整理了游客最常问的问题。",city:"首尔 · 钟路区",name:"景福宫",desc:"洗手间位置、守门将仪式时间、出口、前往北村的路",go:"查看",more:"去过新的地方后会陆续添加。",foot:"个人整理的非官方笔记，与任何旅游机构无关。最后更新：2026年12月"},
- ja:{title:"韓国旅行・現地メモ",sub:"実際に歩いて確認した韓国の観光地のメモです。旅行者によく聞かれることをまとめています。",city:"ソウル・鍾路区",name:"景福宮",desc:"トイレの場所、守門将交代式の時間、出口、北村への行き方",go:"見る",more:"訪れた場所が増えたら、少しずつ追加していきます。",foot:"個人がまとめた非公式のメモで、観光機関とは関係ありません。最終更新：2026年12月"},
- ar:{title:"ملاحظات ميدانية عن كوريا",sub:"ملاحظات عن أماكن في كوريا زرتها وتحققت منها بنفسي، مع التركيز على الأسئلة الأكثر شيوعاً لدى الزوار.",city:"سيول · جونغنو",name:"قصر غيونغبوكغونغ",desc:"دورات المياه، مواعيد مراسم الحرس، المخارج، والطريق إلى بوكتشون",go:"عرض",more:"سأضيف أماكن أخرى كلما زرتها.",foot:"ملاحظات شخصية غير رسمية، لا علاقة لها بأي جهة سياحية. آخر تحديث: ديسمبر 2026"},
- fa:{title:"یادداشت‌های میدانی کره",sub:"یادداشت‌هایی درباره جاهایی در کره که خودم رفته‌ام و بررسی کرده‌ام، با تمرکز بر پرسش‌های پرتکرار گردشگران.",city:"سئول · جونگنو",name:"کاخ گیونگبوک‌گونگ",desc:"سرویس‌های بهداشتی، زمان مراسم نگهبانان، خروجی‌ها و راه بوکچون",go:"دیدن",more:"هر جای تازه‌ای بروم، کم‌کم اضافه می‌کنم.",foot:"یادداشت‌های شخصی و غیررسمی؛ ارتباطی با هیچ نهاد گردشگری ندارد. آخرین به‌روزرسانی: دسامبر 2026"},
- tr:{title:"Kore Saha Notları",sub:"Kore'de bizzat gezip kontrol ettiğim yerler hakkında notlar; ziyaretçilerin en çok sorduğu sorulara odaklanır.",city:"Seul · Jongno",name:"Gyeongbokgung Sarayı",desc:"Tuvaletler, muhafız töreni saatleri, çıkışlar ve Bukchon'a yürüyüş",go:"Gör",more:"Yeni yerler gezdikçe ekleyeceğim.",foot:"Kişisel ve gayriresmî notlar; herhangi bir turizm kurumuyla bağlantısı yoktur. Son güncelleme: Aralık 2026"}
+ ko:{title:"가봤어",tag:"Gabwasseo · 한국인이 직접 가 보고 쓴 여행 메모",sub:"직접 걸어 보고 확인한 한국 여행지 메모예요. 관광객이 자주 묻는 것들을 정리해 두었어요.",city:"서울 · 종로구",name:"경복궁",desc:"화장실 위치, 수문장 교대식 시간, 출구, 북촌 가는 길",go:"보기",more:"다녀온 곳이 생기면 하나씩 추가할게요.",foot:"개인이 정리한 비공식 메모예요. 어떤 관광 기관과도 관련이 없어요. 마지막 업데이트: 2026년 12월"},
+ en:{title:"Gabwasseo",tag:"가봤어 · Korean for “I’ve been there”",sub:"Notes on places in Korea that I've walked and checked myself, focused on the questions visitors ask most.",city:"Seoul · Jongno",name:"Gyeongbokgung Palace",desc:"Restrooms, guard ceremony times, exits, walking to Bukchon",go:"Open",more:"I'll add more places as I visit them.",foot:"Personal, unofficial notes. Not affiliated with any tourism organization. Last updated: December 2026"},
+ zh:{title:"Gabwasseo",tag:"가봤어 · 韩语“我去过”的意思",sub:"这是我亲自走访并确认过的韩国旅游地笔记，整理了游客最常问的问题。",city:"首尔 · 钟路区",name:"景福宫",desc:"洗手间位置、守门将仪式时间、出口、前往北村的路",go:"查看",more:"去过新的地方后会陆续添加。",foot:"个人整理的非官方笔记，与任何旅游机构无关。最后更新：2026年12月"},
+ ja:{title:"Gabwasseo",tag:"가봤어 · 韓国語で「行ってきたよ」",sub:"実際に歩いて確認した韓国の観光地のメモです。旅行者によく聞かれることをまとめています。",city:"ソウル・鍾路区",name:"景福宮",desc:"トイレの場所、守門将交代式の時間、出口、北村への行き方",go:"見る",more:"訪れた場所が増えたら、少しずつ追加していきます。",foot:"個人がまとめた非公式のメモで、観光機関とは関係ありません。最終更新：2026年12月"},
+ ar:{title:"Gabwasseo",tag:"가봤어 · تعني بالكورية «لقد زرتُه»",sub:"ملاحظات عن أماكن في كوريا زرتها وتحققت منها بنفسي، مع التركيز على الأسئلة الأكثر شيوعاً لدى الزوار.",city:"سيول · جونغنو",name:"قصر غيونغبوكغونغ",desc:"دورات المياه، مواعيد مراسم الحرس، المخارج، والطريق إلى بوكتشون",go:"عرض",more:"سأضيف أماكن أخرى كلما زرتها.",foot:"ملاحظات شخصية غير رسمية، لا علاقة لها بأي جهة سياحية. آخر تحديث: ديسمبر 2026"},
+ fa:{title:"Gabwasseo",tag:"가봤어 · در زبان کره‌ای یعنی «رفته‌ام»",sub:"یادداشت‌هایی درباره جاهایی در کره که خودم رفته‌ام و بررسی کرده‌ام، با تمرکز بر پرسش‌های پرتکرار گردشگران.",city:"سئول · جونگنو",name:"کاخ گیونگبوک‌گونگ",desc:"سرویس‌های بهداشتی، زمان مراسم نگهبانان، خروجی‌ها و راه بوکچون",go:"دیدن",more:"هر جای تازه‌ای بروم، کم‌کم اضافه می‌کنم.",foot:"یادداشت‌های شخصی و غیررسمی؛ ارتباطی با هیچ نهاد گردشگری ندارد. آخرین به‌روزرسانی: دسامبر 2026"},
+ tr:{title:"Gabwasseo",tag:"가봤어 · Korecede “oraya gittim” demek",sub:"Kore'de bizzat gezip kontrol ettiğim yerler hakkında notlar; ziyaretçilerin en çok sorduğu sorulara odaklanır.",city:"Seul · Jongno",name:"Gyeongbokgung Sarayı",desc:"Tuvaletler, muhafız töreni saatleri, çıkışlar ve Bukchon'a yürüyüş",go:"Gör",more:"Yeni yerler gezdikçe ekleyeceğim.",foot:"Kişisel ve gayriresmî notlar; herhangi bir turizm kurumuyla bağlantısı yoktur. Son güncelleme: Aralık 2026"}
 };
 let lang;
 try{const s=localStorage.getItem("gbg-lang");if(s&&S[s])lang=s}catch(_){}
@@ -170,7 +174,7 @@ function render(){
   const t=S[lang];
   document.documentElement.lang=lang==="zh"?"zh-CN":lang;
   document.documentElement.dir=(lang==="ar"||lang==="fa")?"rtl":"ltr";
-  $("title").textContent=t.title;$("sub").textContent=t.sub;$("cityG").textContent=t.city;$("nameG").textContent=t.name;
+  $("title").textContent=t.title;$("tagline").textContent=t.tag;$("sub").textContent=t.sub;$("cityG").textContent=t.city;$("nameG").textContent=t.name;
   const x=X[lang];
   $("sub").textContent=x.sub;$("howTitle").textContent=x.how;$("placesTitle").textContent=x.places;$("reqTitle").textContent=x.req;
   $("steps").innerHTML="";x.steps.forEach((st,i)=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent=String(i+1);const sp=document.createElement("span");sp.textContent=st;li.append(b,sp);$("steps").append(li)});
