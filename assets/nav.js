@@ -23,17 +23,20 @@ var PLACES = [
 // Places visitors asked for that are not checked yet, e.g. {ko:"창덕궁 후원", en:"Changdeokgung Secret Garden"}
 // Posts marked "Next to visit" on the board are added to this list automatically.
 var REQUESTS = [];
+// Visit counter: a separate free Firebase project (kept apart from the board so it can never use up the board's quota).
+// Leave project "" to switch counting off. The number appears on pages only once it reaches SHOW_AT.
+var COUNTER = {project:"kfn-counter", key:"AIzaSyBs6U9DUu7v7CFMdtHh0deyfq4tvY4GIBk", SHOW_AT:1000};
 // =====================================
 
 
 var L = {
-  ko:{copy:"글과 사진은 허락 없이 가져다 쓸 수 없어요.",theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"한국 여행 현장 메모",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
-  en:{copy:"Text and photos may not be reused without permission.",theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Korea Field Notes",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
-  zh:{copy:"未经许可，请勿转载本站文字和照片。",theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"韩国旅行现场笔记",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
-  ja:{copy:"文章と写真の無断転載はご遠慮ください。",theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"韓国旅行・現地メモ",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
-  ar:{copy:"لا يجوز إعادة استخدام النصوص والصور دون إذن.",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"ملاحظات ميدانية عن كوريا",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
-  fa:{copy:"استفاده از متن‌ها و عکس‌ها بدون اجازه مجاز نیست.",theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"یادداشت‌های میدانی کره",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
-  tr:{copy:"Metinler ve fotoğraflar izinsiz kullanılamaz.",theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Kore Saha Notları",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
+  ko:{visits:"누적 방문 {n}",copy:"글과 사진은 허락 없이 가져다 쓸 수 없어요.",theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"한국 여행 현장 메모",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
+  en:{visits:"Total visits: {n}",copy:"Text and photos may not be reused without permission.",theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Korea Field Notes",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
+  zh:{visits:"累计访问 {n}",copy:"未经许可，请勿转载本站文字和照片。",theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"韩国旅行现场笔记",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
+  ja:{visits:"累計訪問数 {n}",copy:"文章と写真の無断転載はご遠慮ください。",theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"韓国旅行・現地メモ",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
+  ar:{visits:"إجمالي الزيارات: {n}",copy:"لا يجوز إعادة استخدام النصوص والصور دون إذن.",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"ملاحظات ميدانية عن كوريا",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
+  fa:{visits:"مجموع بازدیدها: {n}",copy:"استفاده از متن‌ها و عکس‌ها بدون اجازه مجاز نیست.",theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"یادداشت‌های میدانی کره",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
+  tr:{visits:"Toplam ziyaret: {n}",copy:"Metinler ve fotoğraflar izinsiz kullanılamaz.",theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Kore Saha Notları",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
 };
 
 var me = document.currentScript;
@@ -80,6 +83,43 @@ function loadNext(){
 }
 loadNext();
 
+// Visit counter. One visit per browser per day (Korea time): reloads and extra pages add nothing.
+// Only a number goes to the counter project: no IP, no ID, no cookie.
+var visits = null;
+function kstDay(){ return new Date(Date.now() + 9*3600000).toISOString().slice(0,10); }
+function setVisits(n){
+  n = Number(n); if (!(n >= 0)) return;
+  visits = n;
+  try { localStorage.setItem("kfn-visits", JSON.stringify({n:n, t:Date.now()})); } catch(_) {}
+  try { document.dispatchEvent(new CustomEvent("kfn:visits")); } catch(_) {}
+}
+function countVisit(){
+  if (!COUNTER.project || !COUNTER.key || !window.fetch) return;
+  var docs = "projects/" + COUNTER.project + "/databases/(default)/documents/";
+  var api = "https://firestore.googleapis.com/v1/" + docs.slice(0,-1);
+  var day = kstDay(), last = null, c = null;
+  try { last = localStorage.getItem("kfn-visit-day"); c = JSON.parse(localStorage.getItem("kfn-visits") || "null"); } catch(_) {}
+  if (last !== day) {
+    try { localStorage.setItem("kfn-visit-day", day); } catch(_) {}
+    // +1 on the running total and on today's tally (the owner sees days in the Firebase console)
+    var inc = function(path){ return {update:{name:docs + path, fields:{}}, updateMask:{fieldPaths:[]},
+      updateTransforms:[{fieldPath:"n", increment:{integerValue:"1"}}]}; };
+    fetch(api + ":commit?key=" + COUNTER.key, {method:"POST", keepalive:true, headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({writes:[inc("stats/total"), inc("days/" + day)]})})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ var t = j && j.writeResults && j.writeResults[0] && j.writeResults[0].transformResults; if (t && t[0]) setVisits(t[0].integerValue); })
+    .catch(function(){});
+  } else if (c && c.n >= COUNTER.SHOW_AT) {
+    // Already counted today: show the saved number, refreshed at most every 10 minutes
+    if (Date.now() - c.t < 600000) { visits = c.n; return; }
+    fetch(api + "/stats/total?key=" + COUNTER.key)
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ if (j && j.fields && j.fields.n) setVisits(j.fields.n.integerValue); })
+    .catch(function(){});
+  }
+}
+countVisit();
+
 var css = ""
 + ":root{--kfn-w:248px;--kfn-bg:#ffffff;--kfn-ink:#0a1226;--kfn-muted:#333d52;--kfn-line:#aab4c6;--kfn-accent:#153f96;--kfn-soft:#e6edf9;--kfn-red:#c9361d;--kfn-yellow:#f5b82e}"
 + "@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]){--kfn-bg:#121a2a;--kfn-ink:#eef2fa;--kfn-muted:#a3adc2;--kfn-line:#2a3550;--kfn-accent:#7aa2f0;--kfn-soft:#1c2740;--kfn-red:#ff7a5c;--kfn-yellow:#f7c650}}"
@@ -108,6 +148,7 @@ var css = ""
 + "html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}"
 + "img{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}"
 + ".kfn-copy{max-width:680px;margin:20px auto 0;padding:0 8px 10px;text-align:center;font-size:12px;line-height:1.5;color:var(--kfn-muted)}"
++ ".kfn-visits{margin:0 auto;padding:0 8px 14px;text-align:center;font-size:12px;color:var(--kfn-muted);font-variant-numeric:tabular-nums}"
 + ".kfn-priv{font-size:12.5px;color:var(--kfn-muted)!important;text-decoration:underline!important}"
 + ".kfn-none{color:var(--kfn-muted);font-size:13.5px;padding:0 10px}"
 + ".kfn-ask{display:block;text-align:center;font-weight:700;color:#fff!important;background:var(--kfn-red);border-radius:999px;padding:10px 14px}"
@@ -141,6 +182,9 @@ function build(){
   // Copyright line at the end of every page (wording follows the page language).
   var copy = document.createElement("p"); copy.className = "kfn-copy";
   document.body.insertBefore(copy, shade);
+  // Total visits, shown under the copyright line once it reaches COUNTER.SHOW_AT
+  var vis = document.createElement("p"); vis.className = "kfn-visits"; vis.hidden = true;
+  document.body.insertBefore(vis, shade);
   document.body.classList.add("kfn-on");
 
   var btn = document.createElement("button"); btn.className = "kfn-menu"; btn.type = "button";
@@ -185,9 +229,13 @@ function build(){
     var y = new Date().getFullYear();
     copy.textContent = "\u00a9 " + (y > 2026 ? "2026\u2013" + y : "2026") + " Korea Field Notes. " + t.copy;
     side.setAttribute("aria-label", t.menu);
+    var showN = visits !== null && visits >= COUNTER.SHOW_AT;
+    vis.hidden = !showN;
+    if (showN) { var num; try { num = visits.toLocaleString(lg === "zh" ? "zh-CN" : lg); } catch(_) { num = String(visits); } vis.textContent = t.visits.replace("{n}", num); }
   }
   render();
   document.addEventListener("kfn:requests", render);
+  document.addEventListener("kfn:visits", render);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 }
 // Photos: no right-click "Save image", no long-press menu, no drag-and-drop saving.
