@@ -135,6 +135,8 @@ var css = ""
 + ".kfn-side a{color:inherit;text-decoration:none}"
 + ".kfn-top{display:flex;justify-content:space-between;align-items:center;gap:8px}"
 + ".kfn-site{font-weight:900;font-size:16px;line-height:1.3}"
++ ".kfn-logo{font-family:\"Fredoka\",\"Jua\",\"Noto Sans KR\",system-ui,sans-serif!important;font-weight:600!important;letter-spacing:.01em!important;text-transform:none!important}"
++ ".kfn-side .kfn-site.kfn-logo{font-size:19px}"
 + ".kfn-close{font:inherit;font-size:13px;border:1px solid var(--kfn-line);background:transparent;color:var(--kfn-ink);border-radius:999px;padding:4px 10px;cursor:pointer}"
 + ".kfn-h{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--kfn-muted);margin:0 0 6px}"
 + ".kfn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}"
@@ -176,6 +178,10 @@ function here(url){
 
 function build(){
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  // Rounded logo font for the site name only: just the letters of "Gabwasseo" and "가봤어" are downloaded (a few KB)
+  var lf = document.createElement("link"); lf.rel = "stylesheet";
+  lf.href = "https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Jua&display=swap&text=" + encodeURIComponent("Gabwasseo\uAC00\uBD24\uC5B4");
+  document.head.appendChild(lf);
   var side = document.createElement("nav"); side.className = "kfn-side"; side.id = "kfnSide";
   var shade = document.createElement("div"); shade.className = "kfn-shade";
   document.body.appendChild(shade); document.body.appendChild(side);
@@ -209,7 +215,7 @@ function build(){
   function render(){
     var lg = langNow(), t = L[lg];
     btn.innerHTML = "<span aria-hidden=\"true\"></span>" + esc(t.menu);
-    var html = "<div class=\"kfn-top\"><a class=\"kfn-site\" href=\"" + LROOT + "\">" + esc(t.site) + "</a><button type=\"button\" class=\"kfn-close\">" + esc(t.close) + "</button></div>";
+    var html = "<div class=\"kfn-top\"><a class=\"kfn-site kfn-logo\" href=\"" + LROOT + "\">" + esc(t.site) + "</a><button type=\"button\" class=\"kfn-close\">" + esc(t.close) + "</button></div>";
     html += "<div><ul class=\"kfn-list\"><li><a href=\"" + LROOT + "\"" + (here("/")&&!PLACES.some(function(p){return here(p.url)})&&!here("suggest/")&&!here("privacy/")?" aria-current=\"page\"":"") + ">" + esc(t.home) + "</a></li></ul></div>";
     html += "<div><p class=\"kfn-h\">" + esc(t.done) + "</p><ul class=\"kfn-list\">";
     PLACES.forEach(function(p){

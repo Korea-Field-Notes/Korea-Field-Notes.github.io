@@ -59,6 +59,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15.
 .langs button[aria-pressed="true"]{background:#fff;color:#14213d;border-color:#fff}
 h1{font-weight:900;font-size:clamp(32px,8vw,46px);line-height:1.1;margin:0 0 8px;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .lead{margin:0;font-size:16px;max-width:30em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+h1.kfn-logo{font-size:clamp(40px,11vw,54px)}
+.brand.kfn-logo{font-size:15px}
 .tagline{margin:-2px 0 12px;font-size:14px;font-weight:700;letter-spacing:.01em;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .ask{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:16px}
 .askbtn{font-weight:700;font-size:16px;text-decoration:none;color:#fff;background:var(--red);border-radius:999px;padding:12px 22px;box-shadow:0 6px 18px rgba(224,72,47,.35)}
@@ -96,18 +98,18 @@ footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;fon
 footer p{margin:0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 </style>
-<script src="../assets/nav.js?v=a7e42a51" data-root="../" data-lang="tr"></script>
+<script src="../assets/nav.js?v=1667fcbe" data-root="../" data-lang="tr"></script>
 </head>
 <body>
 <header class="hero gut">
   <div class="wrap topbar" style="width:100%">
-    <span style="display:flex;align-items:center;gap:8px"><span data-kfn-slot></span><span class="brand">Gabwasseo</span></span>
+    <span style="display:flex;align-items:center;gap:8px"><span data-kfn-slot></span><span class="brand kfn-logo">Gabwasseo</span></span>
     <div class="langs" id="langs" role="group" aria-label="Language">
       <button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="ja">日本語</button><button data-l="ar" lang="ar">العربية</button><button data-l="fa" lang="fa">فارسی</button><button data-l="tr" lang="tr">Türkçe</button>
     </div>
   </div>
   <div class="wrap" style="width:100%">
-    <h1 id="title">Gabwasseo</h1>
+    <h1 id="title" class="kfn-logo">Gabwasseo</h1>
     <p class="tagline" id="tagline"></p>
     <p class="lead" id="sub"></p>
     <div class="ask" id="askBox" hidden><a class="askbtn" id="askBtn" href="../suggest/"></a><span class="asknote" id="askNote"></span></div>
