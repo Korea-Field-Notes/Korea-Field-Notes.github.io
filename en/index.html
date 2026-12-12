@@ -64,6 +64,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15.
 h1{font-weight:900;font-size:clamp(32px,8vw,46px);line-height:1.1;margin:0 0 8px;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .lead{margin:0;font-size:16px;max-width:30em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 h1.kfn-logo{font-size:clamp(48px,13vw,64px);line-height:1}
+/* hanok roof over the site name (same roof as the icon); Korean letters in Gaegu stand taller, so the roof sits higher there */
+h1.kfn-logo{display:inline-block;position:relative;padding-top:20px}
+h1.kfn-logo::before{content:"";position:absolute;left:-6%;right:-6%;top:0;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='78 76 356 92' preserveAspectRatio='none'%3E%3Cpath d='M164 82 Q256 104 348 82 Q346 102 358 110 Q388 144 422 126 Q430 122 432 128 Q424 162 382 164 Q256 174 130 164 Q88 162 80 128 Q82 122 90 126 Q124 144 154 110 Q166 102 164 82Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));pointer-events:none}
+html[lang="ko"] h1.kfn-logo{padding-top:34px}
+html[lang="ko"] h1.kfn-logo::before{top:2px}
 .brand.kfn-logo{font-size:18px;padding:3px 12px}
 .tagline{margin:-2px 0 12px;font-size:14px;font-weight:700;letter-spacing:.01em;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .ask{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:16px}
