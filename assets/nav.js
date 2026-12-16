@@ -20,6 +20,12 @@ var PLACES = [
    name:{ko:"경복궁",en:"Gyeongbokgung Palace",zh:"景福宫",ja:"景福宮",ar:"قصر غيونغبوكغونغ",fa:"کاخ گیونگبوک‌گونگ",tr:"Gyeongbokgung Sarayı"},
    city:{ko:"서울 · 종로구",en:"Seoul · Jongno",zh:"首尔 · 钟路区",ja:"ソウル・鍾路区",ar:"سيول · جونغنو",fa:"سئول · جونگنو",tr:"Seul · Jongno"}}
 ];
+// Shared guides that every place page links to (shown as their own group in the side list).
+var GUIDES = [
+  {id:"transit", url:"transit/",
+   name:{ko:"서울 교통 처음 이용하기",en:"Getting around Seoul",zh:"首尔交通入门",ja:"ソウルの交通ガイド",ar:"التنقل في سيول",fa:"رفت‌وآمد در سئول",tr:"Seul'de ulaşım"},
+   sub:{ko:"교통카드 · 방면 표지 · 출구 · 버스",en:"Cards · signs · exits · buses",zh:"交通卡 · 方向标志 · 出口 · 公交",ja:"交通カード・方面表示・出口・バス",ar:"البطاقات · اللافتات · المخارج · الحافلات",fa:"کارت · تابلوها · خروجی‌ها · اتوبوس",tr:"Kartlar · tabelalar · çıkışlar · otobüs"}}
+];
 // Places visitors asked for that are not checked yet, e.g. {ko:"창덕궁 후원", en:"Changdeokgung Secret Garden"}
 // Posts marked "Next to visit" on the board are added to this list automatically.
 var REQUESTS = [];
@@ -30,13 +36,13 @@ var COUNTER = {project:"kfn-counter", key:"AIzaSyBs6U9DUu7v7CFMdtHh0deyfq4tvY4GI
 
 
 var L = {
-  ko:{visits:"누적 방문 {n}",copy:"글과 사진은 허락 없이 가져다 쓸 수 없어요.",theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"가봤어",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
-  en:{visits:"Total visits: {n}",copy:"Text and photos may not be reused without permission.",theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Gabwasseo",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
-  zh:{visits:"累计访问 {n}",copy:"未经许可，请勿转载本站文字和照片。",theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"Gabwasseo",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
-  ja:{visits:"累計訪問数 {n}",copy:"文章と写真の無断転載はご遠慮ください。",theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"Gabwasseo",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
-  ar:{visits:"إجمالي الزيارات: {n}",copy:"لا يجوز إعادة استخدام النصوص والصور دون إذن.",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"Gabwasseo",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
-  fa:{visits:"مجموع بازدیدها: {n}",copy:"استفاده از متن‌ها و عکس‌ها بدون اجازه مجاز نیست.",theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"Gabwasseo",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
-  tr:{visits:"Toplam ziyaret: {n}",copy:"Metinler ve fotoğraflar izinsiz kullanılamaz.",theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Gabwasseo",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
+  ko:{basics:"공통 안내",transit:"서울 교통 처음 이용하기",visits:"누적 방문 {n}",copy:"글과 사진은 허락 없이 가져다 쓸 수 없어요.",theme:"화면",auto:"자동",light:"밝게",dark:"어둡게",privacy:"개인정보 처리방침",site:"가봤어",home:"처음 화면",done:"기록한 곳",next:"다음에 가 볼 곳",none:"아직 요청이 없어요",ask:"궁금한 곳 알려 주기",menu:"목록",close:"닫기"},
+  en:{basics:"Travel basics",transit:"Getting around Seoul",visits:"Total visits: {n}",copy:"Text and photos may not be reused without permission.",theme:"Theme",auto:"Auto",light:"Light",dark:"Dark",privacy:"Privacy policy",site:"Gabwasseo",home:"Home",done:"Places so far",next:"Next to visit",none:"No requests yet",ask:"Suggest a place",menu:"Menu",close:"Close"},
+  zh:{basics:"通用指南",transit:"首尔交通入门",visits:"累计访问 {n}",copy:"未经许可，请勿转载本站文字和照片。",theme:"显示",auto:"自动",light:"浅色",dark:"深色",privacy:"隐私政策",site:"Gabwasseo",home:"首页",done:"已记录的地方",next:"下一个要去的地方",none:"还没有请求",ask:"推荐一个地方",menu:"目录",close:"关闭"},
+  ja:{basics:"共通ガイド",transit:"ソウルの交通ガイド",visits:"累計訪問数 {n}",copy:"文章と写真の無断転載はご遠慮ください。",theme:"表示",auto:"自動",light:"ライト",dark:"ダーク",privacy:"プライバシーポリシー",site:"Gabwasseo",home:"トップ",done:"記録した場所",next:"次に行く場所",none:"まだリクエストはありません",ask:"気になる場所を教える",menu:"メニュー",close:"閉じる"},
+  ar:{basics:"معلومات أساسية",transit:"التنقل في سيول",visits:"إجمالي الزيارات: {n}",copy:"لا يجوز إعادة استخدام النصوص والصور دون إذن.",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",privacy:"سياسة الخصوصية",site:"Gabwasseo",home:"الرئيسية",done:"الأماكن حتى الآن",next:"الوجهة التالية",none:"لا توجد طلبات بعد",ask:"اقترح مكاناً",menu:"القائمة",close:"إغلاق"},
+  fa:{basics:"راهنمای عمومی",transit:"رفت‌وآمد در سئول",visits:"مجموع بازدیدها: {n}",copy:"استفاده از متن‌ها و عکس‌ها بدون اجازه مجاز نیست.",theme:"نمایش",auto:"خودکار",light:"روشن",dark:"تیره",privacy:"سیاست حفظ حریم خصوصی",site:"Gabwasseo",home:"صفحه اصلی",done:"جاهای ثبت‌شده",next:"مقصد بعدی",none:"هنوز درخواستی نیست",ask:"پیشنهاد یک مکان",menu:"فهرست",close:"بستن"},
+  tr:{basics:"Temel bilgiler",transit:"Seul'de ulaşım",visits:"Toplam ziyaret: {n}",copy:"Metinler ve fotoğraflar izinsiz kullanılamaz.",theme:"Görünüm",auto:"Otomatik",light:"Açık",dark:"Koyu",privacy:"Gizlilik politikası",site:"Gabwasseo",home:"Ana sayfa",done:"Şimdiye kadarki yerler",next:"Sıradaki yer",none:"Henüz istek yok",ask:"Bir yer önerin",menu:"Menü",close:"Kapat"}
 };
 
 var me = document.currentScript;
@@ -46,7 +52,7 @@ var BASEPAD = (me && me.getAttribute("data-base-pad")) || "0px";
 var PLANG = (me && me.getAttribute("data-lang")) || "";
 var LROOT = ROOT + (PLANG ? PLANG + "/" : "");
 // SUGGEST: the on-site board page. FORM_URL stays as the no-sign-in fallback.
-window.KFN = {FORM_URL:FORM_URL, SUGGEST:ROOT + "suggest/", PLACES:PLACES, REQUESTS:REQUESTS};
+window.KFN = {FORM_URL:FORM_URL, SUGGEST:ROOT + "suggest/", PLACES:PLACES, GUIDES:GUIDES, REQUESTS:REQUESTS};
 
 // "Next to visit": posts the site owner marked on the board (status approved + next true).
 // Read-only public query through the Firestore REST API, cached for 3 minutes per tab.
@@ -216,7 +222,12 @@ function build(){
     var lg = langNow(), t = L[lg];
     btn.innerHTML = "<span aria-hidden=\"true\"></span>" + esc(t.menu);
     var html = "<div class=\"kfn-top\"><a class=\"kfn-site kfn-logo\" href=\"" + LROOT + "\">" + esc(t.site) + "</a><button type=\"button\" class=\"kfn-close\">" + esc(t.close) + "</button></div>";
-    html += "<div><ul class=\"kfn-list\"><li><a href=\"" + LROOT + "\"" + (here("/")&&!PLACES.some(function(p){return here(p.url)})&&!here("suggest/")&&!here("privacy/")?" aria-current=\"page\"":"") + ">" + esc(t.home) + "</a></li></ul></div>";
+    html += "<div><ul class=\"kfn-list\"><li><a href=\"" + LROOT + "\"" + (here("/")&&!PLACES.some(function(p){return here(p.url)})&&!here("suggest/")&&!here("privacy/")&&!GUIDES.some(function(g){return here(g.url)})?" aria-current=\"page\"":"") + ">" + esc(t.home) + "</a></li></ul></div>";
+    html += "<div><p class=\"kfn-h\">" + esc(t.basics) + "</p><ul class=\"kfn-list\">";
+    GUIDES.forEach(function(g){
+      html += "<li><a href=\"" + LROOT + g.url + "\"" + (here(g.url)?" aria-current=\"page\"":"") + ">" + esc(g.name[lg]||g.name.en) + "<small>" + esc(g.sub[lg]||g.sub.en) + "</small></a></li>";
+    });
+    html += "</ul></div>";
     html += "<div><p class=\"kfn-h\">" + esc(t.done) + "</p><ul class=\"kfn-list\">";
     PLACES.forEach(function(p){
       html += "<li><a href=\"" + LROOT + p.url + "\"" + (here(p.url)?" aria-current=\"page\"":"") + ">" + esc(p.name[lg]||p.name.en) + "<small>" + esc(p.city[lg]||p.city.en) + "</small></a></li>";

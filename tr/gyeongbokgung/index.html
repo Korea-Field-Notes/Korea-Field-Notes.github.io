@@ -121,6 +121,25 @@ td.done{color:var(--muted);opacity:.72}
 .way i{font-style:normal;font-weight:700;color:var(--accent);margin:0 .4em}
 .facs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .fine{font-size:12.5px;color:var(--muted);margin:0}
+/* getting here */
+.gq{margin:0;font-size:14px;color:var(--muted)}
+.gochips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.gtime{margin:2px 0 0;font-weight:700;font-size:15px}
+.gsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.gsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;position:relative;font-size:15px;line-height:1.45}
+.gsteps li small{display:block;font-size:13px;color:var(--muted)}
+.gsteps li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:16px;top:34px;bottom:-8px;width:3px;background:var(--line);border-radius:2px}
+.gsteps li.gs:not(:last-child)::before{background:var(--lc)}
+.gb{width:34px;height:34px;border-radius:50%;background:var(--lc);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;position:relative;z-index:1}
+.gdot{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-weight:700;background:var(--surface);position:relative;z-index:1}
+.gx{color:var(--muted)}
+.gexit{width:34px;height:34px;border-radius:7px;background:#ffd400;color:#111;display:grid;place-items:center;font-weight:900;font-size:18px;position:relative;z-index:1}
+.gonote{margin:0;font-size:14px;padding:9px 12px;border-radius:10px;background:var(--court)}
+.golink{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--bg)}
+.golink b{color:var(--accent)}
+.gsteps bdi{white-space:nowrap}
 .btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:9px;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.warn{color:var(--red);border-color:var(--red)}
@@ -214,7 +233,7 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
 .phd i.on{background:var(--accent);width:18px;border-radius:4px}
 .phn{font-size:12px;color:var(--muted);margin:4px 0 0}
 </style>
-<script src="../../assets/nav.js?v=be5de19e" data-root="../../" data-lang="tr" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
+<script src="../../assets/nav.js?v=1ca013b1" data-root="../../" data-lang="tr" data-base-pad="max(16px, env(safe-area-inset-left, 0px))"></script>
 <style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
 <body>
@@ -250,6 +269,8 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
     <div class="maphint" id="maphint"></div>
     <svg id="map" role="img" aria-label="Gyeongbokgung map"></svg>
   </div>
+
+  <section class="card" id="getting"></section>
 
   <section class="card" id="cer"></section>
 
@@ -894,6 +915,88 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("button[data-t]
 $("moreInfo").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;target=b.dataset.t;render();try{$("answer").scrollIntoView({block:"start"})}catch(_){}});
 $("allsel").addEventListener("change",e=>{if(e.target.value){target=e.target.value;render()}});
 
+// ---------- getting here (public routes; checked on maps Dec 2026, exits/walks still to be checked on foot) ----------
+const LC={"1":"#0052a4","2":"#00a84d","3":"#ef7c1c","4":"#00a5de","5":"#996cac","A":"#0090d2"};
+const ST={
+ icn:["인천공항","Incheon Airport","仁川机场","仁川空港","مطار إنتشون","فرودگاه اینچئون","Incheon Havalimanı"],
+ gimpo:["김포공항","Gimpo Airport","金浦机场","金浦空港","مطار غيمبو","فرودگاه گیمپو","Gimpo Havalimanı"],
+ gongdeok:["공덕","Gongdeok","孔德","孔徳","غونغدوك","گونگ‌دوک","Gongdeok"],
+ gwanghwamun:["광화문","Gwanghwamun","光化门","光化門","غوانغهوامون","گوانگ‌هوامون","Gwanghwamun"],
+ seoulstn:["서울역","Seoul Station","首尔站","ソウル駅","محطة سيول","ایستگاه سئول","Seul İstasyonu"],
+ jongno3:["종로3가","Jongno 3-ga","钟路3街","鍾路3街","جونغنو 3-غا","جونگنو 3-گا","Jongno 3-ga"],
+ gbg:["경복궁","Gyeongbokgung","景福宫","景福宮","غيونغبوكغونغ","گیونگ‌بوک‌گونگ","Gyeongbokgung"],
+ myeongdong:["명동","Myeongdong","明洞","明洞","ميونغدونغ","میونگ‌دونگ","Myeongdong"],
+ chungmuro:["충무로","Chungmuro","忠武路","忠武路","تشونغمورو","چونگ‌مورو","Chungmuro"],
+ hongik:["홍대입구","Hongik Univ.","弘大入口","弘大入口","هونغدي (جامعة هونغيك)","هونگده (دانشگاه هونگ‌ایک)","Hongik Üniv."],
+ euljiro3:["을지로3가","Euljiro 3-ga","乙支路3街","乙支路3街","أولجيرو 3-غا","اولجیرو 3-گا","Euljiro 3-ga"],
+ gangnam:["강남","Gangnam","江南","江南","غانغنام","گانگنام","Gangnam"],
+ gyodae:["교대","Seoul Nat'l Univ. of Education","教大","教大","غيوداي","گیوده","Gyodae"],
+ ddp:["동대문역사문화공원","Dongdaemun History & Culture Park","东大门历史文化公园","東大門歴史文化公園","حديقة دونغدايمون للتاريخ والثقافة","پارک تاریخ و فرهنگ دونگ‌دمون","Dongdaemun Tarih ve Kültür Parkı"],
+ cityhall:["시청","City Hall","市厅","市庁","سيتي هول","سیتی هال","City Hall"],
+ daehwa:["대화","Daehwa","大化","大化","دايهوا","ده‌هوا","Daehwa"]
+};
+const GO=[
+ {id:"icn",segs:[["A","icn","gongdeok","seoulstn",0],["5","gongdeok","gwanghwamun","gwanghwamun",4]],ex:"2",at:"gwanghwamun",min:80,x:1},
+ {id:"gimpo",segs:[["5","gimpo","gwanghwamun","gwanghwamun",0]],ex:"2",at:"gwanghwamun",min:45,x:0},
+ {id:"seoulstn",segs:[["1","seoulstn","jongno3","cityhall",3],["3","jongno3","gbg","daehwa",2]],ex:"5",at:"gbg",min:20,x:1},
+ {id:"myeongdong",segs:[["4","myeongdong","chungmuro","chungmuro",1],["3","chungmuro","gbg","daehwa",4]],ex:"5",at:"gbg",min:15,x:1},
+ {id:"hongdae",segs:[["2","hongik","euljiro3","cityhall",7],["3","euljiro3","gbg","daehwa",3]],ex:"5",at:"gbg",min:30,x:1},
+ {id:"gangnam",segs:[["2","gangnam","gyodae","gyodae",1],["3","gyodae","gbg","daehwa",13]],ex:"5",at:"gbg",min:40,x:1},
+ {id:"ddp",segs:[["5","ddp","gwanghwamun","gwanghwamun",3]],ex:"2",at:"gwanghwamun",min:15,x:0},
+ {id:"insa",walk:true,min:15}
+];
+const GL={
+ ko:{h:"오는 방법",q:"어디서 출발하세요?",o:{icn:"인천공항",gimpo:"김포공항",seoulstn:"서울역",myeongdong:"명동",hongdae:"홍대",gangnam:"강남",ddp:"동대문 (DDP)",insa:"인사동·북촌"},line:l=>l==="A"?"공항철도":l+"호선",dir:s=>s+" 방면",stops:n=>n+"정거장",xf:s=>s+"에서 갈아타기",ex:(s,n)=>s+"역 "+n+"번 출구",about:(m,x)=>"약 "+m+"분 · "+(x?"환승 "+x+"번":"갈아타지 않아요"),
+  walk:{gbg:"지하 통로로 국립고궁박물관 쪽에 나와요. 궁 입구까지 걸어서 약 5분.",gwanghwamun:"광화문 광장을 지나 정문(광화문)까지 걸어서 약 6분. 수문장 교대식을 보려면 이쪽이 편해요."},
+  note:{icn:"공항철도는 ‘일반열차’를 타요. ‘직통열차’는 표를 따로 사야 하고 서울역까지만 가요. 기후동행카드 단기권은 공항 구간에서 못 써요.",seoulstn:"서울역은 아주 넓어요. 파란색 ‘1호선’ 표지를 따라가세요.",insa:"걸어서 15~20분이면 와요. 지하철로는 안국역(3호선)에서 대화 방면으로 한 정거장 가서 5번 출구로 나와요."},
+  check:"출구와 걷는 시간은 현장에서 다시 확인할 예정이에요. 시간은 대략이에요.",bus:"버스로 오면 ‘경복궁’이나 ‘광화문’ 정류장에서 내려요. 버스 번호는 지도 앱에서 확인하세요.",first:"교통카드나 ‘방면’ 표지가 처음이라면",link:"서울 교통 처음 이용하기"},
+ en:{h:"Getting here",q:"Where are you starting from?",o:{icn:"Incheon Airport",gimpo:"Gimpo Airport",seoulstn:"Seoul Station",myeongdong:"Myeongdong",hongdae:"Hongdae",gangnam:"Gangnam",ddp:"Dongdaemun (DDP)",insa:"Insadong · Bukchon"},line:l=>l==="A"?"AREX":"Line "+l,dir:s=>"toward "+s,stops:n=>n+(n===1?" stop":" stops"),xf:s=>"Change trains at "+s,ex:(s,n)=>s+" Station, Exit "+n,about:(m,x)=>"About "+m+" min · "+(x?x+(x===1?" transfer":" transfers"):"no transfers"),
+  walk:{gbg:"An underground passage brings you out by the National Palace Museum. About a 5-minute walk to the palace entrance.",gwanghwamun:"Walk through Gwanghwamun Square to the main gate (Gwanghwamun), about 6 minutes. Easiest for the guard ceremony."},
+  note:{icn:"Take the AREX “All-stop” train. The “Express” train needs a separate ticket and only goes to Seoul Station. The Climate Card pass doesn't cover the airport section.",seoulstn:"Seoul Station is huge. Follow the blue “Line 1” signs.",insa:"It's a 15–20 minute walk. By subway, take Line 3 from Anguk one stop toward Daehwa and use Exit 5."},
+  check:"Exits and walking times will be checked again on foot. Times are approximate.",bus:"By bus, get off at the “Gyeongbokgung” or “Gwanghwamun” stop. Check bus numbers in a map app.",first:"New to transit cards and the direction signs?",link:"Getting around Seoul"},
+ zh:{h:"怎么来",q:"您从哪里出发？",o:{icn:"仁川机场",gimpo:"金浦机场",seoulstn:"首尔站",myeongdong:"明洞",hongdae:"弘大",gangnam:"江南",ddp:"东大门 (DDP)",insa:"仁寺洞·北村"},line:l=>l==="A"?"机场铁路":l+"号线",dir:s=>s+"方向",stops:n=>n+"站",xf:s=>"在"+s+"换乘",ex:(s,n)=>s+"站 "+n+"号出口",about:(m,x)=>"约"+m+"分钟 · "+(x?"换乘"+x+"次":"不用换乘"),
+  walk:{gbg:"经地下通道出来就在国立古宫博物馆旁边。步行到宫殿入口约5分钟。",gwanghwamun:"穿过光化门广场走到正门（光化门）约6分钟。看守门将交接仪式走这边最方便。"},
+  note:{icn:"机场铁路请坐“普通列车”。“直达列车”要另外买票，而且只到首尔站。气候同行卡短期券不能用于机场区间。",seoulstn:"首尔站非常大，请跟着蓝色的“1号线”标志走。",insa:"步行15～20分钟就到。坐地铁的话，从安国站坐3号线往大化方向一站，从5号出口出来。"},
+  check:"出口和步行时间之后会再去现场确认。时间为大概时间。",bus:"坐公交车的话，在“景福宫”或“光化门”站下车。车号请在地图应用里确认。",first:"第一次用交通卡、看方向标志？",link:"首尔交通入门"},
+ ja:{h:"行き方",q:"どこから出発しますか？",o:{icn:"仁川空港",gimpo:"金浦空港",seoulstn:"ソウル駅",myeongdong:"明洞",hongdae:"弘大",gangnam:"江南",ddp:"東大門 (DDP)",insa:"仁寺洞・北村"},line:l=>l==="A"?"空港鉄道":l+"号線",dir:s=>s+"方面",stops:n=>n+"駅",xf:s=>s+"で乗り換え",ex:(s,n)=>s+"駅 "+n+"番出口",about:(m,x)=>"約"+m+"分 · "+(x?"乗り換え"+x+"回":"乗り換えなし"),
+  walk:{gbg:"地下通路を通ると国立古宮博物館の近くに出ます。宮殿の入口まで歩いて約5分。",gwanghwamun:"光化門広場を通って正門（光化門）まで歩いて約6分。守門将交代式を見るならこちらが便利です。"},
+  note:{icn:"空港鉄道は「一般列車」に乗ります。「直通列車」は別にきっぷが必要で、ソウル駅までしか行きません。気候同行カード短期券は空港区間では使えません。",seoulstn:"ソウル駅はとても広いです。青い「1号線」の表示をたどってください。",insa:"歩いて15～20分です。地下鉄なら安国駅から3号線で大化方面へ1駅、5番出口から出ます。"},
+  check:"出口と歩く時間は、あらためて現地で確認する予定です。時間はおおよそです。",bus:"バスなら「景福宮」か「光化門」の停留所で降ります。バスの番号は地図アプリで確認してください。",first:"交通カードや方面表示が初めてなら",link:"ソウルの交通ガイド"},
+ ar:{h:"كيف تصل",q:"من أين تبدأ رحلتك؟",o:{icn:"مطار إنتشون",gimpo:"مطار غيمبو",seoulstn:"محطة سيول",myeongdong:"ميونغدونغ",hongdae:"هونغدي",gangnam:"غانغنام",ddp:"دونغدايمون (DDP)",insa:"إنسادونغ · بوكتشون"},line:l=>l==="A"?"AREX":"الخط "+l,dir:s=>"باتجاه "+s,stops:n=>n===1?"محطة واحدة":n===2?"محطتان":n+(n<=10?" محطات":" محطة"),xf:s=>"غيّر القطار في "+s,ex:(s,n)=>s+"، المخرج "+n,about:(m,x)=>"نحو "+m+" دقيقة · "+(x?(x===1?"تحويل واحد":x+" تحويلات"):"بلا تحويل"),
+  walk:{gbg:"يوصلك ممر تحت الأرض قرب المتحف الوطني للقصور. نحو 5 دقائق سيراً إلى مدخل القصر.",gwanghwamun:"امشِ عبر ساحة غوانغهوامون إلى البوابة الرئيسية (غوانغهوامون)، نحو 6 دقائق. الأسهل لمشاهدة مراسم الحرس."},
+  note:{icn:"اركب قطار AREX العادي (All-stop). القطار السريع (Express) يحتاج تذكرة منفصلة ويصل إلى محطة سيول فقط. بطاقة المناخ لا تغطي جزء المطار.",seoulstn:"محطة سيول كبيرة جداً. اتبع لافتات «الخط 1» الزرقاء.",insa:"المسافة 15 إلى 20 دقيقة سيراً. وبالمترو اركب الخط 3 من أنغوك محطة واحدة باتجاه دايهوا واخرج من المخرج 5."},
+  check:"سأتحقق من المخارج وأوقات المشي مرة أخرى في المكان. الأوقات تقريبية.",bus:"بالحافلة انزل في محطة «غيونغبوكغونغ» أو «غوانغهوامون». تحقق من أرقام الحافلات في تطبيق الخرائط.",first:"أول مرة تستخدم بطاقة المواصلات ولافتات الاتجاه؟",link:"التنقل في سيول"},
+ fa:{h:"چطور بیایید",q:"از کجا راه می‌افتید؟",o:{icn:"فرودگاه اینچئون",gimpo:"فرودگاه گیمپو",seoulstn:"ایستگاه سئول",myeongdong:"میونگ‌دونگ",hongdae:"هونگده",gangnam:"گانگنام",ddp:"دونگ‌دمون (DDP)",insa:"اینسادونگ · بوکچون"},line:l=>l==="A"?"AREX":"خط "+l,dir:s=>"به سمت "+s,stops:n=>n+" ایستگاه",xf:s=>"در "+s+" قطار را عوض کنید",ex:(s,n)=>s+"، خروجی "+n,about:(m,x)=>"حدود "+m+" دقیقه · "+(x?x+" بار تعویض":"بدون تعویض"),
+  walk:{gbg:"یک گذرگاه زیرزمینی شما را کنار موزه ملی کاخ بیرون می‌آورد. تا ورودی کاخ حدود 5 دقیقه پیاده.",gwanghwamun:"از میدان گوانگ‌هوامون تا دروازه اصلی (گوانگ‌هوامون) حدود 6 دقیقه پیاده. برای دیدن مراسم نگهبانان راحت‌ترین راه است."},
+  note:{icn:"سوار قطار معمولی AREX (All-stop) شوید. قطار سریع (Express) بلیت جداگانه می‌خواهد و فقط تا ایستگاه سئول می‌رود. کارت اقلیم برای بخش فرودگاه کار نمی‌کند.",seoulstn:"ایستگاه سئول خیلی بزرگ است. تابلوهای آبی «خط 1» را دنبال کنید.",insa:"پیاده 15 تا 20 دقیقه راه است. با مترو، از آنگوک با خط 3 یک ایستگاه به سمت ده‌هوا بروید و از خروجی 5 بیرون بیایید."},
+  check:"خروجی‌ها و زمان پیاده‌روی را دوباره در محل بررسی می‌کنم. زمان‌ها تقریبی است.",bus:"با اتوبوس در ایستگاه «گیونگ‌بوک‌گونگ» یا «گوانگ‌هوامون» پیاده شوید. شماره اتوبوس را در اپ نقشه ببینید.",first:"اولین بار است که کارت حمل‌ونقل و تابلوهای جهت را می‌بینید؟",link:"رفت‌وآمد در سئول"},
+ tr:{h:"Nasıl gelinir",q:"Nereden yola çıkıyorsunuz?",o:{icn:"Incheon Havalimanı",gimpo:"Gimpo Havalimanı",seoulstn:"Seul İstasyonu",myeongdong:"Myeongdong",hongdae:"Hongdae",gangnam:"Gangnam",ddp:"Dongdaemun (DDP)",insa:"Insadong · Bukchon"},line:l=>l==="A"?"AREX":l+". hat",dir:s=>s+" yönü",stops:n=>n+" durak",xf:s=>s+" istasyonunda aktarma",ex:(s,n)=>s+" İstasyonu, "+n+" numaralı çıkış",about:(m,x)=>"Yaklaşık "+m+" dk · "+(x?x+" aktarma":"aktarmasız"),
+  walk:{gbg:"Yeraltı geçidi sizi Ulusal Saray Müzesi'nin yanına çıkarır. Saray girişine yaklaşık 5 dakika yürüme.",gwanghwamun:"Gwanghwamun Meydanı'ndan ana kapıya (Gwanghwamun) yaklaşık 6 dakika yürüyün. Muhafız töreni için en kolayı."},
+  note:{icn:"AREX'in “All-stop” (normal) trenine binin. “Express” tren ayrı bilet ister ve yalnızca Seul İstasyonu'na gider. Climate Card havalimanı bölümünde geçmez.",seoulstn:"Seul İstasyonu çok büyük. Mavi “1. hat” tabelalarını takip edin.",insa:"Yürüyerek 15–20 dakika. Metroyla Anguk'tan 3. hatla Daehwa yönüne bir durak gidip 5 numaralı çıkıştan çıkın."},
+  check:"Çıkışlar ve yürüme süreleri yerinde yeniden kontrol edilecek. Süreler yaklaşıktır.",bus:"Otobüsle gelirseniz “Gyeongbokgung” ya da “Gwanghwamun” durağında inin. Otobüs numaralarını harita uygulamasından kontrol edin.",first:"Ulaşım kartı ve yön tabelaları size yeni mi?",link:"Seul'de ulaşım"}
+};
+const LI={ko:0,en:1,zh:2,ja:3,ar:4,fa:5,tr:6};
+let goFrom="seoulstn";
+try{const g=localStorage.getItem("gbg-from");if(g&&GO.some(r=>r.id===g))goFrom=g}catch(_){}
+function renderGet(){
+  const L=GL[lang], i=LI[lang], nm=k=>ST[k][i], r=GO.find(x=>x.id===goFrom), rtl=lang==="ar"||lang==="fa", arr=rtl?"←":"→";
+  const chips=GO.map(x=>`<button type="button" class="chip" data-go="${x.id}" aria-pressed="${x.id===goFrom}">${esc(L.o[x.id])}</button>`).join("");
+  let body="";
+  if(r.walk){body=`<p class="gonote">${esc(L.note.insa)}</p>`}
+  else{
+    const steps=[];
+    r.segs.forEach((s,k)=>{
+      const [l,f,t,d,n]=s;
+      if(k>0)steps.push(`<li class="gx"><span class="gdot" aria-hidden="true">⇄</span><span>${esc(L.xf(nm(f)))}</span></li>`);
+      steps.push(`<li class="gs" style="--lc:${LC[l]}"><span class="gb">${esc(l==="A"?"A":l)}</span><span><b>${esc(L.line(l))}</b> <bdi>${esc(nm(f))}</bdi> ${arr} <bdi>${esc(nm(t))}</bdi><small>${esc(L.dir(nm(d)))}${n?" · "+esc(L.stops(n)):""}</small></span></li>`);
+    });
+    steps.push(`<li class="ge"><span class="gexit">${esc(r.ex)}</span><span><b>${esc(L.ex(nm(r.at),r.ex))}</b><small>${esc(L.walk[r.at])}</small></span></li>`);
+    body=`<p class="gtime">${esc(L.about(r.min,r.x))}</p><ol class="gsteps">${steps.join("")}</ol>`+(L.note[r.id]?`<p class="gonote">${esc(L.note[r.id])}</p>`:"");
+  }
+  $("getting").innerHTML=`<h2>${esc(L.h)}</h2><p class="gq">${esc(L.q)}</p><div class="gochips">${chips}</div>${body}<p class="fine">${esc(L.bus)}</p><p class="fine">${esc(L.check)}</p><a class="golink" href="../transit/">${esc(L.first)} <b>${esc(L.link)}</b></a>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go]");if(!b)return;goFrom=b.dataset.go;try{localStorage.setItem("gbg-from",goFrom)}catch(_){}renderGet()});
+
 // ---------- ceremony ----------
 function seoulNow(){
   const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
@@ -925,7 +1028,7 @@ function render(){
   $("maphint").textContent=(me?L.hintSetOk:L.hintSet);
   $("foot").textContent=PF[lang].foot;
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  renderChips(); renderAnswer(); drawMap(); renderCer(); renderToday(); renderFaq(); renderFb(); if(isOwner)renderAdmin();
+  renderChips(); renderAnswer(); drawMap(); renderGet(); renderCer(); renderToday(); renderFaq(); renderFb(); if(isOwner)renderAdmin();
 }
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("gbg-lang",lang)}catch(_){}render()});
 setInterval(()=>{renderCer();if(target==="next")renderAnswer()},30000);
