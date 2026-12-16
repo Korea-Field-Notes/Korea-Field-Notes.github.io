@@ -1018,41 +1018,51 @@ const HB={
  fa:{h:"رفتن با هانبوک",free:"با پوشیدن هانبوک (لباس سنتی کره) ورود به گیونگ‌بوک‌گونگ رایگان است.",items:["مغازه‌های کرایه هانبوک دور خروجی‌های 3 و 4 ایستگاه گیونگ‌بوک‌گونگ جمع شده‌اند.","قیمت بسته به مغازه و بسته فرق می‌کند؛ بیشترشان حدود 20,000 تا 40,000 وون است و آرایش مو و لوازم جانبی اغلب جداگانه حساب می‌شود.","زمان کرایه مشخص است. حتماً ساعت بازگرداندن را بپرسید؛ دیرکرد هزینه اضافه دارد.","ساعت 10 صبح تا 2 بعدازظهر شلوغ است. زودتر بروید تا راحت‌تر انتخاب کنید.","بعضی مغازه‌ها کمک می‌کنند هانبوک را با حجاب بپوشید. هنگام رزرو بپرسید.","کاخ سه‌شنبه‌ها تعطیل است و بعضی مغازه‌ها هم تعطیل‌اند."],check:"مکان مغازه‌ها هنوز در محل بررسی نشده است. هیچ مغازه‌ای را توصیه نمی‌کنم. ورود رایگان طبق راهنمای هانبوک نهاد مسئول کاخ‌هاست."},
  tr:{h:"Hanbokla ziyaret",free:"Hanbok (geleneksel Kore kıyafeti) giyerseniz Gyeongbokgung'a giriş ücretsizdir.",items:["Kiralama dükkânları Gyeongbokgung İstasyonu'nun 3 ve 4 numaralı çıkışları çevresinde toplanır.","Fiyatlar dükkâna ve pakete göre değişir; çoğu yaklaşık 20.000–40.000 won, saç ve aksesuar çoğu yerde ekstra ücretlidir.","Kiralama süresi bellidir. Teslim saatini mutlaka sorun; geç kalırsanız ek ücret alınır.","Sabah 10 ile öğleden sonra 2 arası kalabalıktır. Erken giderseniz daha rahat seçersiniz.","Bazı dükkânlar hanboku başörtüsüyle giymenize yardım eder. Rezervasyonda sorun.","Saray salı günleri kapalıdır; bazı dükkânlar da kapanır."],check:"Dükkân konumları henüz yerinde kontrol edilmedi. Burada hiçbir dükkân önerilmiyor. Ücretsiz giriş, saray yönetiminin hanbok kurallarına göredir."}
 };
-// sketch of the shop area: station under the Sajik-ro × Jahamun-ro junction, shops in the block toward the palace's west wall
+// sketch of the shop area (zoomed out): the whole palace, Gwanghwamun, both stations, Seochon and Bukchon,
+// with the rental-shop block between Gyeongbokgung Station and the palace's west wall
 const HBM={
- ko:["경복궁","국립고궁박물관","사직로","자하문로","","경복궁역","한복 대여점이|모인 곳","서촌","약도예요. 대여점이 모인 곳과 출구 위치는 대략이에요."],
- en:["Gyeongbokgung","Palace Museum","Sajik-ro","Jahamun-ro","","Gyeongbokgung Stn.","Hanbok rental|shops","Seochon","A sketch, not to scale. The shop area and exits are approximate."],
- zh:["景福宫","国立古宫博物馆","社稷路","紫霞门路","","景福宫站","韩服租赁店|集中区","西村","示意图，不按比例。租赁店区域和出口位置为大概位置。"],
- ja:["景福宮","国立古宮博物館","社稷路","紫霞門路","","景福宮駅","韓服レンタル店が|集まる所","西村","略図です。レンタル店の集まる場所と出口の位置はおおよそです。"],
- ar:["غيونغبوكغونغ","متحف القصور","شارع ساجيك","شارع جاهامون","","محطة غيونغبوكغونغ","محلات تأجير|الهانبوك","سوتشون","رسم تقريبي بلا مقياس رسم. منطقة المحلات والمخارج تقريبية."],
- fa:["گیونگ‌بوک‌گونگ","موزه کاخ","خیابان ساجیک","خیابان جاهامون","","ایستگاه گیونگ‌بوک‌گونگ","مغازه‌های کرایه|هانبوک","سوچون","نقشه تقریبی و بدون مقیاس است. محدوده مغازه‌ها و خروجی‌ها تقریبی است."],
- tr:["Gyeongbokgung","Saray Müzesi","Sajik-ro","Jahamun-ro","","Gyeongbokgung İst.","Hanbok kiralama","Seochon","Ölçeksiz bir krokidir. Dükkân bölgesi ve çıkışlar yaklaşıktır."]
+ ko:{pal:"경복궁",gate:"광화문",sajik:"사직로",jaha:"자하문로",stn:"경복궁역",zone:"한복 대여점이|모인 곳",seo:"서촌",buk:"북촌",gstn:"광화문역",sq:"광화문|광장",cap:"약도예요. 거리는 정확하지 않고, 대여점이 모인 곳과 출구 위치는 대략이에요."},
+ en:{pal:"Gyeongbokgung|Palace",gate:"Gwanghwamun Gate",sajik:"Sajik-ro",jaha:"Jahamun-ro",stn:"Gyeongbokgung Stn.",zone:"Hanbok rental|shops",seo:"Seochon",buk:"Bukchon",gstn:"Gwanghwamun Stn.",sq:"Gwanghwamun|Square",cap:"A sketch, not to scale. The shop area and exits are approximate."},
+ zh:{pal:"景福宫",gate:"光化门",sajik:"社稷路",jaha:"紫霞门路",stn:"景福宫站",zone:"韩服租赁店|集中区",seo:"西村",buk:"北村",gstn:"光化门站",sq:"光化门|广场",cap:"示意图，不按比例。租赁店区域和出口位置为大概位置。"},
+ ja:{pal:"景福宮",gate:"光化門",sajik:"社稷路",jaha:"紫霞門路",stn:"景福宮駅",zone:"韓服レンタル店が|集まる所",seo:"西村",buk:"北村",gstn:"光化門駅",sq:"光化門|広場",cap:"略図です。縮尺は正確ではなく、レンタル店の集まる場所と出口の位置はおおよそです。"},
+ ar:{pal:"قصر|غيونغبوكغونغ",gate:"بوابة غوانغهوامون",sajik:"شارع ساجيك",jaha:"شارع جاهامون",stn:"محطة غيونغبوكغونغ",zone:"محلات تأجير|الهانبوك",seo:"سوتشون",buk:"بوكتشون",gstn:"محطة غوانغهوامون",sq:"ساحة|غوانغهوامون",cap:"رسم تقريبي بلا مقياس رسم. منطقة المحلات والمخارج تقريبية."},
+ fa:{pal:"کاخ|گیونگ‌بوک‌گونگ",gate:"دروازه گوانگ‌هوامون",sajik:"خیابان ساجیک",jaha:"خیابان جاهامون",stn:"ایستگاه گیونگ‌بوک‌گونگ",zone:"مغازه‌های کرایه|هانبوک",seo:"سوچون",buk:"بوکچون",gstn:"ایستگاه گوانگ‌هوامون",sq:"میدان|گوانگ‌هوامون",cap:"نقشه تقریبی و بدون مقیاس است. محدوده مغازه‌ها و خروجی‌ها تقریبی است."},
+ tr:{pal:"Gyeongbokgung|Sarayı",gate:"Gwanghwamun Kapısı",sajik:"Sajik-ro",jaha:"Jahamun-ro",stn:"Gyeongbokgung İst.",zone:"Hanbok|kiralama",seo:"Seochon",buk:"Bukchon",gstn:"Gwanghwamun İst.",sq:"Gwanghwamun|Meydanı",cap:"Ölçeksiz bir krokidir. Dükkân bölgesi ve çıkışlar yaklaşıktır."}
 };
 function hbMap(){
   const m=HBM[lang], e=esc;
-  const ex=(x,y,n)=>`<g><rect x="${x-11}" y="${y-11}" width="22" height="22" rx="4" fill="#ffd400"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#111">${n}</text></g>`;
-  return `<svg class="hbmap" viewBox="0 0 360 250" role="img" aria-label="${e(m[6].replace("|"," "))}" direction="ltr">
-<rect x="0" y="0" width="360" height="250" fill="var(--bg)"/>
-<rect x="246" y="0" width="114" height="176" fill="var(--court)" stroke="var(--line)" stroke-width="2"/>
-<path d="M246 0V176" stroke="var(--roof)" stroke-width="5"/>
-<text class="hbt b" x="303" y="58" text-anchor="middle">${e(m[0])}</text>
-<rect x="256" y="128" width="94" height="34" rx="5" fill="var(--surface)" stroke="var(--line)"/>
-<text class="hbt s" x="303" y="150" text-anchor="middle">${e(m[1])}</text>
-<rect x="0" y="182" width="360" height="22" fill="var(--line)" opacity=".55"/>
-<text class="hbt s" x="38" y="224" text-anchor="middle">${e(m[2])}</text>
-<rect x="88" y="0" width="20" height="182" fill="var(--line)" opacity=".55"/>
-<text class="hbt s" transform="translate(80 60) rotate(-90)" text-anchor="middle">${e(m[3])}</text>
-<rect x="232" y="0" width="10" height="182" fill="var(--line)" opacity=".4"/>
-<rect x="116" y="44" width="110" height="128" rx="14" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 5"/>
-<text class="hbt z" x="171" y="${m[6].includes("|")?90:98}" text-anchor="middle">${m[6].split("|").map((t,k)=>`<tspan x="171" dy="${k?17:0}">${e(t)}</tspan>`).join("")}</text>
-<g fill="var(--accent)">${[[140,126],[164,148],[192,126],[210,150],[142,62],[206,62]].map(([x,y])=>`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2"/>`).join("")}</g>
-<text class="hbt s" x="44" y="30" text-anchor="middle">${e(m[7])}</text>
-<path d="M98 193 L270 170" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
-<circle cx="98" cy="193" r="13" fill="#ef7c1c" stroke="var(--bg)" stroke-width="3"/><text x="98" y="198" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">3</text>
-<text class="hbt s" x="98" y="244" text-anchor="middle">${e(m[5])}</text>
-${ex(124,150,"3")}${ex(156,178,"4")}${ex(268,174,"5")}
-<g transform="translate(336 214)"><circle r="13" fill="var(--surface)" stroke="var(--line)"/><path d="M0 -9 L5 4 L0 1 L-5 4Z" fill="var(--ink)"/><text y="-16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">N</text></g>
-</svg><p class="fine">${e(m[8])}</p>`;
+  const ml=(x,y,t,c,dy)=>`<text class="hbt ${c}" x="${x}" y="${y}" text-anchor="middle">${t.split("|").map((w,k)=>`<tspan x="${x}" dy="${k?dy:0}">${e(w)}</tspan>`).join("")}</text>`;
+  const ex=(x,y,n)=>`<g><rect x="${x-9}" y="${y-9}" width="18" height="18" rx="3" fill="#ffd400" stroke="var(--bg)" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="900" fill="#111">${n}</text></g>`;
+  const st=(x,y,c,n)=>`<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="var(--bg)" stroke-width="3"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff">${n}</text>`;
+  return `<svg class="hbmap" viewBox="0 0 360 300" role="img" aria-label="${e(m.zone.replace("|"," "))}" direction="ltr">
+<rect width="360" height="300" fill="var(--bg)"/>
+<rect x="172" y="8" width="148" height="190" rx="3" fill="var(--court)" stroke="var(--roof)" stroke-width="4"/>
+${ml(246,m.pal.includes("|")?46:54,m.pal,"b",17)}
+<rect x="236" y="192" width="20" height="10" rx="2" fill="var(--red)"/>
+<text class="hbt s" x="246" y="182" text-anchor="middle">${e(m.gate)}</text>
+<rect x="0" y="204" width="360" height="13" fill="var(--line)" opacity=".6"/>
+<rect x="90" y="0" width="11" height="204" fill="var(--line)" opacity=".6"/>
+<rect x="161" y="0" width="7" height="204" fill="var(--line)" opacity=".45"/>
+<rect x="326" y="0" width="7" height="204" fill="var(--line)" opacity=".45"/>
+<rect x="238" y="217" width="16" height="83" fill="var(--line)" opacity=".6"/>
+<text class="hbt s" x="44" y="199" text-anchor="middle">${e(m.sajik)}</text>
+<text class="hbt s" transform="translate(84 150) rotate(-90)" text-anchor="middle">${e(m.jaha)}</text>
+<text class="hbt s" x="44" y="40" text-anchor="middle">${e(m.seo)}</text>
+<text class="hbt s" transform="translate(348 100) rotate(90)" text-anchor="middle">${e(m.buk)}</text>
+<rect x="105" y="132" width="52" height="68" rx="8" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g fill="var(--accent)">${[[116,146],[136,150],[146,170],[120,180],[138,188]].map(([x,y])=>`<rect x="${x-3.5}" y="${y-3.5}" width="7" height="7" rx="1.5"/>`).join("")}</g>
+<path d="M131 132 L131 108" stroke="var(--accent)" stroke-width="2"/>
+<rect x="66" y="70" width="130" height="38" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+${ml(131,86,m.zone,"z",15)}
+<path d="M95 211 L180 196" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>
+${st(95,211,"#ef7c1c","3")}
+<text class="hbt s" x="95" y="240" text-anchor="middle">${e(m.stn)}</text>
+${ex(110,192,"3")}${ex(124,212,"4")}${ex(182,192,"5")}
+${st(246,262,"#996cac","5")}
+<text class="hbt s" x="246" y="291" text-anchor="middle">${e(m.gstn)}</text>
+${ml(302,240,m.sq,"s",14)}
+<g transform="translate(30 270)"><circle r="12" fill="var(--surface)" stroke="var(--line)"/><path d="M0 -8 L4.5 4 L0 1 L-4.5 4Z" fill="var(--ink)"/><text y="-15" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">N</text></g>
+</svg><p class="fine">${e(m.cap)}</p>`;
 }
 function renderHanbok(){
   const H=HB[lang];
