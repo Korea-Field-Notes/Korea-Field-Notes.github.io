@@ -188,6 +188,22 @@ a.btn{text-decoration:none;display:inline-block}
 .today{border-color:var(--accent);border-width:2px}
 .inp{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
 textarea.inp{resize:vertical}
+/* topic tiles: the page opens as a short list; one topic shows at a time (address #places, #getting, #hanbok, #cer, #faq) */
+.off{display:none!important}
+.view{display:flex;flex-direction:column;gap:14px}
+.tpick{margin:2px 0 8px;font-weight:700;font-size:16px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 13px 13px;min-height:122px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.tile .ti svg{width:23px;height:23px}
+.tile b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.tile small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.tile .bd{position:absolute;top:12px;inset-inline-end:10px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-variant-numeric:tabular-nums}
+.tile .bd.on{background:var(--red);border-color:var(--red);color:#fff}
+.vback{font:inherit;font-size:14.5px;font-weight:700;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.vback:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Gabwasseo bright theme — matches the home page (obangsaek blue/red/yellow on white) */
 :root{color-scheme:light;--bg:#ffffff;--surface:#edf1f8;--ink:#0a1226;--muted:#333d52;--line:#aab4c6;--accent:#153f96;--accent-ink:#ffffff;--red:#c9361d;--yellow:#f5b82e;
@@ -267,6 +283,11 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
 
   <section class="card today" id="today" hidden aria-live="polite"></section>
 
+  <nav class="topics" id="topics" aria-labelledby="tpick"><p class="tpick" id="tpick"></p><div class="tgrid" id="tgrid"></div></nav>
+
+  <div class="vbar off" id="vbarTop"><button type="button" class="vback"></button></div>
+
+  <div class="view off" data-v="places">
   <div class="chips" id="chips"></div>
   <p class="fine" id="moreInfo"></p>
   <select id="allsel" aria-label="All places"></select>
@@ -278,16 +299,17 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
     <div class="maphint" id="maphint"></div>
     <svg id="map" role="img" aria-label="Gyeongbokgung map"></svg>
   </div>
+  </div>
 
-  <section class="card" id="getting"></section>
+  <section class="card off" id="getting" data-v="getting"></section>
 
-  <section class="card" id="hanbok"></section>
+  <section class="card off" id="hanbok" data-v="hanbok"></section>
 
-  <section class="card" id="cer"></section>
+  <section class="card off" id="cer" data-v="cer"></section>
 
-  <section class="card" id="faq"></section>
+  <section class="card off" id="faq" data-v="faq"></section>
 
-  <section class="card" id="fb" hidden>
+  <section class="card off" id="fb" data-v="faq" hidden>
     <h2 id="fbTitle">의견 보내기</h2>
     <p class="fine" id="fbDesc"></p>
     <select id="fbCat" aria-label="Category"></select>
@@ -340,6 +362,8 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
     </div>
     <textarea id="jsonOut" hidden readonly style="width:100%;min-height:90px;font:12px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px"></textarea>
   </section>
+
+  <div class="vbar off" id="vbarBot"><button type="button" class="vback"></button></div>
 
   <p class="fine" id="foot"></p>
 </div>
@@ -991,7 +1015,7 @@ let goFrom="seoulstn";
 try{const g=localStorage.getItem("gbg-from");if(g&&GO.some(r=>r.id===g))goFrom=g}catch(_){}
 function renderGet(){
   const L=GL[lang], i=LI[lang], nm=k=>ST[k][i], r=GO.find(x=>x.id===goFrom), rtl=lang==="ar"||lang==="fa", arr=rtl?"←":"→";
-  const chips=GO.map(x=>`<button type="button" class="chip" data-go="${x.id}" aria-pressed="${x.id===goFrom}">${esc(L.o[x.id])}</button>`).join("");
+  const chips=GO.map(x=>`<button type="button" class="chip" data-from="${x.id}" aria-pressed="${x.id===goFrom}">${esc(L.o[x.id])}</button>`).join("");
   let body="";
   if(r.walk){body=`<p class="gonote">${esc(L.note.insa)}</p>`}
   else{
@@ -1006,7 +1030,7 @@ function renderGet(){
   }
   $("getting").innerHTML=`<h2>${esc(L.h)}</h2><p class="gq">${esc(L.q)}</p><div class="gochips">${chips}</div>${body}<p class="fine">${esc(L.bus)}</p><p class="fine">${esc(L.check)}</p><a class="golink" href="../transit/">${esc(L.first)} <b>${esc(L.link)}</b></a>`;
 }
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go]");if(!b)return;goFrom=b.dataset.go;try{localStorage.setItem("gbg-from",goFrom)}catch(_){}renderGet()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-from]");if(!b)return;goFrom=b.dataset.from;try{localStorage.setItem("gbg-from",goFrom)}catch(_){}renderGet()});
 
 // ---------- hanbok (area-level info only; no shop is recommended; shop list waits for a field check) ----------
 const HB={
@@ -1100,10 +1124,69 @@ function render(){
   $("maphint").textContent=(me?L.hintSetOk:L.hintSet);
   $("foot").textContent=PF[lang].foot;
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  renderChips(); renderAnswer(); drawMap(); renderGet(); renderHanbok(); renderCer(); renderToday(); renderFaq(); renderFb(); if(isOwner)renderAdmin();
+  renderChips(); renderAnswer(); drawMap(); renderGet(); renderHanbok(); renderCer(); renderToday(); renderFaq(); renderFb(); renderTopics(); if(isOwner)renderAdmin();
 }
+// ---------- topics ----------
+const TP={
+ ko:{pick:"무엇이 궁금하세요?",all:"전체 항목",places:["궁 안 지도 · 화장실","가까운 화장실, 건물, 출구 찾기"],getting:"출발지별 지하철 길 안내",hanbok:"무료 입장 · 대여점 위치",cer:["수문장 교대식","시간과 장소"],faq:"운영 시간 · 휴궁일 · 입장료",halal:["할랄 음식점","무슬림 관람객을 위한 식당 목록"]},
+ en:{pick:"What do you need?",all:"All topics",places:["Palace map · Restrooms","Nearest restroom, buildings, exits"],getting:"Subway steps from where you start",hanbok:"Free entry · Where the shops are",cer:["Guard ceremony","Times and place"],faq:"Hours · Closed days · Tickets",halal:["Halal food","Restaurant list for Muslim visitors"]},
+ zh:{pick:"您想了解什么？",all:"全部项目",places:["宫内地图 · 洗手间","最近的洗手间、建筑、出口"],getting:"按出发地查看地铁路线",hanbok:"免费入场 · 租赁店位置",cer:["守门将交接仪式","时间和地点"],faq:"开放时间 · 休息日 · 门票",halal:["清真餐厅","为穆斯林游客整理的餐厅列表"]},
+ ja:{pick:"何をお探しですか？",all:"項目一覧",places:["宮内の地図・トイレ","近くのトイレ・建物・出口"],getting:"出発地別の地下鉄ルート",hanbok:"無料入場・レンタル店の場所",cer:["守門将交代式","時間と場所"],faq:"開館時間・休館日・入場料",halal:["ハラール料理","ムスリムの方向けの飲食店リスト"]},
+ ar:{pick:"ماذا تحتاج؟",all:"كل المواضيع",places:["خريطة القصر · دورات المياه","أقرب دورة مياه والمباني والمخارج"],getting:"خطوات المترو حسب مكان انطلاقك",hanbok:"دخول مجاني · مكان المحلات",cer:["مراسم تبديل الحراس","المواعيد والمكان"],faq:"المواعيد · أيام الإغلاق · التذاكر",halal:["طعام حلال","قائمة مطاعم للزوار المسلمين"]},
+ fa:{pick:"دنبال چه هستید؟",all:"همه موضوع‌ها",places:["نقشه کاخ · سرویس بهداشتی","نزدیک‌ترین سرویس، ساختمان‌ها، خروجی‌ها"],getting:"مسیر مترو بر اساس مبدأ شما",hanbok:"ورود رایگان · محل مغازه‌ها",cer:["مراسم تعویض نگهبانان","زمان و مکان"],faq:"ساعت کار · روزهای تعطیل · بلیت",halal:["غذای حلال","فهرست رستوران‌ها برای مسلمانان"]},
+ tr:{pick:"Neye ihtiyacınız var?",all:"Tüm konular",places:["Saray haritası · Tuvaletler","En yakın tuvalet, binalar, çıkışlar"],getting:"Başladığınız yere göre metro yolu",hanbok:"Ücretsiz giriş · Dükkânların yeri",cer:["Muhafız töreni","Saat ve yer"],faq:"Saatler · Kapalı günler · Bilet",halal:["Helal yemek","Müslüman ziyaretçiler için restoran listesi"]}
+};
+const TI={
+ places:'<path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z M9 4v13.5 M15 6.5V20"/>',
+ getting:'<rect x="5" y="3" width="14" height="14" rx="3.5"/><path d="M5 11h14 M8.5 14h.01 M15.5 14h.01 M8 17l-2 4 M16 17l2 4"/>',
+ hanbok:'<path d="M8 3 12 7l4-4 4 3-2 4h-2v11H8V10H6L4 6z M12 7v6 M12 13l-3 3"/>',
+ cer:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ faq:'<path d="M4 5h16v11H9l-4 4v-4H4z M10 9.2a2 2 0 1 1 2.6 1.9c-.5.2-.6.5-.6 1 M12 13.8h.01"/>',
+ halal:'<path d="M7 3v8 M5 3v4a2 2 0 0 0 4 0V3 M7 11v10 M16 21V3c-2 1.5-3 4-3 7v3h3"/>'
+};
+const TC={places:"var(--accent)",getting:"#ef7c1c",hanbok:"var(--red)",cer:"#7a5bbd",faq:"#0b8a6b",halal:"#2f8f3a"};
+const VIEWS=["places","getting","hanbok","cer","faq"];
+let view="", fromList=false;
+function cerBadge(){
+  const L=T[lang], now=seoulNow();
+  if(now.wd==="Tue")return [L.closed,""];
+  if(todayLive()&&today.ceremony==="cancelled")return [TD[lang].cs.cancelled,""];
+  if(CER.find(c=>now.min>=c.h*60+c.m&&now.min<c.h*60+c.m+c.dur))return [L.live,"on"];
+  const n=CER.find(c=>c.h*60+c.m>now.min);
+  return n?[String(n.h).padStart(2,"0")+":"+String(n.m).padStart(2,"0"),""]:["",""];
+}
+function renderTopics(){
+  const P=TP[lang], rtl=lang==="ar"||lang==="fa";
+  const items=[["places",P.places[0],P.places[1]],["getting",GL[lang].h,P.getting],["hanbok",HB[lang].h,P.hanbok],["cer",P.cer[0],P.cer[1]],["faq",FX[lang].faqTitle,P.faq],["halal",P.halal[0],P.halal[1]]];
+  const [bt,bc]=cerBadge();
+  $("tpick").textContent=P.pick;
+  $("tgrid").innerHTML=items.map(([k,t,d])=>`<a class="tile" href="#${k}" style="--c:${TC[k]}"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TI[k]}</svg></span><b>${esc(t)}</b><small>${esc(d)}</small>${k==="cer"&&bt?`<span class="bd ${bc}">${esc(bt)}</span>`:""}</a>`).join("");
+  document.querySelectorAll(".vback").forEach(b=>b.textContent=(rtl?"→ ":"← ")+P.all);
+}
+function setView(v){
+  view=VIEWS.includes(v)?v:"";
+  document.querySelectorAll("[data-v]").forEach(e=>e.classList.toggle("off",e.dataset.v!==view));
+  $("topics").classList.toggle("off",!!view);
+  $("vbarTop").classList.toggle("off",!view); $("vbarBot").classList.toggle("off",!view);
+}
+function fromHash(scroll){
+  let h=decodeURIComponent(location.hash.slice(1));
+  if(h==="halal"){h="places";if(target!=="halal"){target="halal";if(scroll)render()}}
+  setView(h);
+  if(!scroll)return;
+  if(view){try{$("vbarTop").scrollIntoView({block:"start"})}catch(_){window.scrollTo(0,0)}}
+  else window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".tile");if(t)fromList=true});
+document.querySelectorAll(".vback").forEach(b=>b.addEventListener("click",()=>{
+  if(fromList){fromList=false;history.back();return}
+  history.pushState(null,"",location.pathname+location.search);fromHash(true);
+}));
+window.addEventListener("hashchange",()=>fromHash(true));
+window.addEventListener("popstate",()=>{if(!location.hash){fromList=false;fromHash(true)}});
+fromHash(false);
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("gbg-lang",lang)}catch(_){}render()});
-setInterval(()=>{renderCer();if(target==="next")renderAnswer()},30000);
+setInterval(()=>{renderCer();renderTopics();if(target==="next")renderAnswer()},30000);
 
 // ---------- admin ----------
 let wq=Promise.resolve();
