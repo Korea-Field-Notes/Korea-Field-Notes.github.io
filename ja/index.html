@@ -77,7 +77,7 @@ html[lang="ko"] h1.kfn-logo::before{top:2px}
 .asknote{font-size:12.5px;opacity:.9}
 
 /* sections */
-main{display:flex;flex-direction:column;gap:34px;padding-top:30px;padding-bottom:34px}
+main{display:flex;flex-direction:column;gap:28px;padding-top:26px;padding-bottom:34px}
 h2{font-weight:900;font-size:21px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 h2::before{content:"";width:8px;height:22px;border-radius:3px;background:var(--blue)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -113,6 +113,32 @@ h2::before{content:"";width:8px;height:22px;border-radius:3px;background:var(--b
 .reqs li.empty{color:var(--muted)}
 .badge{font-size:12px;font-weight:700;color:#14213d;background:var(--yellow);border-radius:999px;padding:3px 10px;white-space:nowrap}
 
+/* compact entries (places, guides) and topic tiles; one topic shows at a time (#how, #requests) */
+.off{display:none!important}
+.entry{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+[dir=rtl] .entry{padding:10px 10px 10px 14px}
+.entry:active{transform:scale(.98)}
+.entry:hover,.entry:focus-visible{border-color:var(--blue)}
+.entry+.entry{margin-top:10px}
+.entry img{width:88px;height:88px;object-fit:cover;object-position:center 30%;border-radius:12px;display:block}
+.eic{width:88px;height:88px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.etext{display:flex;flex-direction:column;gap:2px;min-width:0}
+.etext .city{font-size:11.5px}
+.etext b{font-size:18px;font-weight:900;line-height:1.3}
+.etext small{font-size:13.5px;color:var(--muted);line-height:1.45}
+.chev{width:30px;height:30px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.chev::after{content:"";width:8px;height:8px;border-top:2.5px solid var(--on-color);border-right:2.5px solid var(--on-color);transform:translateX(-1.5px) rotate(45deg)}
+[dir=rtl] .chev::after{transform:translateX(1.5px) rotate(-135deg)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 13px 13px;min-height:122px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s;line-height:1.3}
+.tile:active{transform:scale(.97)}
+.tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.tile .ti svg{width:23px;height:23px}
+.tile b{font-size:15px;overflow-wrap:anywhere}
+.tile small{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.tile .bd{position:absolute;top:12px;inset-inline-end:10px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--yellow);color:#14213d}
+.vback{font:inherit;font-size:14.5px;font-weight:700;color:var(--blue);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.reqask{margin:14px 0 0}
 footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:28px;font-size:12.5px;color:var(--muted)}
 footer p{margin:0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
@@ -136,37 +162,40 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 </header>
 
 <main class="wrap gut">
-  <section>
+  <section class="land">
+    <h2 id="placesTitle"></h2>
+    <a class="entry" href="gyeongbokgung/" id="pGyeong">
+      <img src="../assets/gyeongbokgung.jpg" alt="Geunjeongjeon Hall, Gyeongbokgung Palace" width="900" height="498" loading="lazy">
+      <span class="etext"><span class="city" id="cityG"></span><b id="nameG">Gyeongbokgung Palace</b><small id="descG"></small></span>
+      <span class="chev" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <section class="land">
+    <h2 id="basicsTitle"></h2>
+    <a class="entry" href="transit/">
+      <span class="eic gicon" aria-hidden="true"><i style="background:#0052a4">1</i><i style="background:#00a84d">2</i><i style="background:#ef7c1c">3</i></span>
+      <span class="etext"><b id="bT"></b><small id="bD"></small></span>
+      <span class="chev" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <section class="land">
+    <h2 id="togTitle"></h2>
+    <div class="tgrid" id="tgrid"></div>
+  </section>
+
+  <div class="vbar off" id="vbarTop"><button type="button" class="vback"></button></div>
+  <section class="off" data-v="how">
     <h2 id="howTitle"></h2>
     <ol class="steps" id="steps"></ol>
   </section>
-
-  <section>
-    <h2 id="placesTitle"></h2>
-    <a class="place" href="gyeongbokgung/" id="pGyeong">
-      <img src="../assets/gyeongbokgung.jpg" alt="Geunjeongjeon Hall, Gyeongbokgung Palace" width="900" height="498" loading="lazy">
-      <div class="body">
-        <span class="city" id="cityG"></span>
-        <h3 id="nameG">Gyeongbokgung Palace</h3>
-        <p class="desc" id="descG"></p>
-        <span class="go" id="goG">Open</span>
-      </div>
-    </a>
-  </section>
-
-  <section>
-    <h2 id="basicsTitle"></h2>
-    <a class="guide" href="transit/">
-      <span class="gicon" aria-hidden="true"><i style="background:#0052a4">1</i><i style="background:#00a84d">2</i><i style="background:#ef7c1c">3</i></span>
-      <span class="gtext"><b id="bT"></b><small id="bD"></small></span>
-      <span class="go" id="bGo"></span>
-    </a>
-  </section>
-
-  <section>
+  <section class="off" data-v="requests">
     <h2 id="reqTitle"></h2>
     <ul class="reqs" id="reqs"></ul>
+    <p class="reqask" id="reqAsk" hidden><a class="askbtn" id="reqAskBtn" href="../suggest/"></a></p>
   </section>
+  <div class="vbar off" id="vbarBot"><button type="button" class="vback"></button></div>
 </main>
 
 <footer class="gut"><div class="wrap"><p id="foot"></p></div></footer>
@@ -178,13 +207,13 @@ const FORM_URL=(window.KFN&&window.KFN.SUGGEST)||"";
 // Places people asked for that are not checked yet: {ko:"이름", en:"Name"}
 const REQUESTS=(window.KFN&&window.KFN.REQUESTS)||[];
 const X={
- ko:{basics:"여행 기본 정보 · 모든 장소 공통",bT:"서울 교통 처음 이용하기",bD:"교통카드, ‘방면’ 표지, 출구 번호, 버스, 막혔을 때 대처법",bGo:"보기",sub:"여행하면서 궁금했던 곳을 알려 주세요. 직접 가서 확인하고, 여기에 함께 기록해 나가요.",how:"이렇게 함께 기록해요",steps:["궁금한 곳이나 궁금한 점을 알려 주세요","직접 가서 걷고 확인해요","확인한 내용을 여기에 기록해요"],places:"지금까지 기록한 곳",req:"다음에 가 볼 곳 (요청받은 곳)",reqEmpty:"아직 요청된 곳이 없어요. 첫 번째로 알려 주세요!",badge:"확인 예정",ask:"궁금한 곳 알려 주기",askNote:"구글 로그인으로 쓰거나, 로그인 없이도 보낼 수 있어요."},
- en:{basics:"Travel basics · for every place",bT:"Getting around Seoul",bD:"Transit cards, direction signs, exit numbers, buses, and what to do when you get stuck",bGo:"Open",sub:"Tell me about places in Korea you're curious about. I'll go there, check things on foot, and we'll build these notes together.",how:"How we build these notes",steps:["Tell me a place or a question","I go there and check it on foot","The notes go up here"],places:"Places so far",req:"Next to visit (your requests)",reqEmpty:"No requests yet. Be the first to suggest a place!",badge:"To be checked",ask:"Suggest a place",askNote:"Post with Google sign-in, or send without signing in."},
- zh:{basics:"旅行基本信息 · 所有地点通用",bT:"首尔交通入门",bD:"交通卡、方向标志、出口号码、公交车，以及遇到问题时怎么办",bGo:"查看",sub:"告诉我你在韩国旅行时好奇的地方。我会亲自去确认，我们一起把这些笔记记录下来。",how:"我们这样一起记录",steps:["告诉我你好奇的地方或问题","我亲自去走一走、确认","确认后的内容记录在这里"],places:"已记录的地方",req:"下一个要去的地方（大家的请求）",reqEmpty:"还没有请求。欢迎第一个推荐地点！",badge:"待确认",ask:"推荐一个地方",askNote:"可以用Google账号登录留言，也可以不登录直接提交。"},
- ja:{basics:"旅の基本情報・全スポット共通",bT:"ソウルの交通ガイド",bD:"交通カード、方面表示、出口番号、バス、困ったときの対処法",bGo:"見る",sub:"韓国旅行で気になった場所を教えてください。実際に行って確かめ、ここに一緒に記録していきます。",how:"こうして一緒に記録します",steps:["気になる場所や疑問を教えてください","実際に歩いて確かめます","確かめた内容をここに記録します"],places:"これまでに記録した場所",req:"次に行く場所（リクエスト）",reqEmpty:"まだリクエストはありません。最初のリクエストをお待ちしています！",badge:"確認予定",ask:"気になる場所を教える",askNote:"Googleでログインして投稿するか、ログインなしでも送れます。"},
- ar:{basics:"معلومات أساسية · لكل الأماكن",bT:"التنقل في سيول",bD:"بطاقات المواصلات ولافتات الاتجاه وأرقام المخارج والحافلات، وماذا تفعل إذا علقت",bGo:"عرض",sub:"أخبرني عن الأماكن في كوريا التي تثير فضولك. سأذهب إليها وأتحقق منها بنفسي، ونكتب هذه الملاحظات معاً.",how:"هكذا نكتب الملاحظات معاً",steps:["أخبرني بمكان أو سؤال","أذهب إليه وأتحقق منه سيراً على الأقدام","أضيف ما تحققت منه هنا"],places:"الأماكن حتى الآن",req:"الوجهة التالية (طلباتكم)",reqEmpty:"لا توجد طلبات بعد. كن أول من يقترح مكاناً!",badge:"سيتم التحقق",ask:"اقترح مكاناً",askNote:"انشر عبر تسجيل الدخول بحساب Google، أو أرسل دون تسجيل الدخول."},
- fa:{basics:"اطلاعات پایه سفر · برای همه مکان‌ها",bT:"رفت‌وآمد در سئول",bD:"کارت حمل‌ونقل، تابلوهای جهت، شماره خروجی‌ها، اتوبوس و اینکه اگر گیر کردید چه کنید",bGo:"دیدن",sub:"جاهایی در کره را که درباره‌شان کنجکاوید به من بگویید. خودم می‌روم و بررسی می‌کنم و این یادداشت‌ها را با هم می‌نویسیم.",how:"این‌طور با هم می‌نویسیم",steps:["جا یا پرسشی را به من بگویید","خودم می‌روم و پیاده بررسی می‌کنم","نتیجه را اینجا می‌نویسم"],places:"جاهایی که تا حالا نوشته‌ایم",req:"مقصد بعدی (درخواست‌های شما)",reqEmpty:"هنوز درخواستی نیست. اولین نفری باشید که جایی پیشنهاد می‌دهد!",badge:"در انتظار بررسی",ask:"پیشنهاد یک مکان",askNote:"با ورود به Google بنویسید، یا بدون ورود بفرستید."},
- tr:{basics:"Temel bilgiler · tüm yerler için",bT:"Seul'de ulaşım",bD:"Ulaşım kartları, yön tabelaları, çıkış numaraları, otobüsler ve takılırsanız ne yapmalı",bGo:"Gör",sub:"Kore'de merak ettiğiniz yerleri bana söyleyin. Oraya gidip yerinde kontrol edeceğim ve bu notları birlikte oluşturacağız.",how:"Notları birlikte böyle oluşturuyoruz",steps:["Merak ettiğiniz bir yeri ya da soruyu söyleyin","Oraya gidip yürüyerek kontrol ederim","Kontrol ettiklerimi buraya eklerim"],places:"Şimdiye kadarki yerler",req:"Sıradaki yer (istekleriniz)",reqEmpty:"Henüz istek yok. İlk öneriyi siz yapın!",badge:"Kontrol edilecek",ask:"Bir yer önerin",askNote:"Google ile giriş yaparak yazın ya da giriş yapmadan gönderin."}
+ ko:{tog:"함께 만들어요",howD:"궁금한 곳을 알려 주면 직접 가서 확인해요",reqD:"알려 주신 곳 중 아직 못 가 본 곳",all:"전체 항목",basics:"여행 기본 정보 · 모든 장소 공통",bT:"서울 교통 처음 이용하기",bD:"교통카드, ‘방면’ 표지, 출구 번호, 버스, 막혔을 때 대처법",bGo:"보기",sub:"여행하면서 궁금했던 곳을 알려 주세요. 직접 가서 확인하고, 여기에 함께 기록해 나가요.",how:"이렇게 함께 기록해요",steps:["궁금한 곳이나 궁금한 점을 알려 주세요","직접 가서 걷고 확인해요","확인한 내용을 여기에 기록해요"],places:"지금까지 기록한 곳",req:"다음에 가 볼 곳 (요청받은 곳)",reqEmpty:"아직 요청된 곳이 없어요. 첫 번째로 알려 주세요!",badge:"확인 예정",ask:"궁금한 곳 알려 주기",askNote:"구글 로그인으로 쓰거나, 로그인 없이도 보낼 수 있어요."},
+ en:{tog:"Build it with me",howD:"Tell me a place, I go and check it",reqD:"Places you asked for, not visited yet",all:"All topics",basics:"Travel basics · for every place",bT:"Getting around Seoul",bD:"Transit cards, direction signs, exit numbers, buses, and what to do when you get stuck",bGo:"Open",sub:"Tell me about places in Korea you're curious about. I'll go there, check things on foot, and we'll build these notes together.",how:"How we build these notes",steps:["Tell me a place or a question","I go there and check it on foot","The notes go up here"],places:"Places so far",req:"Next to visit (your requests)",reqEmpty:"No requests yet. Be the first to suggest a place!",badge:"To be checked",ask:"Suggest a place",askNote:"Post with Google sign-in, or send without signing in."},
+ zh:{tog:"一起记录",howD:"告诉我地方，我亲自去确认",reqD:"大家提出、还没去过的地方",all:"全部项目",basics:"旅行基本信息 · 所有地点通用",bT:"首尔交通入门",bD:"交通卡、方向标志、出口号码、公交车，以及遇到问题时怎么办",bGo:"查看",sub:"告诉我你在韩国旅行时好奇的地方。我会亲自去确认，我们一起把这些笔记记录下来。",how:"我们这样一起记录",steps:["告诉我你好奇的地方或问题","我亲自去走一走、确认","确认后的内容记录在这里"],places:"已记录的地方",req:"下一个要去的地方（大家的请求）",reqEmpty:"还没有请求。欢迎第一个推荐地点！",badge:"待确认",ask:"推荐一个地方",askNote:"可以用Google账号登录留言，也可以不登录直接提交。"},
+ ja:{tog:"一緒につくる",howD:"場所を教えてくれたら、実際に行って確かめます",reqD:"リクエストされた、まだ行っていない場所",all:"項目一覧",basics:"旅の基本情報・全スポット共通",bT:"ソウルの交通ガイド",bD:"交通カード、方面表示、出口番号、バス、困ったときの対処法",bGo:"見る",sub:"韓国旅行で気になった場所を教えてください。実際に行って確かめ、ここに一緒に記録していきます。",how:"こうして一緒に記録します",steps:["気になる場所や疑問を教えてください","実際に歩いて確かめます","確かめた内容をここに記録します"],places:"これまでに記録した場所",req:"次に行く場所（リクエスト）",reqEmpty:"まだリクエストはありません。最初のリクエストをお待ちしています！",badge:"確認予定",ask:"気になる場所を教える",askNote:"Googleでログインして投稿するか、ログインなしでも送れます。"},
+ ar:{tog:"لنكتبها معاً",howD:"أخبرني بمكان وسأذهب لأتحقق منه",reqD:"أماكن طلبتموها ولم أزرها بعد",all:"كل المواضيع",basics:"معلومات أساسية · لكل الأماكن",bT:"التنقل في سيول",bD:"بطاقات المواصلات ولافتات الاتجاه وأرقام المخارج والحافلات، وماذا تفعل إذا علقت",bGo:"عرض",sub:"أخبرني عن الأماكن في كوريا التي تثير فضولك. سأذهب إليها وأتحقق منها بنفسي، ونكتب هذه الملاحظات معاً.",how:"هكذا نكتب الملاحظات معاً",steps:["أخبرني بمكان أو سؤال","أذهب إليه وأتحقق منه سيراً على الأقدام","أضيف ما تحققت منه هنا"],places:"الأماكن حتى الآن",req:"الوجهة التالية (طلباتكم)",reqEmpty:"لا توجد طلبات بعد. كن أول من يقترح مكاناً!",badge:"سيتم التحقق",ask:"اقترح مكاناً",askNote:"انشر عبر تسجيل الدخول بحساب Google، أو أرسل دون تسجيل الدخول."},
+ fa:{tog:"با هم بسازیم",howD:"جایی را بگویید، خودم می‌روم و بررسی می‌کنم",reqD:"جاهایی که خواستید و هنوز نرفته‌ام",all:"همه موضوع‌ها",basics:"اطلاعات پایه سفر · برای همه مکان‌ها",bT:"رفت‌وآمد در سئول",bD:"کارت حمل‌ونقل، تابلوهای جهت، شماره خروجی‌ها، اتوبوس و اینکه اگر گیر کردید چه کنید",bGo:"دیدن",sub:"جاهایی در کره را که درباره‌شان کنجکاوید به من بگویید. خودم می‌روم و بررسی می‌کنم و این یادداشت‌ها را با هم می‌نویسیم.",how:"این‌طور با هم می‌نویسیم",steps:["جا یا پرسشی را به من بگویید","خودم می‌روم و پیاده بررسی می‌کنم","نتیجه را اینجا می‌نویسم"],places:"جاهایی که تا حالا نوشته‌ایم",req:"مقصد بعدی (درخواست‌های شما)",reqEmpty:"هنوز درخواستی نیست. اولین نفری باشید که جایی پیشنهاد می‌دهد!",badge:"در انتظار بررسی",ask:"پیشنهاد یک مکان",askNote:"با ورود به Google بنویسید، یا بدون ورود بفرستید."},
+ tr:{tog:"Birlikte oluşturalım",howD:"Bir yer söyleyin, gidip kontrol edeyim",reqD:"İstediğiniz ama henüz gidilmeyen yerler",all:"Tüm konular",basics:"Temel bilgiler · tüm yerler için",bT:"Seul'de ulaşım",bD:"Ulaşım kartları, yön tabelaları, çıkış numaraları, otobüsler ve takılırsanız ne yapmalı",bGo:"Gör",sub:"Kore'de merak ettiğiniz yerleri bana söyleyin. Oraya gidip yerinde kontrol edeceğim ve bu notları birlikte oluşturacağız.",how:"Notları birlikte böyle oluşturuyoruz",steps:["Merak ettiğiniz bir yeri ya da soruyu söyleyin","Oraya gidip yürüyerek kontrol ederim","Kontrol ettiklerimi buraya eklerim"],places:"Şimdiye kadarki yerler",req:"Sıradaki yer (istekleriniz)",reqEmpty:"Henüz istek yok. İlk öneriyi siz yapın!",badge:"Kontrol edilecek",ask:"Bir yer önerin",askNote:"Google ile giriş yaparak yazın ya da giriş yapmadan gönderin."}
 };
 const S={
  ko:{title:"가봤어",tag:"Gabwasseo · 한국인이 직접 가 보고 쓴 여행 메모",sub:"직접 걸어 보고 확인한 한국 여행지 메모예요. 관광객이 자주 묻는 것들을 정리해 두었어요.",city:"서울 · 종로구",name:"경복궁",desc:"화장실 위치, 수문장 교대식 시간, 출구, 북촌 가는 길",go:"보기",more:"다녀온 곳이 생기면 하나씩 추가할게요.",foot:"개인이 정리한 비공식 메모예요. 어떤 관광 기관과도 관련이 없어요. 마지막 업데이트: 2026년 12월"},
@@ -206,17 +235,45 @@ function render(){
   document.documentElement.dir=(lang==="ar"||lang==="fa")?"rtl":"ltr";
   $("title").textContent=t.title;$("tagline").textContent=t.tag;$("sub").textContent=t.sub;$("cityG").textContent=t.city;$("nameG").textContent=t.name;
   const x=X[lang];
-  $("sub").textContent=x.sub;$("howTitle").textContent=x.how;$("placesTitle").textContent=x.places;$("reqTitle").textContent=x.req;$("basicsTitle").textContent=x.basics;$("bT").textContent=x.bT;$("bD").textContent=x.bD;$("bGo").textContent=x.bGo;
+  $("sub").textContent=x.sub;$("howTitle").textContent=x.how;$("placesTitle").textContent=x.places;$("reqTitle").textContent=x.req;$("basicsTitle").textContent=x.basics;$("bT").textContent=x.bT;$("bD").textContent=x.bD;$("togTitle").textContent=x.tog;
   $("steps").innerHTML="";x.steps.forEach((st,i)=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent=String(i+1);const sp=document.createElement("span");sp.textContent=st;li.append(b,sp);$("steps").append(li)});
   $("askBox").hidden=!FORM_URL;if(FORM_URL){$("askBtn").href=FORM_URL;$("askBtn").textContent=x.ask;$("askNote").textContent=x.askNote}
   $("reqs").innerHTML="";
   if(!REQUESTS.length){const li=document.createElement("li");li.className="empty";li.textContent=x.reqEmpty;$("reqs").append(li)}
   else REQUESTS.forEach(r=>{const li=document.createElement("li");const n=document.createElement("span");n.textContent=r[lang]||r.en||r.ko||r.text;const bd=document.createElement("span");bd.className="badge";bd.textContent=x.badge;li.append(n,bd);$("reqs").append(li)});
-  $("descG").textContent=t.desc;$("goG").textContent=t.go;$("foot").textContent=t.foot;
+  $("descG").textContent=t.desc;$("foot").textContent=t.foot;
+  $("reqAsk").hidden=!FORM_URL;if(FORM_URL){$("reqAskBtn").href=FORM_URL;$("reqAskBtn").textContent=x.ask}
+  const rtl=lang==="ar"||lang==="fa";
+  $("tgrid").innerHTML="";
+  [["how",x.how,x.howD,"var(--blue)",'<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4"/>',0],["requests",x.req,x.reqD,"var(--red)",'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',REQUESTS.length]].forEach(([k,tt,dd,c,ic,n])=>{
+    const a=document.createElement("a");a.className="tile";a.href="#"+k;a.style.setProperty("--c",c);
+    a.innerHTML='<span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg></span>';
+    const b=document.createElement("b");b.textContent=tt;const sm=document.createElement("small");sm.textContent=dd;a.append(b,sm);
+    if(n){const bd=document.createElement("span");bd.className="bd";bd.textContent=String(n);a.append(bd)}
+    $("tgrid").append(a)});
+  document.querySelectorAll(".vback").forEach(b=>b.textContent=(rtl?"→ ":"← ")+x.all);
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
 }
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("gbg-lang",lang)}catch(_){}render()});
+// ---------- topics ----------
+const VIEWS=["how","requests"];let fromList=false;
+function fromHash(scroll){
+  const h=decodeURIComponent(location.hash.slice(1)), v=VIEWS.includes(h)?h:"";
+  document.querySelectorAll(".land").forEach(e=>e.classList.toggle("off",!!v));
+  document.querySelectorAll("[data-v]").forEach(e=>e.classList.toggle("off",e.dataset.v!==v));
+  $("vbarTop").classList.toggle("off",!v);$("vbarBot").classList.toggle("off",!v);requestAnimationFrame(()=>{const bb=document.getElementById("vbarBot");if(bb&&!bb.classList.contains("off")&&document.documentElement.scrollHeight<innerHeight*1.35)bb.classList.add("off")});
+  if(!scroll)return;
+  if(v){try{$("vbarTop").scrollIntoView({block:"start"})}catch(_){}}else window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".tile"))fromList=true});
+document.querySelectorAll(".vback").forEach(b=>b.addEventListener("click",()=>{
+  if(fromList){fromList=false;history.back();return}
+  history.pushState(null,"",location.pathname+location.search);fromHash(true);
+}));
+window.addEventListener("hashchange",()=>fromHash(true));
+window.addEventListener("popstate",()=>{if(!location.hash){fromList=false;fromHash(true)}});
 render();
+fromHash(!!location.hash);
 document.addEventListener("kfn:requests",render);
 })();
 </script>

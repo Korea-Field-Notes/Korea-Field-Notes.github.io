@@ -1167,7 +1167,7 @@ function setView(v){
   view=VIEWS.includes(v)?v:"";
   document.querySelectorAll("[data-v]").forEach(e=>e.classList.toggle("off",e.dataset.v!==view));
   $("topics").classList.toggle("off",!!view);
-  $("vbarTop").classList.toggle("off",!view); $("vbarBot").classList.toggle("off",!view);
+  $("vbarTop").classList.toggle("off",!view); $("vbarBot").classList.toggle("off",!view);requestAnimationFrame(()=>{const bb=document.getElementById("vbarBot");if(bb&&!bb.classList.contains("off")&&document.documentElement.scrollHeight<innerHeight*1.35)bb.classList.add("off")});
 }
 function fromHash(scroll){
   let h=decodeURIComponent(location.hash.slice(1));

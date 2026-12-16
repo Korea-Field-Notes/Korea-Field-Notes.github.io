@@ -27,7 +27,20 @@ h2{font-size:17px;margin:22px 0 6px}
 p,li{margin:4px 0}
 ul{padding-inline-start:20px}
 .muted{color:var(--muted);font-size:13.5px}
-section{border-top:1px solid var(--line);margin-top:28px;padding-top:6px}
+.pvl{display:flex;gap:6px;margin:14px 0 0}
+.pvl button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.pvl button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:700}
+.off{display:none!important}
+/* each numbered heading folds; tap to open */
+details.pi{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:8px 0}
+details.pi summary{list-style:none;cursor:pointer;padding:12px 44px 12px 14px;position:relative;font-weight:700;font-size:16px}
+[dir=rtl] details.pi summary{padding:12px 14px 12px 44px}
+details.pi summary::-webkit-details-marker{display:none}
+details.pi summary::after{content:"+";position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;line-height:1}
+details.pi[open] summary::after{content:"−"}
+details.pi .pb{padding:0 14px 12px}
+.pv h1{margin-bottom:4px}
+.pv>.muted{margin-bottom:14px}
 a{color:var(--blue)}
 </style>
 <script src="../assets/nav.js?v=1ca013b1" data-root="../" data-base-pad="max(18px, env(safe-area-inset-left, 0px))"></script>
@@ -35,7 +48,9 @@ a{color:var(--blue)}
 <body>
 <div class="wrap">
 <span data-kfn-slot></span>
+<div class="pvl" id="pvl" role="group" aria-label="Language" hidden><button type="button" data-p="ko" lang="ko">한국어</button><button type="button" data-p="en" lang="en">English</button></div>
 
+<section class="pv" lang="ko" id="pv-ko">
 <h1>개인정보 처리방침</h1>
 <p class="muted">가봤어(Gabwasseo) · 시행일 2026년 12월 10일</p>
 
@@ -79,7 +94,9 @@ a{color:var(--blue)}
 <h2>7. 문의</h2>
 <p>개인정보에 관한 요청이나 문의는 <a href="../suggest/">궁금한 곳 알려 주기</a> 페이지의 "로그인 없이 보내기"로 보내 주세요.</p>
 
-<section lang="en" dir="ltr">
+</section>
+
+<section class="pv" lang="en" dir="ltr" id="pv-en">
 <h1>Privacy policy</h1>
 <p class="muted">Gabwasseo · Effective 10 December 2026</p>
 <h2>1. Who runs this site</h2>
@@ -106,5 +123,26 @@ a{color:var(--blue)}
 <p>For privacy requests, use "Send without signing in" on the <a href="../suggest/">Suggest a place</a> page.</p>
 </section>
 </div>
+<script>
+(function(){
+"use strict";
+// fold every numbered heading into a tap-to-open item (without script the full text still shows)
+document.querySelectorAll(".pv").forEach(sec=>{
+  [...sec.querySelectorAll("h2")].forEach(h=>{
+    const d=document.createElement("details");d.className="pi";const sm=document.createElement("summary");sm.textContent=h.textContent;const body=document.createElement("div");body.className="pb";
+    let n=h.nextElementSibling;while(n&&n.tagName!=="H2"){const nx=n.nextElementSibling;body.appendChild(n);n=nx}
+    d.append(sm,body);h.replaceWith(d);
+  });
+});
+let pl="en";
+try{const s=localStorage.getItem("gbg-lang");if(s)pl=s==="ko"?"ko":"en";else if(/^ko/i.test(navigator.language||""))pl="ko"}catch(_){if(/^ko/i.test(navigator.language||""))pl="ko"}
+if(location.hash==="#ko"||location.hash==="#en")pl=location.hash.slice(1);
+function show(l){pl=l;document.documentElement.lang=l;document.getElementById("pv-ko").classList.toggle("off",l!=="ko");document.getElementById("pv-en").classList.toggle("off",l!=="en");
+  document.querySelectorAll("#pvl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===l))}
+document.getElementById("pvl").hidden=false;
+document.getElementById("pvl").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)show(b.dataset.p)});
+show(pl);
+})();
+</script>
 </body>
 </html>
