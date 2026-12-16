@@ -140,6 +140,15 @@ td.done{color:var(--muted);opacity:.72}
 .golink{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--bg)}
 .golink b{color:var(--accent)}
 .gsteps bdi{white-space:nowrap}
+/* hanbok */
+.hbfree{margin:0;font-weight:700;font-size:15px;padding:9px 12px;border-radius:10px;background:var(--court)}
+.hbmap{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.hbt{font-family:var(--font-body);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.hbt.s{font-size:12px;fill:var(--muted)}
+.hbt.b{font-size:13px;font-weight:700}
+.hbt.z{font-size:13px;font-weight:700;fill:var(--accent)}
+.hbl{margin:0;padding-inline-start:20px;font-size:14.5px;line-height:1.55}
+.hbl li{margin:0 0 5px}
 .btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:9px;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.warn{color:var(--red);border-color:var(--red)}
@@ -271,6 +280,8 @@ header.hero .langs button[aria-pressed="true"]{background:#fff;color:#14213d;bor
   </div>
 
   <section class="card" id="getting"></section>
+
+  <section class="card" id="hanbok"></section>
 
   <section class="card" id="cer"></section>
 
@@ -997,6 +1008,57 @@ function renderGet(){
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go]");if(!b)return;goFrom=b.dataset.go;try{localStorage.setItem("gbg-from",goFrom)}catch(_){}renderGet()});
 
+// ---------- hanbok (area-level info only; no shop is recommended; shop list waits for a field check) ----------
+const HB={
+ ko:{h:"한복 입고 가기",free:"한복을 입으면 경복궁에 무료로 들어가요.",items:["대여점은 경복궁역 3번·4번 출구 주변에 많이 모여 있어요.","요금은 가게와 구성마다 달라요. 2만~4만 원대가 많고, 머리 손질과 장신구는 따로 받는 곳이 많아요.","빌리는 시간이 정해져 있어요. 반납 시간을 꼭 확인하세요. 늦으면 추가 요금이 붙어요.","오전 10시~오후 2시는 붐벼요. 일찍 가면 고르기 편해요.","히잡과 함께 입을 수 있게 도와주는 곳도 있어요. 예약할 때 물어보세요.","화요일은 경복궁이 쉬어요. 대여점도 쉬는 곳이 있어요."],check:"대여점 위치는 현장에서 확인할 예정이에요. 특정 가게를 추천하지 않아요. 무료 입장 기준은 궁능유적본부 안내를 따라요."},
+ en:{h:"Visiting in hanbok",free:"Wear a hanbok and entry to Gyeongbokgung is free.",items:["Rental shops cluster around Exits 3 and 4 of Gyeongbokgung Station.","Prices vary by shop and package. Many are around ₩20,000–40,000, and hair styling and accessories often cost extra.","Rentals have a set time. Check when to return it: late returns cost extra.","10 am to 2 pm is busy. Go early for more choice.","Some shops help you wear a hanbok with a hijab. Ask when you book.","The palace is closed on Tuesdays, and some shops close too."],check:"Shop locations are still to be checked on foot. No shop is recommended here. Free entry follows the palace authority's hanbok guidelines."},
+ zh:{h:"穿韩服去",free:"穿韩服可以免费进入景福宫。",items:["韩服租赁店多集中在景福宫站3号、4号出口附近。","价格因店铺和套餐而不同，多在2万～4万韩元，发型和饰品很多店另外收费。","租借时间有限制，请确认归还时间，晚还会加收费用。","上午10点到下午2点人多，早点去更好挑选。","也有店可以帮忙搭配头巾（希贾布）穿韩服，预约时可以问问。","景福宫周二闭馆，有些租赁店也休息。"],check:"租赁店位置之后会去现场确认。这里不推荐任何店铺。免费入场以宫陵遗迹本部的韩服指南为准。"},
+ ja:{h:"韓服を着て行く",free:"韓服を着ると景福宮に無料で入れます。",items:["レンタル店は景福宮駅の3番・4番出口のまわりに集まっています。","料金は店やプランによって違います。2万～4万ウォンが多く、ヘアセットや小物は別料金の店が多いです。","借りられる時間が決まっています。返却時間を必ず確認してください。遅れると追加料金がかかります。","午前10時～午後2時は混みます。早めに行くと選びやすいです。","ヒジャブと合わせて着られるよう手伝ってくれる店もあります。予約のときに聞いてみてください。","火曜日は景福宮が休みで、休むレンタル店もあります。"],check:"レンタル店の場所は、これから現地で確認します。特定の店はおすすめしていません。無料入場の基準は宮陵遺跡本部の案内に従います。"},
+ ar:{h:"زيارة القصر بالهانبوك",free:"ارتدِ الهانبوك (اللباس الكوري التقليدي) وادخل غيونغبوكغونغ مجاناً.",items:["تتجمع محلات تأجير الهانبوك حول المخرجين 3 و4 في محطة غيونغبوكغونغ.","تختلف الأسعار حسب المحل والباقة، وكثير منها بين 20,000 و40,000 وون تقريباً، وتصفيف الشعر والإكسسوارات غالباً بتكلفة إضافية.","مدة الاستئجار محددة، فتأكد من وقت الإرجاع؛ التأخير يكلّف رسوماً إضافية.","الفترة من 10 صباحاً إلى 2 ظهراً مزدحمة، والذهاب مبكراً يمنحك خيارات أكثر.","بعض المحلات تساعدك على ارتداء الهانبوك مع الحجاب، فاسأل عند الحجز.","القصر مغلق يوم الثلاثاء، وبعض المحلات تغلق أيضاً."],check:"لم أتحقق بعد من مواقع المحلات في المكان. لا أوصي بأي محل هنا. الدخول المجاني يتبع إرشادات الجهة المسؤولة عن القصور بشأن الهانبوك."},
+ fa:{h:"رفتن با هانبوک",free:"با پوشیدن هانبوک (لباس سنتی کره) ورود به گیونگ‌بوک‌گونگ رایگان است.",items:["مغازه‌های کرایه هانبوک دور خروجی‌های 3 و 4 ایستگاه گیونگ‌بوک‌گونگ جمع شده‌اند.","قیمت بسته به مغازه و بسته فرق می‌کند؛ بیشترشان حدود 20,000 تا 40,000 وون است و آرایش مو و لوازم جانبی اغلب جداگانه حساب می‌شود.","زمان کرایه مشخص است. حتماً ساعت بازگرداندن را بپرسید؛ دیرکرد هزینه اضافه دارد.","ساعت 10 صبح تا 2 بعدازظهر شلوغ است. زودتر بروید تا راحت‌تر انتخاب کنید.","بعضی مغازه‌ها کمک می‌کنند هانبوک را با حجاب بپوشید. هنگام رزرو بپرسید.","کاخ سه‌شنبه‌ها تعطیل است و بعضی مغازه‌ها هم تعطیل‌اند."],check:"مکان مغازه‌ها هنوز در محل بررسی نشده است. هیچ مغازه‌ای را توصیه نمی‌کنم. ورود رایگان طبق راهنمای هانبوک نهاد مسئول کاخ‌هاست."},
+ tr:{h:"Hanbokla ziyaret",free:"Hanbok (geleneksel Kore kıyafeti) giyerseniz Gyeongbokgung'a giriş ücretsizdir.",items:["Kiralama dükkânları Gyeongbokgung İstasyonu'nun 3 ve 4 numaralı çıkışları çevresinde toplanır.","Fiyatlar dükkâna ve pakete göre değişir; çoğu yaklaşık 20.000–40.000 won, saç ve aksesuar çoğu yerde ekstra ücretlidir.","Kiralama süresi bellidir. Teslim saatini mutlaka sorun; geç kalırsanız ek ücret alınır.","Sabah 10 ile öğleden sonra 2 arası kalabalıktır. Erken giderseniz daha rahat seçersiniz.","Bazı dükkânlar hanboku başörtüsüyle giymenize yardım eder. Rezervasyonda sorun.","Saray salı günleri kapalıdır; bazı dükkânlar da kapanır."],check:"Dükkân konumları henüz yerinde kontrol edilmedi. Burada hiçbir dükkân önerilmiyor. Ücretsiz giriş, saray yönetiminin hanbok kurallarına göredir."}
+};
+// sketch of the shop area: station under the Sajik-ro × Jahamun-ro junction, shops in the block toward the palace's west wall
+const HBM={
+ ko:["경복궁","국립고궁박물관","사직로","자하문로","","경복궁역","한복 대여점이|모인 곳","서촌","약도예요. 대여점이 모인 곳과 출구 위치는 대략이에요."],
+ en:["Gyeongbokgung","Palace Museum","Sajik-ro","Jahamun-ro","","Gyeongbokgung Stn.","Hanbok rental|shops","Seochon","A sketch, not to scale. The shop area and exits are approximate."],
+ zh:["景福宫","国立古宫博物馆","社稷路","紫霞门路","","景福宫站","韩服租赁店|集中区","西村","示意图，不按比例。租赁店区域和出口位置为大概位置。"],
+ ja:["景福宮","国立古宮博物館","社稷路","紫霞門路","","景福宮駅","韓服レンタル店が|集まる所","西村","略図です。レンタル店の集まる場所と出口の位置はおおよそです。"],
+ ar:["غيونغبوكغونغ","متحف القصور","شارع ساجيك","شارع جاهامون","","محطة غيونغبوكغونغ","محلات تأجير|الهانبوك","سوتشون","رسم تقريبي بلا مقياس رسم. منطقة المحلات والمخارج تقريبية."],
+ fa:["گیونگ‌بوک‌گونگ","موزه کاخ","خیابان ساجیک","خیابان جاهامون","","ایستگاه گیونگ‌بوک‌گونگ","مغازه‌های کرایه|هانبوک","سوچون","نقشه تقریبی و بدون مقیاس است. محدوده مغازه‌ها و خروجی‌ها تقریبی است."],
+ tr:["Gyeongbokgung","Saray Müzesi","Sajik-ro","Jahamun-ro","","Gyeongbokgung İst.","Hanbok kiralama","Seochon","Ölçeksiz bir krokidir. Dükkân bölgesi ve çıkışlar yaklaşıktır."]
+};
+function hbMap(){
+  const m=HBM[lang], e=esc;
+  const ex=(x,y,n)=>`<g><rect x="${x-11}" y="${y-11}" width="22" height="22" rx="4" fill="#ffd400"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#111">${n}</text></g>`;
+  return `<svg class="hbmap" viewBox="0 0 360 250" role="img" aria-label="${e(m[6].replace("|"," "))}" direction="ltr">
+<rect x="0" y="0" width="360" height="250" fill="var(--bg)"/>
+<rect x="246" y="0" width="114" height="176" fill="var(--court)" stroke="var(--line)" stroke-width="2"/>
+<path d="M246 0V176" stroke="var(--roof)" stroke-width="5"/>
+<text class="hbt b" x="303" y="58" text-anchor="middle">${e(m[0])}</text>
+<rect x="256" y="128" width="94" height="34" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+<text class="hbt s" x="303" y="150" text-anchor="middle">${e(m[1])}</text>
+<rect x="0" y="182" width="360" height="22" fill="var(--line)" opacity=".55"/>
+<text class="hbt s" x="38" y="224" text-anchor="middle">${e(m[2])}</text>
+<rect x="88" y="0" width="20" height="182" fill="var(--line)" opacity=".55"/>
+<text class="hbt s" transform="translate(80 60) rotate(-90)" text-anchor="middle">${e(m[3])}</text>
+<rect x="232" y="0" width="10" height="182" fill="var(--line)" opacity=".4"/>
+<rect x="116" y="44" width="110" height="128" rx="14" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text class="hbt z" x="171" y="${m[6].includes("|")?90:98}" text-anchor="middle">${m[6].split("|").map((t,k)=>`<tspan x="171" dy="${k?17:0}">${e(t)}</tspan>`).join("")}</text>
+<g fill="var(--accent)">${[[140,126],[164,148],[192,126],[210,150],[142,62],[206,62]].map(([x,y])=>`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2"/>`).join("")}</g>
+<text class="hbt s" x="44" y="30" text-anchor="middle">${e(m[7])}</text>
+<path d="M98 193 L270 170" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<circle cx="98" cy="193" r="13" fill="#ef7c1c" stroke="var(--bg)" stroke-width="3"/><text x="98" y="198" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">3</text>
+<text class="hbt s" x="98" y="244" text-anchor="middle">${e(m[5])}</text>
+${ex(124,150,"3")}${ex(156,178,"4")}${ex(268,174,"5")}
+<g transform="translate(336 214)"><circle r="13" fill="var(--surface)" stroke="var(--line)"/><path d="M0 -9 L5 4 L0 1 L-5 4Z" fill="var(--ink)"/><text y="-16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">N</text></g>
+</svg><p class="fine">${e(m[8])}</p>`;
+}
+function renderHanbok(){
+  const H=HB[lang];
+  $("hanbok").innerHTML=`<h2>${esc(H.h)}</h2><p class="hbfree">${esc(H.free)}</p>${hbMap()}<ul class="hbl">${H.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="fine">${esc(H.check)}</p>`;
+}
+
 // ---------- ceremony ----------
 function seoulNow(){
   const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
@@ -1028,7 +1090,7 @@ function render(){
   $("maphint").textContent=(me?L.hintSetOk:L.hintSet);
   $("foot").textContent=PF[lang].foot;
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  renderChips(); renderAnswer(); drawMap(); renderGet(); renderCer(); renderToday(); renderFaq(); renderFb(); if(isOwner)renderAdmin();
+  renderChips(); renderAnswer(); drawMap(); renderGet(); renderHanbok(); renderCer(); renderToday(); renderFaq(); renderFb(); if(isOwner)renderAdmin();
 }
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("gbg-lang",lang)}catch(_){}render()});
 setInterval(()=>{renderCer();if(target==="next")renderAnswer()},30000);
