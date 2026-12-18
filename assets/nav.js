@@ -126,6 +126,31 @@ function countVisit(){
 }
 countVisit();
 
+// Page views: +1 on pages/<page> once per browser per day per page (home, gyeongbokgung, transit, ...).
+// Sent on its own so the public total keeps counting even if this write is refused.
+// Nobody can read these from the site; only the owner sees them in the Firebase console.
+function pageKey(){
+  var seg = location.pathname.split("/").filter(function(x){ return x && x !== "index.html"; });
+  if (seg.length && ["ko","en","zh","ja","ar","fa","tr"].indexOf(seg[0]) >= 0) seg.shift();
+  var k = (seg[0] || "home").toLowerCase();
+  return /^[a-z0-9-]{1,40}$/.test(k) ? k : "";
+}
+function countPage(){
+  if (!COUNTER.project || !COUNTER.key || !window.fetch) return;
+  var k = pageKey(), day = kstDay(), seen = {};
+  if (!k) return;
+  try { seen = JSON.parse(localStorage.getItem("kfn-page-days") || "{}") || {}; } catch(_) {}
+  if (seen[k] === day) return;
+  seen[k] = day;
+  try { localStorage.setItem("kfn-page-days", JSON.stringify(seen)); } catch(_) {}
+  var docs = "projects/" + COUNTER.project + "/databases/(default)/documents/";
+  fetch("https://firestore.googleapis.com/v1/" + docs.slice(0,-1) + ":commit?key=" + COUNTER.key, {method:"POST", keepalive:true,
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({writes:[{update:{name:docs + "pages/" + k, fields:{}}, updateMask:{fieldPaths:[]},
+      updateTransforms:[{fieldPath:"n", increment:{integerValue:"1"}}]}]})}).catch(function(){});
+}
+countPage();
+
 var css = ""
 + ":root{--kfn-w:248px;--kfn-bg:#ffffff;--kfn-ink:#0a1226;--kfn-muted:#333d52;--kfn-line:#aab4c6;--kfn-accent:#153f96;--kfn-soft:#e6edf9;--kfn-red:#c9361d;--kfn-yellow:#f5b82e}"
 + "@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]){--kfn-bg:#121a2a;--kfn-ink:#eef2fa;--kfn-muted:#a3adc2;--kfn-line:#2a3550;--kfn-accent:#7aa2f0;--kfn-soft:#1c2740;--kfn-red:#ff7a5c;--kfn-yellow:#f7c650}}"
