@@ -99,6 +99,28 @@ function setVisits(n){
   try { localStorage.setItem("kfn-visits", JSON.stringify({n:n, t:Date.now()})); } catch(_) {}
   try { document.dispatchEvent(new CustomEvent("kfn:visits")); } catch(_) {}
 }
+// Source names for the owner's stats page. Checked in order, so more specific names come first.
+var SOURCES = [["gemini","gemini"],["chatgpt","chatgpt"],["openai","chatgpt"],["perplexity","perplexity"],["claude","claude"],["copilot","copilot"],
+  ["google","google"],["naver","naver"],["daum","daum"],["kakao","kakao"],["bing","bing"],["yahoo","yahoo"],["duckduckgo","duckduckgo"],
+  ["baidu","baidu"],["yandex","yandex"],["ecosia","ecosia"],["facebook","facebook"],["fb","facebook"],["instagram","instagram"],["threads","threads"],
+  ["twitter","x"],["x","x"],["reddit","reddit"],["youtube","youtube"],["tiktok","tiktok"],["pinterest","pinterest"],["line","line"],
+  ["tripadvisor","tripadvisor"],["github","github"]];
+function visitSource(){
+  var r = "", h = "";
+  try { r = document.referrer || ""; } catch(_) {}
+  if (!r) return "direct";
+  try { h = new URL(r).hostname.toLowerCase(); } catch(_) { return "other"; }
+  if (!h) return "other";
+  if (h === location.hostname) return "internal";
+  h = h.replace(/^(www|m|l|lm)\./, "");
+  var parts = h.split(".");
+  if (h === "t.co") return "x";
+  for (var i = 0; i < SOURCES.length; i++) {
+    if (SOURCES[i][0].length < 3 && parts[0] !== SOURCES[i][0]) continue;   // short names (x, t, fb) only as the first part
+    if (parts.indexOf(SOURCES[i][0]) >= 0) return SOURCES[i][1];
+  }
+  return /^[a-z0-9][a-z0-9.-]{0,59}$/.test(h) && h.indexOf(".") > 0 ? h : "other";
+}
 function countVisit(){
   if (!COUNTER.project || !COUNTER.key || !window.fetch) return;
   var docs = "projects/" + COUNTER.project + "/databases/(default)/documents/";
@@ -115,6 +137,11 @@ function countVisit(){
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){ var t = j && j.writeResults && j.writeResults[0] && j.writeResults[0].transformResults; if (t && t[0]) setVisits(t[0].integerValue); })
     .catch(function(){});
+    // Where this visit came from (search engine, social app, another site or "direct"): only the site name, never the
+    // full address or anything about the visitor. Sent on its own so the total keeps counting even if this is refused.
+    var src = visitSource();
+    fetch(api + ":commit?key=" + COUNTER.key, {method:"POST", keepalive:true, headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({writes:[inc1(docs + "src/" + day + "--" + src)]})}).catch(function(){});
   } else if (c && c.n >= COUNTER.SHOW_AT) {
     // Already counted today: show the saved number, refreshed at most every 10 minutes
     if (Date.now() - c.t < 600000) { visits = c.n; return; }
@@ -267,6 +294,9 @@ function build(){
       + ["auto","light","dark"].map(function(v){ return "<button type=\"button\" data-kfn-theme=\"" + v + "\" aria-pressed=\"" + (th===v) + "\">" + esc(t[v]) + "</button>"; }).join("")
       + "</div></div>";
     html += "<a class=\"kfn-priv\" href=\"" + ROOT + "privacy/\">" + esc(t.privacy) + "</a>";
+    // Shown only on a device where the owner has opened the stats page signed in (the stats page sets this flag).
+    var own = false; try { own = localStorage.getItem("kfn-owner") === "1"; } catch(_) {}
+    if (own) html += "<a class=\"kfn-priv kfn-own\" href=\"" + ROOT + "stats/\">\ubc29\ubb38 \ud1b5\uacc4 <small>\u00b7 \ub098\ub9cc \ubcf4\uc5ec\uc694</small></a>";
     side.innerHTML = html;
     var y = new Date().getFullYear();
     copy.textContent = "\u00a9 " + (y > 2026 ? "2026\u2013" + y : "2026") + " Gabwasseo. " + t.copy;

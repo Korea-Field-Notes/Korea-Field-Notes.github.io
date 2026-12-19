@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>방문 통계 · Gabwasseo</title>
+<title>방문 통계 | Gabwasseo : Korea Field Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
@@ -54,8 +54,9 @@ h1{font-size:clamp(26px,6vw,34px);font-weight:900;margin:0;line-height:1.15}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:5px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,0);font-variant-numeric:tabular-nums}
 .legend{font-size:12.5px;color:var(--muted);margin:6px 0 0}
 .rows{display:flex;flex-direction:column;gap:10px}
-.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
-.row .nm{font-weight:700;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(48px,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+.row .nm{font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.row .v{min-width:4.4em;text-align:end;white-space:nowrap}
 .row .tr{height:14px;background:var(--bg);border-radius:7px;overflow:hidden;border:1px solid var(--grid)}
 .row .tr i{display:block;height:100%;background:var(--bar);border-radius:7px}
 .row .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:end;white-space:nowrap}
@@ -112,6 +113,12 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
       <div class="rows" id="pages"></div>
       <p class="fine" id="pagesNote"></p>
     </div>
+
+    <div class="card">
+      <h2>어디서 왔나 (이 기간)</h2>
+      <div class="rows" id="srcs"></div>
+      <p class="fine" id="srcNote"></p>
+    </div>
   </div>
   <footer>© 2026 Gabwasseo</footer>
 </div>
@@ -121,6 +128,10 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
 const CFG={apiKey:"AIzaSyBs6U9DUu7v7CFMdtHh0deyfq4tvY4GIBk",authDomain:"kfn-counter.firebaseapp.com",projectId:"kfn-counter"};
 const SDK="https://www.gstatic.com/firebasejs/10.14.1/";
 const API="https://firestore.googleapis.com/v1/projects/kfn-counter/databases/(default)/documents";
+const SRC_NAMES={direct:"직접 접속",internal:"사이트 안 이동",other:"기타",google:"구글",naver:"네이버",daum:"다음",kakao:"카카오",bing:"빙",yahoo:"야후",duckduckgo:"덕덕고",baidu:"바이두",yandex:"얀덱스",ecosia:"에코시아",
+  facebook:"페이스북",instagram:"인스타그램",threads:"스레드",x:"X (트위터)",reddit:"레딧",youtube:"유튜브",tiktok:"틱톡",pinterest:"핀터레스트",line:"라인",tripadvisor:"트립어드바이저",github:"깃허브",
+  chatgpt:"ChatGPT",gemini:"Gemini",perplexity:"Perplexity",claude:"Claude",copilot:"Copilot"};
+const SEARCH=new Set(["google","naver","daum","bing","yahoo","duckduckgo","baidu","yandex","ecosia"]);
 const PAGE_NAMES={home:"홈",gyeongbokgung:"경복궁",transit:"서울 교통",suggest:"궁금한 곳 알려 주기",privacy:"개인정보 처리방침"};
 // ============================================================================
 const $=id=>document.getElementById(id);
@@ -154,7 +165,10 @@ async function listAll(col,token){
 async function load(token){
   const [days,pd,pages]=await Promise.all([listAll("days",token),listAll("pd",token),listAll("pages",token)]);
   let total=0;try{const r=await fetch(`${API}/stats/total?key=${CFG.apiKey}`);const j=await r.json();total=Number(j.fields.n.integerValue)||0}catch(_){}
-  const D={days:{},pd:{},pages:{},total};
+  // Visit sources: read on its own, so the page still works before the new rule is published.
+  let src=null;try{src=await listAll("src",token)}catch(_){}
+  const D={days:{},pd:{},pages:{},total,src:src?{}:null};
+  if(src)src.forEach(([k,n])=>{const m=/^(\d{4}-\d{2}-\d{2})--([a-z0-9][a-z0-9.-]*)$/.exec(k);if(m){(D.src[m[1]]=D.src[m[1]]||{})[m[2]]=n}});
   days.forEach(([k,n])=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k))D.days[k]=n});
   pd.forEach(([k,n])=>{const m=/^(\d{4}-\d{2}-\d{2})--([a-z0-9-]+)$/.exec(k);if(m){(D.pd[m[1]]=D.pd[m[1]]||{})[m[2]]=n}});
   pages.forEach(([k,n])=>{D.pages[k]=n});
@@ -220,6 +234,33 @@ function render(){
   $("legend").textContent=st.m==="cum"?"선: 그날까지 쌓인 방문 수 (기록 시작일부터)":"막대를 누르면 숫자가 보여요. 같은 브라우저는 하루 1번만 세요. 날짜는 한국 시간이에요.";
   drawChart(series(a,b));
   renderPages(a,b);
+  renderSrc(a,b);
+}
+function bars(box,keys,val,name,extra){
+  const max=Math.max(1,...keys.map(val)), sum=keys.reduce((s,k)=>s+val(k),0);
+  keys.forEach(k=>{
+    const r=document.createElement("div");r.className="row";
+    const nm=document.createElement("span");nm.className="nm";nm.textContent=name(k);
+    const tr=document.createElement("span");tr.className="tr";const i=document.createElement("i");i.style.width=(val(k)/max*100)+"%";tr.append(i);
+    const v=document.createElement("span");v.className="v";v.textContent=fmt(val(k))+" ";
+    const sm=document.createElement("small");sm.textContent=(sum?Math.round(val(k)/sum*100):0)+"%"+(extra?extra(k):"");v.append(sm);
+    r.append(nm,tr,v);box.append(r);
+  });
+}
+function renderSrc(a,b){
+  const box=$("srcs");box.textContent="";
+  const none=t=>{const p=document.createElement("p");p.className="fine";p.style.margin="0";p.textContent=t;box.append(p)};
+  if(!DATA.src){none("방문 경로를 보려면 Firebase 콘솔에서 카운터 규칙을 새로 게시해 주세요.");$("srcNote").textContent="";return}
+  const agg={};for(let d=a;d<=b;d=addDays(d,1)){const o=DATA.src[d];if(o)for(const k in o)agg[k]=(agg[k]||0)+o[k]}
+  const keys=Object.keys(agg).sort((x,y)=>agg[y]-agg[x]);
+  if(!keys.length)none("이 기간에는 아직 방문 경로 기록이 없어요.");
+  else{
+    const s=keys.filter(k=>SEARCH.has(k)).reduce((t,k)=>t+agg[k],0), all=keys.reduce((t,k)=>t+agg[k],0);
+    const p=document.createElement("p");p.className="fine";p.style.margin="0 0 8px";p.textContent=`검색엔진에서 온 방문 ${fmt(s)}회 (${all?Math.round(s/all*100):0}%)`;box.append(p);
+    bars(box,keys,k=>agg[k],k=>SRC_NAMES[k]||k+" (다른 사이트)");
+  }
+  const sd=Object.keys(DATA.src).sort();
+  $("srcNote").textContent=(sd.length?`방문 경로 기록은 ${md(sd[0])}부터 있어요. `:"")+"하루 방문 1번마다 1개씩 세요. 앱(카카오톡, 인스타그램 등)이나 일부 검색은 출처를 알려 주지 않아 '직접 접속'으로 잡힐 수 있어요. 직접 접속에는 주소 입력, 즐겨찾기, 앱 안의 링크가 섞여 있어요.";
 }
 function renderPages(a,b){
   const agg={};for(let d=a;d<=b;d=addDays(d,1)){const o=DATA.pd[d];if(o)for(const k in o)agg[k]=(agg[k]||0)+o[k]}
@@ -276,6 +317,8 @@ document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>
 document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{st.m=b.dataset.m;saveView();render()}));
 ["from","to"].forEach(id=>$(id).addEventListener("change",()=>{const f=$("from").value,t=$("to").value;if(f&&t&&f<=t){st.r="custom";st.from=f;st.to=t;render()}}));
 
+// The owner flag makes the site menu show a "방문 통계" link in the side menu on this device only.
+const ownerFlag=on=>{try{on?localStorage.setItem("kfn-owner","1"):localStorage.removeItem("kfn-owner")}catch(_){}};
 function showDash(D){DATA=D;$("msg").hidden=true;$("dash").hidden=false;render()}
 
 // ---------- sign-in ----------
@@ -291,15 +334,16 @@ async function start(){
       if(e&&e.code==="auth/configuration-not-found"||e&&e.code==="auth/operation-not-allowed")msg("이 프로젝트에서 구글 로그인이 아직 켜져 있지 않아요. Firebase 콘솔 › kfn-counter › Authentication에서 Google을 사용 설정해 주세요.");
       else if(e&&e.code==="auth/unauthorized-domain")msg("이 주소가 로그인 허용 목록에 없어요. Firebase 콘솔 › kfn-counter › Authentication › 설정 › 승인된 도메인에 korea-field-notes.github.io를 추가해 주세요.");
       else if(!(e&&e.code==="auth/popup-closed-by-user"))msg("로그인하지 못했어요. 다시 시도해 주세요.")}};
-  $("out").addEventListener("click",()=>auth.signOut(fa));
+  $("out").addEventListener("click",()=>{ownerFlag(false);auth.signOut(fa)});
   $("reload").addEventListener("click",async()=>{const u=fa.currentUser;if(u){$("reload").disabled=true;try{showDash(await load(await u.getIdToken()))}catch(_){}$("reload").disabled=false}});
   auth.onAuthStateChanged(fa,async u=>{
     if(!u){$("me").hidden=true;$("dash").hidden=true;const b=document.createElement("button");b.className="btn primary";b.type="button";b.textContent="구글로 로그인";b.addEventListener("click",signIn);msg("운영자 계정으로 로그인하면 통계가 보여요.",b);return}
     $("me").hidden=false;$("meName").textContent=u.email||"로그인됨";
     msg("불러오는 중…");
-    try{showDash(await load(await u.getIdToken()))}
+    try{showDash(await load(await u.getIdToken()));ownerFlag(true)}
     catch(e){
       if(e&&e.denied){
+        ownerFlag(false);
         const box=document.createElement("div");
         const p=document.createElement("p");p.textContent="이 계정은 아직 통계를 볼 권한이 없어요. 운영자 계정이 맞다면 아래 계정 번호를 Claude에게 알려 주세요. 보안 규칙에 넣어 드릴게요.";
         const row=document.createElement("div");row.className="uid";const c=document.createElement("code");c.textContent=u.uid;
