@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>방문 통계 · Gabwasseo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* Owner-only visit stats. Not linked anywhere, not in the sitemap, and it does not load the shared site script (so it never counts itself).
+   Data comes from the counter project; its rules let only the owner's account read days/, pages/ and pd/. */
+:root{--bg:#fff;--surface:#edf1f8;--ink:#0a1226;--muted:#333d52;--line:#aab4c6;--grid:#d9dfea;--blue:#153f96;--bar:#2251a8;--red:#c9361d;--yellow:#f5b82e;--green:#1f7a45;
+  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--grid:#232d45;--blue:#7aa2f0;--bar:#7aa2f0;--red:#ff7a5c;--yellow:#f7c650;--green:#6cc48b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--surface:#182033;--ink:#eef2fa;--muted:#a3adc2;--line:#2a3550;--grid:#232d45;--blue:#7aa2f0;--bar:#7aa2f0;--red:#ff7a5c;--yellow:#f7c650;--green:#6cc48b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15.5px;line-height:1.55;overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:860px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(26px,6vw,34px);font-weight:900;margin:0;line-height:1.15}
+.me{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.card h2{font-size:18px;font-weight:900;margin:0 0 10px}
+.msg p{margin:0 0 8px}
+.uid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.uid code{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.chip{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+.range{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.range input{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--bg);color:var(--ink);min-height:40px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi small{display:block;font-size:12.5px;color:var(--muted)}
+.kpi b{display:block;font-size:28px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;margin:2px 0}
+.kpi span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--muted)}
+.chartbox{position:relative}
+#chart{display:block;width:100%;height:260px}
+#chart text{font-family:var(--font);font-size:11px;fill:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:5px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,0);font-variant-numeric:tabular-nums}
+.legend{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+.row .nm{font-weight:700;overflow-wrap:anywhere}
+.row .tr{height:14px;background:var(--bg);border-radius:7px;overflow:hidden;border:1px solid var(--grid)}
+.row .tr i{display:block;height:100%;background:var(--bar);border-radius:7px}
+.row .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:end;white-space:nowrap}
+.row .v small{font-weight:400;color:var(--muted)}
+.fine{font-size:13px;color:var(--muted);margin:10px 0 0}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>방문 통계</h1>
+    <div class="me" id="me" hidden><span id="meName"></span><button class="btn" id="out" type="button">로그아웃</button></div>
+  </header>
+  <p class="fine" style="margin-top:6px">운영자만 볼 수 있는 페이지예요. 이 페이지를 연 것은 방문 수에 들어가지 않아요.</p>
+
+  <div class="card msg" id="msg"><p id="msgText">불러오는 중…</p><div id="msgMore"></div></div>
+
+  <div id="dash" hidden>
+    <div class="ctrl" role="group" aria-label="기간">
+      <button class="chip" data-r="7" type="button">최근 7일</button>
+      <button class="chip" data-r="30" type="button">30일</button>
+      <button class="chip" data-r="90" type="button">90일</button>
+      <button class="chip" data-r="all" type="button">전체</button>
+      <span class="range"><input type="date" id="from" aria-label="시작일"> ~ <input type="date" id="to" aria-label="종료일"></span>
+    </div>
+    <div class="ctrl" role="group" aria-label="묶는 단위">
+      <button class="chip" data-g="day" type="button">일별</button>
+      <button class="chip" data-g="week" type="button">주별</button>
+      <button class="chip" data-g="month" type="button">월별</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="chip" data-m="count" type="button">방문 수</button>
+      <button class="chip" data-m="cum" type="button">누적</button>
+      <button class="btn" id="reload" type="button" style="margin-inline-start:auto">새로고침</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>이 기간 방문</small><b id="kSum">0</b><span id="kChg"></span></div>
+      <div class="kpi"><small>하루 평균</small><b id="kAvg">0</b><span id="kAvgChg"></span></div>
+      <div class="kpi"><small>가장 많은 날</small><b id="kTop">0</b><span id="kTopDay" class="flat"></span></div>
+      <div class="kpi"><small>누적 전체 (공개 숫자)</small><b id="kTotal">0</b><span class="flat" id="kTotalNote"></span></div>
+    </div>
+
+    <p class="fine" id="cmpNote"></p>
+
+    <div class="card">
+      <h2 id="chartTitle">날짜별 방문 수</h2>
+      <div class="chartbox"><svg id="chart" role="img" aria-label="날짜별 방문 수 그래프"></svg><div class="tip" id="tip" hidden></div></div>
+      <p class="legend" id="legend"></p>
+    </div>
+
+    <div class="card">
+      <h2>페이지별 (이 기간)</h2>
+      <div class="rows" id="pages"></div>
+      <p class="fine" id="pagesNote"></p>
+    </div>
+  </div>
+  <footer>© 2026 Gabwasseo</footer>
+</div>
+
+<script type="module">
+// ===== counter project (same public key as the site visit counter) =====
+const CFG={apiKey:"AIzaSyBs6U9DUu7v7CFMdtHh0deyfq4tvY4GIBk",authDomain:"kfn-counter.firebaseapp.com",projectId:"kfn-counter"};
+const SDK="https://www.gstatic.com/firebasejs/10.14.1/";
+const API="https://firestore.googleapis.com/v1/projects/kfn-counter/databases/(default)/documents";
+const PAGE_NAMES={home:"홈",gyeongbokgung:"경복궁",transit:"서울 교통",suggest:"궁금한 곳 알려 주기",privacy:"개인정보 처리방침"};
+// ============================================================================
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("ko-KR");
+const kstToday=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+const addDays=(d,n)=>{const t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const diffDays=(a,b)=>Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/86400000);
+const md=d=>{const [,m,dd]=d.split("-");return `${+m}/${+dd}`};
+const WD=["일","월","화","수","목","금","토"];
+const wd=d=>WD[new Date(d+"T00:00:00Z").getUTCDay()];
+
+let DATA=null; // {days:{date:n}, pd:{date:{page:n}}, pages:{page:n}, total:n}
+let st={r:"30",from:"",to:"",g:"day",m:"count"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("kfn-stats-view")||"{}"))}catch(_){}
+const saveView=()=>{try{localStorage.setItem("kfn-stats-view",JSON.stringify({r:st.r,g:st.g,m:st.m}))}catch(_){}};
+
+function msg(text,moreNode){$("msg").hidden=false;$("msgText").textContent=text;const m=$("msgMore");m.textContent="";if(moreNode)m.append(moreNode)}
+
+// ---------- data ----------
+async function listAll(col,token){
+  const out=[];let pageToken="";
+  for(let i=0;i<20;i++){
+    const r=await fetch(`${API}/${col}?pageSize=300${pageToken?"&pageToken="+encodeURIComponent(pageToken):""}`,{headers:{Authorization:"Bearer "+token}});
+    if(r.status===403||r.status===401){const e=new Error("denied");e.denied=true;throw e}
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const j=await r.json();(j.documents||[]).forEach(d=>out.push([d.name.split("/").pop(),Number(d.fields&&d.fields.n&&d.fields.n.integerValue)||0]));
+    if(!j.nextPageToken)break;pageToken=j.nextPageToken;
+  }
+  return out;
+}
+async function load(token){
+  const [days,pd,pages]=await Promise.all([listAll("days",token),listAll("pd",token),listAll("pages",token)]);
+  let total=0;try{const r=await fetch(`${API}/stats/total?key=${CFG.apiKey}`);const j=await r.json();total=Number(j.fields.n.integerValue)||0}catch(_){}
+  const D={days:{},pd:{},pages:{},total};
+  days.forEach(([k,n])=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k))D.days[k]=n});
+  pd.forEach(([k,n])=>{const m=/^(\d{4}-\d{2}-\d{2})--([a-z0-9-]+)$/.exec(k);if(m){(D.pd[m[1]]=D.pd[m[1]]||{})[m[2]]=n}});
+  pages.forEach(([k,n])=>{D.pages[k]=n});
+  return D;
+}
+
+// ---------- range + series ----------
+function firstDay(){const ks=Object.keys(DATA.days).sort();return ks[0]||kstToday()}
+function curRange(){
+  const today=kstToday();
+  if(st.r==="custom"&&st.from&&st.to&&st.from<=st.to)return [st.from,st.to];
+  if(st.r==="all")return [firstDay(),today];
+  const n=Number(st.r)||30;return [addDays(today,-(n-1)),today];
+}
+function sumDays(a,b){let s=0;for(let d=a;d<=b;d=addDays(d,1))s+=DATA.days[d]||0;return s}
+function bucketKey(d){
+  if(st.g==="month")return d.slice(0,7);
+  if(st.g==="week"){const t=new Date(d+"T00:00:00Z");const dow=(t.getUTCDay()+6)%7;return addDays(d,-dow)} // Monday
+  return d;
+}
+function series(a,b){
+  const map=new Map();
+  for(let d=a;d<=b;d=addDays(d,1)){const k=bucketKey(d);map.set(k,(map.get(k)||0)+(DATA.days[d]||0))}
+  let out=[...map.entries()].map(([k,v])=>({k,v}));
+  if(st.m==="cum"){let run=sumDays(firstDay()<a?firstDay():a,addDays(a,-1));if(firstDay()>=a)run=0;out=out.map(x=>({k:x.k,v:(run+=x.v)}))}
+  return out;
+}
+function label(k){
+  if(st.g==="month"){const [y,m]=k.split("-");return `${+m}월`}
+  if(st.g==="week")return md(k)+"주";
+  return md(k);
+}
+function longLabel(k){
+  if(st.g==="month"){const [y,m]=k.split("-");return `${y}년 ${+m}월`}
+  if(st.g==="week")return `${md(k)} ~ ${md(addDays(k,6))}`;
+  return `${md(k)} (${wd(k)})`;
+}
+const fmt1=v=>v>=10?fmt(Math.round(v)):(Math.round(v*10)/10).toString();
+function change(cur,prev,f=fmt){
+  const el=document.createElement("span");
+  if(!prev){el.className="flat";el.textContent=cur?"비교할 기록 없음":"";return el}
+  const d=cur-prev,p=Math.round(d/prev*100);
+  el.className=d>0?"up":d<0?"down":"flat";
+  el.textContent=`${d>0?"▲":d<0?"▼":"–"} ${f(Math.abs(d))} (${d>0?"+":""}${p}%)`;return el;
+}
+
+// ---------- render ----------
+function render(){
+  const [a,b]=curRange(), n=diffDays(a,b)+1, pa=addDays(a,-n), pb=addDays(a,-1);
+  $("from").value=a;$("to").value=b;$("from").max=$("to").max=kstToday();
+  document.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r===st.r));
+  document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.g===st.g));
+  document.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===st.m));
+  const cur=sumDays(a,b), prev=firstDay()<=pb?sumDays(pa,pb):0;
+  $("cmpNote").textContent=`▲▼는 바로 앞 같은 길이 기간(${md(pa)} ~ ${md(pb)})과 비교한 변화예요.`+(prev&&firstDay()>pa?` 그 기간은 기록이 ${md(firstDay())}부터라 일부만 있어요.`:"");
+  $("kSum").textContent=fmt(cur);$("kChg").replaceChildren(change(cur,prev));
+  const avg=cur/n, pavg=prev/n;
+  $("kAvg").textContent=fmt1(avg);$("kAvgChg").replaceChildren(change(avg,pavg,fmt1));
+  let top=null;for(let d=a;d<=b;d=addDays(d,1)){const v=DATA.days[d]||0;if(!top||v>top.v)top={d,v}}
+  $("kTop").textContent=fmt(top?top.v:0);$("kTopDay").textContent=top&&top.v?`${md(top.d)} (${wd(top.d)})`:"";
+  $("kTotal").textContent=fmt(DATA.total);$("kTotalNote").textContent=DATA.total>=1000?"사이트에 표시 중":"1,000부터 사이트에 표시";
+  $("chartTitle").textContent=(st.m==="cum"?"누적 방문 수":(st.g==="month"?"월별":st.g==="week"?"주별":"날짜별")+" 방문 수")+` · ${md(a)} ~ ${md(b)}`;
+  $("legend").textContent=st.m==="cum"?"선: 그날까지 쌓인 방문 수 (기록 시작일부터)":"막대를 누르면 숫자가 보여요. 같은 브라우저는 하루 1번만 세요. 날짜는 한국 시간이에요.";
+  drawChart(series(a,b));
+  renderPages(a,b);
+}
+function renderPages(a,b){
+  const agg={};for(let d=a;d<=b;d=addDays(d,1)){const o=DATA.pd[d];if(o)for(const k in o)agg[k]=(agg[k]||0)+o[k]}
+  const keys=[...new Set([...Object.keys(agg),...Object.keys(DATA.pages)])].sort((x,y)=>(agg[y]||0)-(agg[x]||0)||(DATA.pages[y]||0)-(DATA.pages[x]||0));
+  const max=Math.max(1,...keys.map(k=>agg[k]||0)), sum=keys.reduce((s,k)=>s+(agg[k]||0),0);
+  const box=$("pages");box.textContent="";
+  if(!keys.length){const p=document.createElement("p");p.className="fine";p.style.margin="0";p.textContent="아직 페이지별 기록이 없어요.";box.append(p)}
+  keys.forEach(k=>{
+    const r=document.createElement("div");r.className="row";
+    const nm=document.createElement("span");nm.className="nm";nm.textContent=PAGE_NAMES[k]||k;
+    const tr=document.createElement("span");tr.className="tr";const i=document.createElement("i");i.style.width=((agg[k]||0)/max*100)+"%";tr.append(i);
+    const v=document.createElement("span");v.className="v";v.textContent=fmt(agg[k]||0)+" ";
+    const sm=document.createElement("small");sm.textContent=(sum?Math.round((agg[k]||0)/sum*100):0)+"% · 누적 "+fmt(DATA.pages[k]||0);v.append(sm);
+    r.append(nm,tr,v);box.append(r);
+  });
+  const pdDays=Object.keys(DATA.pd).sort();
+  $("pagesNote").textContent=(pdDays.length?`페이지별 기록은 ${md(pdDays[0])}부터 있어요. `:"")+"같은 브라우저는 페이지마다 하루 1번만 세요. 언어가 달라도 같은 페이지로 세요.";
+}
+let SER=[];
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+function drawChart(ser){
+  SER=ser||SER;const svg=$("chart");const W=svg.clientWidth||600,H=260,L=36,R=8,T=14,B=26;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.textContent="";
+  const max=Math.max(1,...SER.map(x=>x.v)), nice=niceMax(max), iw=W-L-R, ih=H-T-B;
+  for(let i=0;i<=4;i++){const v=nice*i/4,y=T+ih-ih*v/nice;svg.append(el("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"var(--grid)","stroke-width":1}));const t=el("text",{x:L-6,y:y+4,"text-anchor":"end"});t.textContent=fmt(Math.round(v));svg.append(t)}
+  const n=SER.length||1, step=iw/n, every=Math.max(1,Math.ceil(n/Math.max(2,Math.floor(iw/44))));
+  if(st.m==="cum"){
+    const pts=SER.map((x,i)=>[L+step*i+step/2,T+ih-ih*x.v/nice]);
+    if(pts.length){svg.append(el("path",{d:"M"+pts.map(p=>p.join(",")).join(" L")+` L${pts[pts.length-1][0]},${T+ih} L${pts[0][0]},${T+ih}Z`,fill:"var(--bar)","fill-opacity":.12}));
+      svg.append(el("path",{d:"M"+pts.map(p=>p.join(",")).join(" L"),fill:"none",stroke:"var(--bar)","stroke-width":2.5,"stroke-linejoin":"round"}))}
+    SER.forEach((x,i)=>{const hit=el("rect",{x:L+step*i,y:T,width:step,height:ih,fill:"transparent","data-i":i});svg.append(hit)});
+  }else{
+    const bw=Math.max(2,Math.min(38,step*.72));
+    SER.forEach((x,i)=>{const h=ih*x.v/nice,cx=L+step*i+step/2;
+      svg.append(el("rect",{x:cx-bw/2,y:T+ih-h,width:bw,height:Math.max(h,x.v?1.5:0),rx:Math.min(4,bw/3),fill:"var(--bar)"}));
+      svg.append(el("rect",{x:L+step*i,y:T,width:step,height:ih,fill:"transparent","data-i":i}))});
+  }
+  SER.forEach((x,i)=>{if(i%every)return;const t=el("text",{x:L+step*i+step/2,y:H-8,"text-anchor":"middle"});t.textContent=label(x.k);svg.append(t)});
+  svg.append(el("line",{x1:L,x2:W-R,y1:T+ih,y2:T+ih,stroke:"var(--line)","stroke-width":1}));
+}
+function niceMax(m){const p=Math.pow(10,Math.floor(Math.log10(m)));for(const f of [1,2,2.5,5,10])if(f*p>=m)return Math.max(4,f*p);return m}
+function showTip(e){
+  const r=e.target.closest&&e.target.closest("rect[data-i]");const tip=$("tip");if(!r){tip.hidden=true;return}
+  const x=SER[+r.dataset.i];const box=$("chart").getBoundingClientRect(),rb=r.getBoundingClientRect();
+  tip.textContent=`${longLabel(x.k)} · ${fmt(x.v)}`;tip.hidden=false;
+  const left=Math.min(Math.max(rb.left-box.left+rb.width/2,60),box.width-60);tip.style.left=left+"px";tip.style.top="8px";
+}
+$("chart").addEventListener("pointermove",showTip);$("chart").addEventListener("click",showTip);
+$("chart").addEventListener("pointerleave",()=>{$("tip").hidden=true});
+const ro=new ResizeObserver(()=>{if(DATA)drawChart()});ro.observe($("chart"));
+
+document.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>{st.r=b.dataset.r;saveView();render()}));
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{st.g=b.dataset.g;saveView();render()}));
+document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{st.m=b.dataset.m;saveView();render()}));
+["from","to"].forEach(id=>$(id).addEventListener("change",()=>{const f=$("from").value,t=$("to").value;if(f&&t&&f<=t){st.r="custom";st.from=f;st.to=t;render()}}));
+
+function showDash(D){DATA=D;$("msg").hidden=true;$("dash").hidden=false;render()}
+
+// ---------- sign-in ----------
+async function start(){
+  if(window.__statsMock){$("me").hidden=false;$("meName").textContent="예시 데이터";showDash(window.__statsMock);return}
+  let app,auth;
+  try{[app,auth]=await Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-auth.js")])}catch(_){msg("로그인 도구를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.");return}
+  const fa=auth.getAuth(app.initializeApp(CFG));
+  try{await auth.getRedirectResult(fa)}catch(_){}
+  const signIn=async()=>{const prov=new auth.GoogleAuthProvider();
+    try{await auth.signInWithPopup(fa,prov)}catch(e){
+      if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")){try{await auth.signInWithRedirect(fa,prov);return}catch(_){}}
+      if(e&&e.code==="auth/configuration-not-found"||e&&e.code==="auth/operation-not-allowed")msg("이 프로젝트에서 구글 로그인이 아직 켜져 있지 않아요. Firebase 콘솔 › kfn-counter › Authentication에서 Google을 사용 설정해 주세요.");
+      else if(e&&e.code==="auth/unauthorized-domain")msg("이 주소가 로그인 허용 목록에 없어요. Firebase 콘솔 › kfn-counter › Authentication › 설정 › 승인된 도메인에 korea-field-notes.github.io를 추가해 주세요.");
+      else if(!(e&&e.code==="auth/popup-closed-by-user"))msg("로그인하지 못했어요. 다시 시도해 주세요.")}};
+  $("out").addEventListener("click",()=>auth.signOut(fa));
+  $("reload").addEventListener("click",async()=>{const u=fa.currentUser;if(u){$("reload").disabled=true;try{showDash(await load(await u.getIdToken()))}catch(_){}$("reload").disabled=false}});
+  auth.onAuthStateChanged(fa,async u=>{
+    if(!u){$("me").hidden=true;$("dash").hidden=true;const b=document.createElement("button");b.className="btn primary";b.type="button";b.textContent="구글로 로그인";b.addEventListener("click",signIn);msg("운영자 계정으로 로그인하면 통계가 보여요.",b);return}
+    $("me").hidden=false;$("meName").textContent=u.email||"로그인됨";
+    msg("불러오는 중…");
+    try{showDash(await load(await u.getIdToken()))}
+    catch(e){
+      if(e&&e.denied){
+        const box=document.createElement("div");
+        const p=document.createElement("p");p.textContent="이 계정은 아직 통계를 볼 권한이 없어요. 운영자 계정이 맞다면 아래 계정 번호를 Claude에게 알려 주세요. 보안 규칙에 넣어 드릴게요.";
+        const row=document.createElement("div");row.className="uid";const c=document.createElement("code");c.textContent=u.uid;
+        const cp=document.createElement("button");cp.className="btn";cp.type="button";cp.textContent="복사";
+        cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(u.uid);cp.textContent="복사했어요"}catch(_){cp.textContent="길게 눌러 복사하세요"}});
+        row.append(c,cp);box.append(p,row);$("dash").hidden=true;msg("권한 확인이 필요해요",box);
+      }else msg("통계를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.");
+    }
+  });
+}
+start();
+</script>
+</body>
+</html>

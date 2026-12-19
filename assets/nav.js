@@ -126,7 +126,7 @@ function countVisit(){
 }
 countVisit();
 
-// Page views: +1 on pages/<page> once per browser per day per page (home, gyeongbokgung, transit, ...).
+// Page views: +1 on pages/<page> (running total) and pd/<day>--<page> (that day) once per browser per day per page.
 // Sent on its own so the public total keeps counting even if this write is refused.
 // Nobody can read these from the site; only the owner sees them in the Firebase console.
 function pageKey(){
@@ -135,6 +135,7 @@ function pageKey(){
   var k = (seg[0] || "home").toLowerCase();
   return /^[a-z0-9-]{1,40}$/.test(k) ? k : "";
 }
+function inc1(name){ return {update:{name:name, fields:{}}, updateMask:{fieldPaths:[]}, updateTransforms:[{fieldPath:"n", increment:{integerValue:"1"}}]}; }
 function countPage(){
   if (!COUNTER.project || !COUNTER.key || !window.fetch) return;
   var k = pageKey(), day = kstDay(), seen = {};
@@ -146,8 +147,7 @@ function countPage(){
   var docs = "projects/" + COUNTER.project + "/databases/(default)/documents/";
   fetch("https://firestore.googleapis.com/v1/" + docs.slice(0,-1) + ":commit?key=" + COUNTER.key, {method:"POST", keepalive:true,
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({writes:[{update:{name:docs + "pages/" + k, fields:{}}, updateMask:{fieldPaths:[]},
-      updateTransforms:[{fieldPath:"n", increment:{integerValue:"1"}}]}]})}).catch(function(){});
+    body:JSON.stringify({writes:[inc1(docs + "pages/" + k), inc1(docs + "pd/" + day + "--" + k)]})}).catch(function(){});
 }
 countPage();
 
