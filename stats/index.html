@@ -340,7 +340,7 @@ async function start(){
     if(!u){$("me").hidden=true;$("dash").hidden=true;const b=document.createElement("button");b.className="btn primary";b.type="button";b.textContent="구글로 로그인";b.addEventListener("click",signIn);msg("운영자 계정으로 로그인하면 통계가 보여요.",b);return}
     $("me").hidden=false;$("meName").textContent=u.email||"로그인됨";
     msg("불러오는 중…");
-    try{showDash(await load(await u.getIdToken()));ownerFlag(true)}
+    try{showDash(await load(await u.getIdToken()));ownerFlag(true);$("meName").textContent=(u.email||"로그인됨")+" · 이 기기 방문은 세지 않아요"}
     catch(e){
       if(e&&e.denied){
         ownerFlag(false);

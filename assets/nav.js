@@ -121,12 +121,23 @@ function visitSource(){
   }
   return /^[a-z0-9][a-z0-9.-]{0,59}$/.test(h) && h.indexOf(".") > 0 ? h : "other";
 }
+// The owner's own devices (the stats page sets this flag after the owner signs in there) are not counted.
+function isOwner(){ try { return localStorage.getItem("kfn-owner") === "1"; } catch(_) { return false; } }
 function countVisit(){
   if (!COUNTER.project || !COUNTER.key || !window.fetch) return;
   var docs = "projects/" + COUNTER.project + "/databases/(default)/documents/";
   var api = "https://firestore.googleapis.com/v1/" + docs.slice(0,-1);
-  var day = kstDay(), last = null, c = null;
+  var day = kstDay(), last = null, c = null, own = isOwner();
   try { last = localStorage.getItem("kfn-visit-day"); c = JSON.parse(localStorage.getItem("kfn-visits") || "null"); } catch(_) {}
+  if (own) {
+    // Owner: never add 1, only read the total (at most every 10 minutes) so the footer number still shows
+    if (c && Date.now() - c.t < 600000) { if (c.n >= COUNTER.SHOW_AT) visits = c.n; return; }
+    fetch(api + "/stats/total?key=" + COUNTER.key)
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ if (j && j.fields && j.fields.n) setVisits(j.fields.n.integerValue); })
+    .catch(function(){});
+    return;
+  }
   if (last !== day) {
     try { localStorage.setItem("kfn-visit-day", day); } catch(_) {}
     // +1 on the running total and on today's tally (the owner sees days in the Firebase console)
@@ -164,7 +175,7 @@ function pageKey(){
 }
 function inc1(name){ return {update:{name:name, fields:{}}, updateMask:{fieldPaths:[]}, updateTransforms:[{fieldPath:"n", increment:{integerValue:"1"}}]}; }
 function countPage(){
-  if (!COUNTER.project || !COUNTER.key || !window.fetch) return;
+  if (!COUNTER.project || !COUNTER.key || !window.fetch || isOwner()) return;
   var k = pageKey(), day = kstDay(), seen = {};
   if (!k) return;
   try { seen = JSON.parse(localStorage.getItem("kfn-page-days") || "{}") || {}; } catch(_) {}
@@ -295,8 +306,7 @@ function build(){
       + "</div></div>";
     html += "<a class=\"kfn-priv\" href=\"" + ROOT + "privacy/\">" + esc(t.privacy) + "</a>";
     // Shown only on a device where the owner has opened the stats page signed in (the stats page sets this flag).
-    var own = false; try { own = localStorage.getItem("kfn-owner") === "1"; } catch(_) {}
-    if (own) html += "<a class=\"kfn-priv kfn-own\" href=\"" + ROOT + "stats/\">\ubc29\ubb38 \ud1b5\uacc4 <small>\u00b7 \ub098\ub9cc \ubcf4\uc5ec\uc694</small></a>";
+    if (isOwner()) html += "<a class=\"kfn-priv kfn-own\" href=\"" + ROOT + "stats/\">\ubc29\ubb38 \ud1b5\uacc4 <small>\u00b7 \ub098\ub9cc \ubcf4\uc5ec\uc694</small></a>";
     side.innerHTML = html;
     var y = new Date().getFullYear();
     copy.textContent = "\u00a9 " + (y > 2026 ? "2026\u2013" + y : "2026") + " Gabwasseo. " + t.copy;
