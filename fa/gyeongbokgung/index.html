@@ -430,8 +430,8 @@ const T={
   cerTitle:"수문장 교대식 시간",change:"수문장 교대의식",watch:"광화문 파수의식",
   whereChange:"흥례문 앞 광장",whereWatch:"광화문 앞",mins:n=>`약 ${n}분`,
   next:"다음 순서",inN:(h,m)=>h?`${h}시간 ${m}분 후`:`${m}분 후`,live:"지금 진행 중",doneToday:"오늘 순서가 모두 끝났어요. 내일 오전 10시에 다시 시작해요.",
-  closed:"오늘(화요일)은 경복궁 휴궁일이라 교대식이 없어요.",
-  cerNote:"매주 화요일 휴궁. 비가 오거나 아주 덥거나 추우면 취소될 수 있어요. 정확한 운영 정보는 궁능유적본부 공지를 확인하세요.",
+  closed:"오늘은 경복궁 휴궁일이라 교대식이 없어요.",liveB:"진행 중",shutB:"오늘 휴궁",doneShut:"오늘 순서가 모두 끝났어요. 내일은 휴궁일이라 교대식이 없어요.",
+  cerNote:"매주 화요일 휴궁. 화요일이 공휴일이면 문을 열고, 그 뒤 공휴일이 아닌 첫날에 쉬어요. 비가 오거나 아주 덥거나 추우면 취소될 수 있어요. 정확한 운영 정보는 궁능유적본부 공지를 확인하세요.",
   foot:"약도입니다. 건물 위치는 대략적이고, 거리는 직선거리예요. 이 시제품은 지도를 눌러 현재 위치를 정해요."},
  en:{title:"Gyeongbokgung Guide",sub:"Find the places people ask about most",wc:"Nearest restroom",exit:"Exit",all:"All places",
   hintSet:"Tap where you are on the map",hintSetOk:"Location set. Tap again to change it",
@@ -444,8 +444,8 @@ const T={
   cerTitle:"Guard ceremony times",change:"Royal Guard Changing Ceremony",watch:"Gwanghwamun Guard-on-Duty",
   whereChange:"Heungnyemun Gate square",whereWatch:"In front of Gwanghwamun",mins:n=>`about ${n} min`,
   next:"Next",inN:(h,m)=>h?`in ${h} h ${m} min`:`in ${m} min`,live:"Happening now",doneToday:"Today's ceremonies are over. They start again at 10:00 tomorrow.",
-  closed:"The palace is closed on Tuesdays, so there is no ceremony today.",
-  cerNote:"Closed on Tuesdays. Ceremonies may be cancelled in rain or extreme heat or cold.",
+  closed:"The palace is closed today, so there is no ceremony.",liveB:"Now",shutB:"Closed",doneShut:"Today's ceremonies are over. The palace is closed tomorrow, so there is no ceremony.",
+  cerNote:"Closed on Tuesdays. If a Tuesday is a public holiday, the palace opens and instead closes on the next day that is not a holiday. Ceremonies may be cancelled in rain or extreme heat or cold.",
   foot:"Simplified map. Building positions are approximate and distances are straight-line."},
  zh:{title:"景福宫导览",sub:"快速找到最常被问到的地方",wc:"最近的洗手间",exit:"出口",all:"所有地点",
   hintSet:"请在地图上点击您现在的位置",hintSetOk:"已设定位置，再次点击可更改",
@@ -458,8 +458,8 @@ const T={
   cerTitle:"守门将交接仪式时间",change:"守门将交接仪式",watch:"光化门把守仪式",
   whereChange:"兴礼门前广场",whereWatch:"光化门前",mins:n=>`约${n}分钟`,
   next:"下一场",inN:(h,m)=>h?`${h}小时${m}分钟后`:`${m}分钟后`,live:"正在进行",doneToday:"今天的仪式已结束，明天上午10点再开始。",
-  closed:"景福宫每周二闭馆，今天没有仪式。",
-  cerNote:"每周二闭馆。遇雨或极端天气可能取消。",
+  closed:"今天景福宫闭馆，没有仪式。",liveB:"进行中",shutB:"今日闭馆",doneShut:"今天的仪式已结束。明天景福宫闭馆，没有仪式。",
+  cerNote:"每周二闭馆。如周二为公共假日则照常开放，改在其后第一个非假日闭馆。遇雨或极端天气可能取消。",
   foot:"简略地图。建筑位置为大致位置，距离为直线距离。"},
  ja:{title:"景福宮ガイド",sub:"よく聞かれる場所をすぐ探せます",wc:"最寄りのトイレ",exit:"出口",all:"すべての場所",
   hintSet:"地図で今いる場所をタップしてください",hintSetOk:"現在地を設定しました。もう一度タップで変更できます",
@@ -472,8 +472,8 @@ const T={
   cerTitle:"守門将交代儀式の時間",change:"守門将交代儀式",watch:"光化門把守儀式",
   whereChange:"興礼門前の広場",whereWatch:"光化門前",mins:n=>`約${n}分`,
   next:"次の回",inN:(h,m)=>h?`${h}時間${m}分後`:`${m}分後`,live:"ただいま実施中",doneToday:"本日の儀式は終了しました。明日10時から再開します。",
-  closed:"景福宮は毎週火曜日休宮のため、本日は儀式がありません。",
-  cerNote:"毎週火曜日休宮。雨天や猛暑・厳寒時は中止になる場合があります。",
+  closed:"本日は景福宮の休宮日のため、儀式はありません。",liveB:"実施中",shutB:"本日休宮",doneShut:"本日の儀式は終了しました。明日は休宮日のため、儀式はありません。",
+  cerNote:"毎週火曜日休宮。火曜日が祝日の場合は開館し、その後の祝日でない最初の日に休みます。雨天や猛暑・厳寒時は中止になる場合があります。",
   foot:"簡易地図です。建物の位置はおおよそで、距離は直線距離です。"},
  ar:{title:"دليل قصر غيونغبوكغونغ",sub:"اعثر بسرعة على الأماكن الأكثر سؤالاً عنها",wc:"أقرب دورة مياه",exit:"المخرج",all:"جميع الأماكن",
   hintSet:"اضغط على موقعك الحالي في الخريطة",hintSetOk:"تم تحديد موقعك. اضغط مرة أخرى لتغييره",
@@ -484,10 +484,10 @@ const T={
   axis:"الشمال باتجاه غونجونغجون وهيانغوونجونغ، والجنوب باتجاه غوانغهوامون.",
   unver:"لم يتم التحقق بعد",nearest:"أقرب مخرج",
   cerTitle:"مواعيد مراسم الحرس",change:"مراسم تبديل الحرس الملكي",watch:"مراسم حراسة بوابة غوانغهوامون",
-  whereChange:"ساحة بوابة هونغنيمون",whereWatch:"أمام بوابة غوانغهوامون",mins:n=>`حوالي ${n} دقيقة`,
+  whereChange:"ساحة بوابة هونغنيمون",whereWatch:"أمام بوابة غوانغهوامون",mins:n=>`حوالي ${n} ${n<=10?"دقائق":"دقيقة"}`,
   next:"الموعد التالي",inN:(h,m)=>h?`بعد ${h} ساعة و${m} دقيقة`:`بعد ${m} دقيقة`,live:"جارية الآن",doneToday:"انتهت مراسم اليوم. تبدأ مجدداً غداً الساعة 10:00.",
-  closed:"القصر مغلق أيام الثلاثاء، لذلك لا توجد مراسم اليوم.",
-  cerNote:"مغلق أيام الثلاثاء. قد تُلغى المراسم في حالة المطر أو الحر أو البرد الشديد.",
+  closed:"القصر مغلق اليوم، لذلك لا توجد مراسم.",liveB:"الآن",shutB:"مغلق اليوم",doneShut:"انتهت مراسم اليوم. القصر مغلق غداً، لذلك لا توجد مراسم.",
+  cerNote:"مغلق أيام الثلاثاء. إذا صادف الثلاثاء عطلة رسمية، يفتح القصر ويُغلق في أول يوم بعدها ليس عطلة. قد تُلغى المراسم في حالة المطر أو الحر أو البرد الشديد.",
   foot:"خريطة مبسطة. مواقع المباني تقريبية والمسافات بخط مستقيم."},
  fa:{title:"راهنمای کاخ گیونگبوک‌گونگ",sub:"مکان‌هایی را که بیشتر پرسیده می‌شوند سریع پیدا کنید",wc:"نزدیک‌ترین سرویس بهداشتی",exit:"خروجی",all:"همه مکان‌ها",
   hintSet:"جای فعلی خود را روی نقشه لمس کنید",hintSetOk:"موقعیت شما ثبت شد. برای تغییر دوباره لمس کنید",
@@ -500,8 +500,8 @@ const T={
   cerTitle:"زمان مراسم نگهبانان",change:"مراسم تعویض نگهبانان سلطنتی",watch:"مراسم نگهبانی دروازه گوانگهوامون",
   whereChange:"میدان دروازه هونگنیمون",whereWatch:"جلوی دروازه گوانگهوامون",mins:n=>`حدود ${n} دقیقه`,
   next:"نوبت بعدی",inN:(h,m)=>h?`${h} ساعت و ${m} دقیقه دیگر`:`${m} دقیقه دیگر`,live:"در حال برگزاری",doneToday:"مراسم امروز تمام شده است. فردا ساعت 10:00 دوباره شروع می‌شود.",
-  closed:"کاخ سه‌شنبه‌ها تعطیل است، بنابراین امروز مراسمی برگزار نمی‌شود.",
-  cerNote:"سه‌شنبه‌ها تعطیل است. ممکن است در هوای بارانی یا گرما و سرمای شدید لغو شود.",
+  closed:"کاخ امروز تعطیل است، بنابراین مراسمی برگزار نمی‌شود.",liveB:"اکنون",shutB:"تعطیل",doneShut:"مراسم امروز تمام شده است. فردا کاخ تعطیل است و مراسمی برگزار نمی‌شود.",
+  cerNote:"سه‌شنبه‌ها تعطیل است. اگر سه‌شنبه تعطیل رسمی باشد، کاخ باز است و به‌جای آن در اولین روز غیرتعطیل بعد از آن بسته می‌شود. ممکن است در هوای بارانی یا گرما و سرمای شدید لغو شود.",
   foot:"نقشه ساده‌شده. مکان ساختمان‌ها تقریبی و فاصله‌ها در خط مستقیم است."},
  tr:{title:"Gyeongbokgung Rehberi",sub:"En çok sorulan yerleri hemen bulun",wc:"En yakın tuvalet",exit:"Çıkış",all:"Tüm yerler",
   hintSet:"Haritada bulunduğunuz yere dokunun",hintSetOk:"Konumunuz belirlendi. Değiştirmek için tekrar dokunun",
@@ -514,8 +514,8 @@ const T={
   cerTitle:"Muhafız töreni saatleri",change:"Kraliyet Muhafız Değişim Töreni",watch:"Gwanghwamun Nöbet Töreni",
   whereChange:"Heungnyemun Kapısı meydanı",whereWatch:"Gwanghwamun Kapısı önü",mins:n=>`yaklaşık ${n} dk`,
   next:"Sıradaki",inN:(h,m)=>h?`${h} sa ${m} dk sonra`:`${m} dk sonra`,live:"Şu anda devam ediyor",doneToday:"Bugünkü törenler bitti. Yarın saat 10:00'da yeniden başlıyor.",
-  closed:"Saray salı günleri kapalı olduğu için bugün tören yok.",
-  cerNote:"Salı günleri kapalı. Yağmurlu havada veya aşırı sıcak ve soğukta törenler iptal edilebilir.",
+  closed:"Saray bugün kapalı olduğu için tören yok.",liveB:"Şimdi",shutB:"Kapalı",doneShut:"Bugünkü törenler bitti. Saray yarın kapalı olduğu için tören yok.",
+  cerNote:"Salı günleri kapalı. Salı resmî tatile denk gelirse saray açıktır ve sonraki ilk tatil olmayan gün kapanır. Yağmurlu havada veya aşırı sıcak ve soğukta törenler iptal edilebilir.",
   foot:"Basitleştirilmiş harita. Bina konumları yaklaşıktır ve mesafeler kuş uçuşudur."}
 };
 const HL={
@@ -695,13 +695,13 @@ const FB={
  tr:{title:"Görüş gönder",desc:"İhtiyacınız olan özelliği, eklenmesini istediğiniz yeri veya yanlış bilgiyi bize bildirin. Yalnızca site sahibi okuyabilir.",cats:{feature:"Özellik önerisi",place:"Yer ekleme",error:"Yanlış bilgi",other:"Diğer"},ph:"İstediğinizi yazın",placePh:"İlgili yer (isteğe bağlı)",send:"Gönder",sent:"Gönderildi. Teşekkürler!",empty:"Lütfen önce bir şey yazın.",off:"Görüş göndermek için giriş yapın.",fail:"Gönderilemedi. Lütfen daha sonra tekrar deneyin."}
 };
 const FQ={
- ko:[["운영 시간과 휴궁일은?","오전 9시에 문을 열고, 문 닫는 시간은 계절마다 달라요. 매주 화요일은 휴궁이에요. 정확한 시간은 매표소나 공식 홈페이지에서 확인하세요."],["무료로 들어갈 수 있나요?","한복을 입으면 무료로 들어갈 수 있어요. 매달 마지막 수요일('문화가 있는 날')도 무료예요. 자세한 조건은 매표소에서 확인하세요."],["수문장 교대식은 언제, 어디서 하나요?","교대의식은 10:00, 14:00에 광화문과 흥례문 사이 광장에서 약 20분 진행돼요. 광화문 파수의식은 11:00, 13:00에 광화문 앞에서 약 5분 진행돼요. 화요일에는 없고, 날씨에 따라 취소될 수 있어요."],["화장실은 어디 있나요?","궁 안에 화장실이 여러 곳 있고, 장애인 화장실도 있어요. 위의 '가장 가까운 화장실'을 누른 뒤 지도에서 현재 위치를 누르면 가장 가까운 곳을 알려 드려요. 수유실은 국립고궁박물관 1층에 있어요."],["경회루와 향원정 안에 들어갈 수 있나요?","아니요. 경회루와 향원정은 밖에서만 볼 수 있어요."],["출구는 어디인가요?","정문인 광화문, 북문인 신무문(문 닫는 시간까지), 서문인 영추문, 동쪽의 국립민속박물관 아래쪽 출구로 나갈 수 있어요."],["국립민속박물관에 가면 경복궁에 다시 들어올 수 있나요?","아니요. 경복궁에서 국립민속박물관으로 들어가면 경복궁에 다시 들어올 수 없어요. 민속박물관 건물 안에는 출구가 없고, 아래쪽 출구를 이용해요."],["길을 찾을 때 어떤 지도 앱을 쓰나요?","한국에서는 구글 지도의 도보 길찾기가 안 돼요. 네이버 지도나 카카오맵을 쓰세요. 북촌 같은 주변 장소는 '다음 코스'에서 볼 수 있어요."]],
- en:[["What are the opening hours and closing days?","The palace opens at 9:00 a.m. Closing time changes by season. It is closed every Tuesday. Check the exact hours at the ticket office or on the official website."],["Can I get in for free?","Entry is free if you wear hanbok. It is also free on the last Wednesday of every month (Culture Day). Check the exact conditions at the ticket office."],["When and where is the guard ceremony?","The Royal Guard Changing Ceremony takes place at 10:00 and 14:00 on the square between Gwanghwamun and Heungnyemun, for about 20 minutes. The Gwanghwamun guard-on-duty ceremony takes place at 11:00 and 13:00 in front of Gwanghwamun, for about 5 minutes. There is none on Tuesdays, and it may be cancelled in bad weather."],["Where are the restrooms?","There are several restrooms inside the palace, including accessible ones. Tap “Nearest restroom” above, then tap where you are on the map. The nursing room is on the 1st floor of the National Palace Museum."],["Can I go inside Gyeonghoeru or Hyangwonjeong?","No. Gyeonghoeru and Hyangwonjeong can only be viewed from outside."],["Where are the exits?","You can leave through Gwanghwamun (main gate), Sinmumun (north gate, until closing time), Yeongchumun (west gate), or the east exit below the National Folk Museum."],["If I go into the National Folk Museum, can I come back into the palace?","No. Once you enter the National Folk Museum from the palace, you cannot re-enter the palace. There is no exit inside the museum building; use the exit below it."],["Which map app should I use?","Google Maps has no walking directions in Korea. Use Naver Map or Kakao Map. For nearby places such as Bukchon, see “Next stops”."]],
- zh:[["开放时间和闭馆日是？","上午9点开门，闭馆时间随季节变化。每周二闭馆。准确时间请在售票处或官方网站确认。"],["可以免费入场吗？","穿韩服可免费入场。每月最后一个星期三（文化日）也免费。具体条件请在售票处确认。"],["守门将仪式在何时何地举行？","守门将交接仪式于10:00和14:00在光化门与兴礼门之间的广场举行，约20分钟。光化门把守仪式于11:00和13:00在光化门前举行，约5分钟。周二没有，天气不好时可能取消。"],["洗手间在哪里？","宫内有多处洗手间，也有无障碍洗手间。点击上方“最近的洗手间”，再在地图上点击您的位置即可。哺乳室在国立古宫博物馆1楼。"],["可以进入庆会楼和香远亭内部吗？","不可以。庆会楼和香远亭只能从外面观赏。"],["出口在哪里？","可以从正门光化门、北门神武门（开放至闭馆）、西门迎秋门，或东侧国立民俗博物馆下方的出口离开。"],["去了国立民俗博物馆还能再回景福宫吗？","不能。从景福宫进入国立民俗博物馆后不能再返回景福宫。博物馆建筑内没有出口，请使用下方的出口。"],["找路用什么地图应用？","谷歌地图在韩国无法提供步行导航，请使用Naver地图或Kakao地图。北村等周边地点请查看“下一站”。"]],
- ja:[["開館時間と休館日は？","午前9時に開門し、閉門時間は季節によって変わります。毎週火曜日は休宮日です。正確な時間はチケット売り場か公式サイトでご確認ください。"],["無料で入れますか？","韓服を着ていれば無料で入場できます。毎月最終水曜日（文化の日）も無料です。詳しい条件はチケット売り場でご確認ください。"],["守門将交代式はいつ、どこで行われますか？","守門将交代儀式は10:00と14:00に光化門と興礼門の間の広場で約20分行われます。光化門把守儀式は11:00と13:00に光化門前で約5分行われます。火曜日はなく、天候により中止になることがあります。"],["トイレはどこですか？","宮内には複数のトイレがあり、多目的トイレもあります。上の「最寄りのトイレ」を押して、地図で現在地をタップしてください。授乳室は国立古宮博物館の1階にあります。"],["慶会楼や香遠亭の中に入れますか？","いいえ。慶会楼と香遠亭は外から見学するのみです。"],["出口はどこですか？","正門の光化門、北門の神武門（閉門時間まで）、西門の迎秋門、東側の国立民俗博物館の下にある出口から出られます。"],["国立民俗博物館に行ったら景福宮に戻れますか？","いいえ。景福宮から国立民俗博物館に入ると、景福宮には再入場できません。博物館の建物内に出口はないので、下にある出口をご利用ください。"],["道案内にはどの地図アプリを使えばいいですか？","韓国ではGoogleマップの徒歩ルート案内が使えません。NAVERマップかカカオマップを使いましょう。北村など周辺の場所は「次の行き先」をご覧ください。"]],
- ar:[["ما مواعيد الفتح وأيام الإغلاق؟","يفتح القصر الساعة 9:00 صباحاً، ويتغير وقت الإغلاق حسب الموسم. القصر مغلق كل يوم ثلاثاء. تحقق من المواعيد الدقيقة في مكتب التذاكر أو على الموقع الرسمي."],["هل يمكن الدخول مجاناً؟","الدخول مجاني لمن يرتدي الهانبوك. والدخول مجاني أيضاً في آخر يوم أربعاء من كل شهر (يوم الثقافة). تحقق من الشروط الدقيقة في مكتب التذاكر."],["متى وأين تُقام مراسم الحرس؟","تُقام مراسم تبديل الحرس الملكي الساعة 10:00 و14:00 في الساحة بين بوابة غوانغهوامون وبوابة هونغنيمون لمدة 20 دقيقة تقريباً. وتُقام مراسم حراسة بوابة غوانغهوامون الساعة 11:00 و13:00 أمام البوابة لمدة 5 دقائق تقريباً. لا تُقام يوم الثلاثاء، وقد تُلغى في الطقس السيئ."],["أين دورات المياه؟","توجد عدة دورات مياه داخل القصر، منها دورات مياه لذوي الإعاقة. اضغط «أقرب دورة مياه» في الأعلى ثم اضغط على موقعك في الخريطة. غرفة الرضاعة في الطابق الأول من المتحف الوطني للقصور."],["هل يمكن الدخول إلى جناح غيونغهويرو أو هيانغوونجونغ؟","لا. يمكن مشاهدة غيونغهويرو وهيانغوونجونغ من الخارج فقط."],["أين المخارج؟","يمكنك الخروج من بوابة غوانغهوامون (البوابة الرئيسية)، أو سينمومون (البوابة الشمالية، حتى وقت الإغلاق)، أو يونغتشومون (البوابة الغربية)، أو المخرج الشرقي أسفل المتحف الوطني للتراث الشعبي."],["إذا دخلت المتحف الوطني للتراث الشعبي، هل يمكنني العودة إلى القصر؟","لا. بعد دخول المتحف من القصر لا يمكنك العودة إلى القصر. لا يوجد مخرج داخل مبنى المتحف، استخدم المخرج الواقع أسفله."],["أي تطبيق خرائط أستخدم؟","لا توفر خرائط Google اتجاهات المشي في كوريا. استخدم خرائط نافير أو كاكاو. للأماكن القريبة مثل بوكتشون، راجع «الوجهات التالية»."]],
- fa:[["ساعات بازدید و روزهای تعطیل چیست؟","کاخ ساعت 9:00 صبح باز می‌شود و ساعت بسته شدن بسته به فصل تغییر می‌کند. هر سه‌شنبه تعطیل است. ساعت دقیق را در گیشه یا وب‌سایت رسمی بررسی کنید."],["آیا ورود رایگان ممکن است؟","با پوشیدن هانبوک ورود رایگان است. آخرین چهارشنبه هر ماه (روز فرهنگ) نیز رایگان است. شرایط دقیق را در گیشه بپرسید."],["مراسم نگهبانان کی و کجا برگزار می‌شود؟","مراسم تعویض نگهبانان سلطنتی ساعت 10:00 و 14:00 در میدان بین دروازه گوانگهوامون و هونگنیمون، حدود 20 دقیقه برگزار می‌شود. مراسم نگهبانی دروازه گوانگهوامون ساعت 11:00 و 13:00 جلوی دروازه، حدود 5 دقیقه برگزار می‌شود. سه‌شنبه‌ها برگزار نمی‌شود و در هوای بد ممکن است لغو شود."],["سرویس بهداشتی کجاست؟","چند سرویس بهداشتی در کاخ هست، از جمله سرویس مخصوص افراد دارای معلولیت. دکمه «نزدیک‌ترین سرویس بهداشتی» را در بالا بزنید و جای خود را روی نقشه لمس کنید. اتاق شیردهی در طبقه اول موزه ملی کاخ‌ها است."],["آیا می‌توان وارد گیونگهوئه‌رو یا هیانگوونجونگ شد؟","خیر. گیونگهوئه‌رو و هیانگوونجونگ را فقط از بیرون می‌توان دید."],["خروجی‌ها کجا هستند؟","می‌توانید از دروازه گوانگهوامون (در اصلی)، سینمومون (در شمالی، تا ساعت بسته شدن)، یونگچومون (در غربی) یا خروجی شرقی پایین موزه ملی فرهنگ عامه خارج شوید."],["اگر به موزه ملی فرهنگ عامه بروم، می‌توانم به کاخ برگردم؟","خیر. پس از ورود از کاخ به موزه ملی فرهنگ عامه، دیگر نمی‌توانید وارد کاخ شوید. داخل ساختمان موزه خروجی نیست؛ از خروجی پایین آن استفاده کنید."],["برای مسیریابی از کدام نقشه استفاده کنم؟","نقشه گوگل در کره مسیریابی پیاده ندارد. از نقشه ناور یا کاکائو استفاده کنید. برای مکان‌های اطراف مانند بوکچون، بخش «مقصدهای بعدی» را ببینید."]],
- tr:[["Ziyaret saatleri ve kapalı günler nelerdir?","Saray sabah 9:00'da açılır, kapanış saati mevsime göre değişir. Her salı kapalıdır. Kesin saatleri gişeden veya resmi web sitesinden kontrol edin."],["Ücretsiz girebilir miyim?","Hanbok giyenler ücretsiz girer. Her ayın son çarşamba günü (Kültür Günü) de giriş ücretsizdir. Kesin koşulları gişeden öğrenin."],["Muhafız töreni ne zaman ve nerede?","Kraliyet Muhafız Değişim Töreni 10:00 ve 14:00'te Gwanghwamun ile Heungnyemun arasındaki meydanda yaklaşık 20 dakika sürer. Gwanghwamun Nöbet Töreni 11:00 ve 13:00'te Gwanghwamun önünde yaklaşık 5 dakika sürer. Salı günleri yapılmaz ve kötü havada iptal edilebilir."],["Tuvaletler nerede?","Saray içinde engelli tuvaletleri de dahil birkaç tuvalet var. Yukarıdaki “En yakın tuvalet” düğmesine basın, ardından haritada bulunduğunuz yere dokunun. Emzirme odası Ulusal Saray Müzesi'nin 1. katındadır."],["Gyeonghoeru veya Hyangwonjeong'un içine girebilir miyim?","Hayır. Gyeonghoeru ve Hyangwonjeong yalnızca dışarıdan görülebilir."],["Çıkışlar nerede?","Gwanghwamun (ana kapı), Sinmumun (kuzey kapısı, kapanış saatine kadar), Yeongchumun (batı kapısı) veya Ulusal Halk Müzesi'nin altındaki doğu çıkışından çıkabilirsiniz."],["Ulusal Halk Müzesi'ne gidersem saraya geri dönebilir miyim?","Hayır. Saraydan Ulusal Halk Müzesi'ne girdikten sonra saraya tekrar giremezsiniz. Müze binasının içinde çıkış yoktur; altındaki çıkışı kullanın."],["Hangi harita uygulamasını kullanmalıyım?","Google Haritalar Kore'de yürüyüş yol tarifi vermez. Naver Harita veya Kakao Harita kullanın. Bukchon gibi yakın yerler için “Sonraki duraklar” bölümüne bakın."]]
+ ko:[["운영 시간과 휴궁일은?","오전 9시에 문을 열고, 문 닫는 시간은 계절마다 달라요. 매주 화요일은 휴궁이에요. 화요일이 공휴일이면 문을 열고, 그 뒤 공휴일이 아닌 첫날에 쉬어요. 정확한 시간은 매표소나 공식 홈페이지에서 확인하세요."],["무료로 들어갈 수 있나요?","한복을 입으면 무료로 들어갈 수 있어요. 매달 마지막 수요일('문화가 있는 날')도 무료예요. 자세한 조건은 매표소에서 확인하세요."],["수문장 교대식은 언제, 어디서 하나요?","교대의식은 10:00, 14:00에 광화문과 흥례문 사이 광장에서 약 20분 진행돼요. 광화문 파수의식은 11:00, 13:00에 광화문 앞에서 약 10분 진행돼요. 휴궁일에는 없고, 날씨에 따라 취소될 수 있어요."],["화장실은 어디 있나요?","궁 안에 화장실이 여러 곳 있고, 장애인 화장실도 있어요. 위의 '가장 가까운 화장실'을 누른 뒤 지도에서 현재 위치를 누르면 가장 가까운 곳을 알려 드려요. 수유실은 국립고궁박물관 1층에 있어요."],["경회루와 향원정 안에 들어갈 수 있나요?","아니요. 경회루와 향원정은 밖에서만 볼 수 있어요."],["출구는 어디인가요?","정문인 광화문, 북문인 신무문(문 닫는 시간까지), 서문인 영추문, 동쪽의 국립민속박물관 아래쪽 출구로 나갈 수 있어요."],["국립민속박물관에 가면 경복궁에 다시 들어올 수 있나요?","아니요. 경복궁에서 국립민속박물관으로 들어가면 경복궁에 다시 들어올 수 없어요. 민속박물관 건물 안에는 출구가 없고, 아래쪽 출구를 이용해요."],["길을 찾을 때 어떤 지도 앱을 쓰나요?","한국에서는 구글 지도의 도보 길찾기가 안 돼요. 네이버 지도나 카카오맵을 쓰세요. 북촌 같은 주변 장소는 '다음 코스'에서 볼 수 있어요."]],
+ en:[["What are the opening hours and closing days?","The palace opens at 9:00 a.m. Closing time changes by season. It is closed every Tuesday. If a Tuesday is a public holiday, the palace opens and instead closes on the next day that is not a holiday. Check the exact hours at the ticket office or on the official website."],["Can I get in for free?","Entry is free if you wear hanbok. It is also free on the last Wednesday of every month (Culture Day). Check the exact conditions at the ticket office."],["When and where is the guard ceremony?","The Royal Guard Changing Ceremony takes place at 10:00 and 14:00 on the square between Gwanghwamun and Heungnyemun, for about 20 minutes. The Gwanghwamun guard-on-duty ceremony takes place at 11:00 and 13:00 in front of Gwanghwamun, for about 10 minutes. There is none on days the palace is closed, and it may be cancelled in bad weather."],["Where are the restrooms?","There are several restrooms inside the palace, including accessible ones. Tap “Nearest restroom” above, then tap where you are on the map. The nursing room is on the 1st floor of the National Palace Museum."],["Can I go inside Gyeonghoeru or Hyangwonjeong?","No. Gyeonghoeru and Hyangwonjeong can only be viewed from outside."],["Where are the exits?","You can leave through Gwanghwamun (main gate), Sinmumun (north gate, until closing time), Yeongchumun (west gate), or the east exit below the National Folk Museum."],["If I go into the National Folk Museum, can I come back into the palace?","No. Once you enter the National Folk Museum from the palace, you cannot re-enter the palace. There is no exit inside the museum building; use the exit below it."],["Which map app should I use?","Google Maps has no walking directions in Korea. Use Naver Map or Kakao Map. For nearby places such as Bukchon, see “Next stops”."]],
+ zh:[["开放时间和闭馆日是？","上午9点开门，闭馆时间随季节变化。每周二闭馆。如周二为公共假日则照常开放，改在其后第一个非假日闭馆。准确时间请在售票处或官方网站确认。"],["可以免费入场吗？","穿韩服可免费入场。每月最后一个星期三（文化日）也免费。具体条件请在售票处确认。"],["守门将仪式在何时何地举行？","守门将交接仪式于10:00和14:00在光化门与兴礼门之间的广场举行，约20分钟。光化门把守仪式于11:00和13:00在光化门前举行，约10分钟。闭馆日没有，天气不好时可能取消。"],["洗手间在哪里？","宫内有多处洗手间，也有无障碍洗手间。点击上方“最近的洗手间”，再在地图上点击您的位置即可。哺乳室在国立古宫博物馆1楼。"],["可以进入庆会楼和香远亭内部吗？","不可以。庆会楼和香远亭只能从外面观赏。"],["出口在哪里？","可以从正门光化门、北门神武门（开放至闭馆）、西门迎秋门，或东侧国立民俗博物馆下方的出口离开。"],["去了国立民俗博物馆还能再回景福宫吗？","不能。从景福宫进入国立民俗博物馆后不能再返回景福宫。博物馆建筑内没有出口，请使用下方的出口。"],["找路用什么地图应用？","谷歌地图在韩国无法提供步行导航，请使用Naver地图或Kakao地图。北村等周边地点请查看“下一站”。"]],
+ ja:[["開館時間と休館日は？","午前9時に開門し、閉門時間は季節によって変わります。毎週火曜日は休宮日です。火曜日が祝日の場合は開館し、その後の祝日でない最初の日に休みます。正確な時間はチケット売り場か公式サイトでご確認ください。"],["無料で入れますか？","韓服を着ていれば無料で入場できます。毎月最終水曜日（文化の日）も無料です。詳しい条件はチケット売り場でご確認ください。"],["守門将交代式はいつ、どこで行われますか？","守門将交代儀式は10:00と14:00に光化門と興礼門の間の広場で約20分行われます。光化門把守儀式は11:00と13:00に光化門前で約10分行われます。休宮日はなく、天候により中止になることがあります。"],["トイレはどこですか？","宮内には複数のトイレがあり、多目的トイレもあります。上の「最寄りのトイレ」を押して、地図で現在地をタップしてください。授乳室は国立古宮博物館の1階にあります。"],["慶会楼や香遠亭の中に入れますか？","いいえ。慶会楼と香遠亭は外から見学するのみです。"],["出口はどこですか？","正門の光化門、北門の神武門（閉門時間まで）、西門の迎秋門、東側の国立民俗博物館の下にある出口から出られます。"],["国立民俗博物館に行ったら景福宮に戻れますか？","いいえ。景福宮から国立民俗博物館に入ると、景福宮には再入場できません。博物館の建物内に出口はないので、下にある出口をご利用ください。"],["道案内にはどの地図アプリを使えばいいですか？","韓国ではGoogleマップの徒歩ルート案内が使えません。NAVERマップかカカオマップを使いましょう。北村など周辺の場所は「次の行き先」をご覧ください。"]],
+ ar:[["ما مواعيد الفتح وأيام الإغلاق؟","يفتح القصر الساعة 9:00 صباحاً، ويتغير وقت الإغلاق حسب الموسم. القصر مغلق كل يوم ثلاثاء. إذا صادف الثلاثاء عطلة رسمية، يفتح القصر ويُغلق في أول يوم بعدها ليس عطلة. تحقق من المواعيد الدقيقة في مكتب التذاكر أو على الموقع الرسمي."],["هل يمكن الدخول مجاناً؟","الدخول مجاني لمن يرتدي الهانبوك. والدخول مجاني أيضاً في آخر يوم أربعاء من كل شهر (يوم الثقافة). تحقق من الشروط الدقيقة في مكتب التذاكر."],["متى وأين تُقام مراسم الحرس؟","تُقام مراسم تبديل الحرس الملكي الساعة 10:00 و14:00 في الساحة بين بوابة غوانغهوامون وبوابة هونغنيمون لمدة 20 دقيقة تقريباً. وتُقام مراسم حراسة بوابة غوانغهوامون الساعة 11:00 و13:00 أمام البوابة لمدة 10 دقائق تقريباً. لا تُقام في أيام إغلاق القصر، وقد تُلغى في الطقس السيئ."],["أين دورات المياه؟","توجد عدة دورات مياه داخل القصر، منها دورات مياه لذوي الإعاقة. اضغط «أقرب دورة مياه» في الأعلى ثم اضغط على موقعك في الخريطة. غرفة الرضاعة في الطابق الأول من المتحف الوطني للقصور."],["هل يمكن الدخول إلى جناح غيونغهويرو أو هيانغوونجونغ؟","لا. يمكن مشاهدة غيونغهويرو وهيانغوونجونغ من الخارج فقط."],["أين المخارج؟","يمكنك الخروج من بوابة غوانغهوامون (البوابة الرئيسية)، أو سينمومون (البوابة الشمالية، حتى وقت الإغلاق)، أو يونغتشومون (البوابة الغربية)، أو المخرج الشرقي أسفل المتحف الوطني للتراث الشعبي."],["إذا دخلت المتحف الوطني للتراث الشعبي، هل يمكنني العودة إلى القصر؟","لا. بعد دخول المتحف من القصر لا يمكنك العودة إلى القصر. لا يوجد مخرج داخل مبنى المتحف، استخدم المخرج الواقع أسفله."],["أي تطبيق خرائط أستخدم؟","لا توفر خرائط Google اتجاهات المشي في كوريا. استخدم خرائط نافير أو كاكاو. للأماكن القريبة مثل بوكتشون، راجع «الوجهات التالية»."]],
+ fa:[["ساعات بازدید و روزهای تعطیل چیست؟","کاخ ساعت 9:00 صبح باز می‌شود و ساعت بسته شدن بسته به فصل تغییر می‌کند. هر سه‌شنبه تعطیل است. اگر سه‌شنبه تعطیل رسمی باشد، کاخ باز است و به‌جای آن در اولین روز غیرتعطیل بعد از آن بسته می‌شود. ساعت دقیق را در گیشه یا وب‌سایت رسمی بررسی کنید."],["آیا ورود رایگان ممکن است؟","با پوشیدن هانبوک ورود رایگان است. آخرین چهارشنبه هر ماه (روز فرهنگ) نیز رایگان است. شرایط دقیق را در گیشه بپرسید."],["مراسم نگهبانان کی و کجا برگزار می‌شود؟","مراسم تعویض نگهبانان سلطنتی ساعت 10:00 و 14:00 در میدان بین دروازه گوانگهوامون و هونگنیمون، حدود 20 دقیقه برگزار می‌شود. مراسم نگهبانی دروازه گوانگهوامون ساعت 11:00 و 13:00 جلوی دروازه، حدود 10 دقیقه برگزار می‌شود. در روزهای تعطیل کاخ برگزار نمی‌شود و در هوای بد ممکن است لغو شود."],["سرویس بهداشتی کجاست؟","چند سرویس بهداشتی در کاخ هست، از جمله سرویس مخصوص افراد دارای معلولیت. دکمه «نزدیک‌ترین سرویس بهداشتی» را در بالا بزنید و جای خود را روی نقشه لمس کنید. اتاق شیردهی در طبقه اول موزه ملی کاخ‌ها است."],["آیا می‌توان وارد گیونگهوئه‌رو یا هیانگوونجونگ شد؟","خیر. گیونگهوئه‌رو و هیانگوونجونگ را فقط از بیرون می‌توان دید."],["خروجی‌ها کجا هستند؟","می‌توانید از دروازه گوانگهوامون (در اصلی)، سینمومون (در شمالی، تا ساعت بسته شدن)، یونگچومون (در غربی) یا خروجی شرقی پایین موزه ملی فرهنگ عامه خارج شوید."],["اگر به موزه ملی فرهنگ عامه بروم، می‌توانم به کاخ برگردم؟","خیر. پس از ورود از کاخ به موزه ملی فرهنگ عامه، دیگر نمی‌توانید وارد کاخ شوید. داخل ساختمان موزه خروجی نیست؛ از خروجی پایین آن استفاده کنید."],["برای مسیریابی از کدام نقشه استفاده کنم؟","نقشه گوگل در کره مسیریابی پیاده ندارد. از نقشه ناور یا کاکائو استفاده کنید. برای مکان‌های اطراف مانند بوکچون، بخش «مقصدهای بعدی» را ببینید."]],
+ tr:[["Ziyaret saatleri ve kapalı günler nelerdir?","Saray sabah 9:00'da açılır, kapanış saati mevsime göre değişir. Her salı kapalıdır. Salı resmî tatile denk gelirse saray açıktır ve sonraki ilk tatil olmayan gün kapanır. Kesin saatleri gişeden veya resmi web sitesinden kontrol edin."],["Ücretsiz girebilir miyim?","Hanbok giyenler ücretsiz girer. Her ayın son çarşamba günü (Kültür Günü) de giriş ücretsizdir. Kesin koşulları gişeden öğrenin."],["Muhafız töreni ne zaman ve nerede?","Kraliyet Muhafız Değişim Töreni 10:00 ve 14:00'te Gwanghwamun ile Heungnyemun arasındaki meydanda yaklaşık 20 dakika sürer. Gwanghwamun Nöbet Töreni 11:00 ve 13:00'te Gwanghwamun önünde yaklaşık 10 dakika sürer. Sarayın kapalı olduğu günler yapılmaz ve kötü havada iptal edilebilir."],["Tuvaletler nerede?","Saray içinde engelli tuvaletleri de dahil birkaç tuvalet var. Yukarıdaki “En yakın tuvalet” düğmesine basın, ardından haritada bulunduğunuz yere dokunun. Emzirme odası Ulusal Saray Müzesi'nin 1. katındadır."],["Gyeonghoeru veya Hyangwonjeong'un içine girebilir miyim?","Hayır. Gyeonghoeru ve Hyangwonjeong yalnızca dışarıdan görülebilir."],["Çıkışlar nerede?","Gwanghwamun (ana kapı), Sinmumun (kuzey kapısı, kapanış saatine kadar), Yeongchumun (batı kapısı) veya Ulusal Halk Müzesi'nin altındaki doğu çıkışından çıkabilirsiniz."],["Ulusal Halk Müzesi'ne gidersem saraya geri dönebilir miyim?","Hayır. Saraydan Ulusal Halk Müzesi'ne girdikten sonra saraya tekrar giremezsiniz. Müze binasının içinde çıkış yoktur; altındaki çıkışı kullanın."],["Hangi harita uygulamasını kullanmalıyım?","Google Haritalar Kore'de yürüyüş yol tarifi vermez. Naver Harita veya Kakao Harita kullanın. Bukchon gibi yakın yerler için “Sonraki duraklar” bölümüne bakın."]]
 };
 const FX={
  ko:{faqTitle:"자주 묻는 질문",askBtn:"원하는 답이 없나요? 질문하기",placeBtn:"다른 장소가 궁금한가요? 알려 주기",title:"질문·요청 보내기",desc:"궁금한 점, 알고 싶은 장소, 필요한 기능, 틀린 정보를 보내 주세요. 보낸 내용은 운영자만 보고, 자주 받는 질문은 위의 '자주 묻는 질문'에 답을 추가해요.",catQ:"궁금한 점",catP:"궁금한 장소",phQ:"궁금한 점을 적어 주세요",phP:"어떤 장소가 궁금한가요? 무엇이 궁금한지도 적어 주세요"},
@@ -764,7 +764,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".phb");if(!b)ret
 document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("ph")&&t.closest(".phs[data-n]"))phSync(t)},true);
 document.addEventListener("keydown",e=>{const t=e.target;if(!(t&&t.classList&&t.classList.contains("ph"))||!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();t.scrollBy({left:(e.key==="ArrowRight"?1:-1)*t.clientWidth,behavior:"smooth"})});
 const CER=[ // KST
- {h:10,m:0,dur:20,k:"change"},{h:11,m:0,dur:5,k:"watch"},{h:13,m:0,dur:5,k:"watch"},{h:14,m:0,dur:20,k:"change"}];
+ {h:10,m:0,dur:20,k:"change"},{h:11,m:0,dur:10,k:"watch"},{h:13,m:0,dur:10,k:"watch"},{h:14,m:0,dur:20,k:"change"}];
 
 // ---------- state ----------
 let lang="ko";
@@ -1094,13 +1094,21 @@ function renderHanbok(){
 }
 
 // ---------- ceremony ----------
+// Closed every Tuesday. A Tuesday that is a public holiday (substitute holidays included) is open, and the palace
+// closes on the first non-holiday after it. {open Tuesday: closed day instead}. Add dates when a new year's official
+// calendar (월력요항) comes out or a temporary holiday falls on a Tuesday. 2028 follows the holiday law; recheck in mid-2027.
+const TUE_OPEN={"2027-02-09":"2027-02-10","2027-09-14":"2027-09-17",
+ "2028-05-02":"2028-05-03","2028-06-06":"2028-06-07","2028-08-15":"2028-08-16","2028-10-03":"2028-10-06"};
+const TUE_SHUT=new Set(Object.values(TUE_OPEN));
+function palaceShut(date){return TUE_SHUT.has(date)||(new Date(date+"T00:00:00Z").getUTCDay()===2&&!TUE_OPEN[date])}
+function dayAfter(date){return new Date(Date.parse(date+"T00:00:00Z")+864e5).toISOString().slice(0,10)}
 function seoulNow(){
-  const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
   const g=t=>parts.find(p=>p.type===t).value;
-  return {wd:g("weekday"),min:(parseInt(g("hour"),10)%24)*60+parseInt(g("minute"),10)};
+  return {date:`${g("year")}-${g("month")}-${g("day")}`,min:(parseInt(g("hour"),10)%24)*60+parseInt(g("minute"),10)};
 }
 function renderCer(){
-  const L=T[lang], now=seoulNow(), closed=now.wd==="Tue";
+  const L=T[lang], now=seoulNow(), closed=palaceShut(now.date);
   let head="";
   if(closed){head=`<div class="next"><span class="pill soft">${esc(L.closed)}</span></div>`}
   else if(todayLive()&&today.ceremony==="cancelled"){head=`<div class="next"><span class="pill">${esc(TD[lang].cs.cancelled)}</span><span class="status">${esc(TD[lang].upd(seoulHM(today.updatedAt)))}</span></div>`}
@@ -1109,7 +1117,7 @@ function renderCer(){
     const nxt=CER.find(c=>c.h*60+c.m>now.min);
     if(live)head=`<div class="next"><span class="pill">${esc(L.live)}</span><span>${esc(L[live.k])} · ${esc(live.k==="change"?L.whereChange:L.whereWatch)}</span></div>`;
     else if(nxt){const d=nxt.h*60+nxt.m-now.min;head=`<div class="next"><span class="k" style="font-size:12px;color:var(--muted)">${esc(L.next)}</span><span class="t">${String(nxt.h).padStart(2,"0")}:${String(nxt.m).padStart(2,"0")}</span><span>${esc(L[nxt.k])} · ${esc(L.inN(Math.floor(d/60),d%60))}</span></div>`}
-    else head=`<div class="next"><span class="pill soft">${esc(L.doneToday)}</span></div>`;
+    else head=`<div class="next"><span class="pill soft">${esc(palaceShut(dayAfter(now.date))?L.doneShut:L.doneToday)}</span></div>`;
   }
   const rows=CER.map(c=>{const past=!closed&&now.min>=c.h*60+c.m+c.dur;return `<tr><td class="tm${past?" done":""}">${String(c.h).padStart(2,"0")}:${String(c.m).padStart(2,"0")}</td><td class="${past?"done":""}">${esc(L[c.k])} <span style="color:var(--muted)">· ${esc(c.k==="change"?L.whereChange:L.whereWatch)} · ${esc(L.mins(c.dur))}</span></td></tr>`}).join("");
   $("cer").innerHTML=`<h2>${esc(L.cerTitle)}</h2>${head}<table><tbody>${rows}</tbody></table><p class="fine">${esc(L.cerNote)}</p>`;
@@ -1149,9 +1157,9 @@ const VIEWS=["places","getting","hanbok","cer","faq"];
 let view="", fromList=false;
 function cerBadge(){
   const L=T[lang], now=seoulNow();
-  if(now.wd==="Tue")return [L.closed,""];
+  if(palaceShut(now.date))return [L.shutB,""];
   if(todayLive()&&today.ceremony==="cancelled")return [TD[lang].cs.cancelled,""];
-  if(CER.find(c=>now.min>=c.h*60+c.m&&now.min<c.h*60+c.m+c.dur))return [L.live,"on"];
+  if(CER.find(c=>now.min>=c.h*60+c.m&&now.min<c.h*60+c.m+c.dur))return [L.liveB,"on"];
   const n=CER.find(c=>c.h*60+c.m>now.min);
   return n?[String(n.h).padStart(2,"0")+":"+String(n.m).padStart(2,"0"),""]:["",""];
 }
